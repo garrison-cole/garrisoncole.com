@@ -105,7 +105,7 @@ const BOARD_WORD = { me: "me", paid: "paid", nobody: "nobody" };
 const boardLine = (taps) => "On it: " + BOARD_KEYS.map((k, i) => k + " " + (BOARD_WORD[taps[i]] || "not tapped")).join(", ");
 
 /* ---------- Coach: where is your business stuck? ----------
-   Four taps, one for each part he coaches, in the order a business grows: what you sell, getting customers, the sale, growing it.
+   Four taps, one for each part he builds, in the order a business grows: the price, ads, the sale, automations.
    Each answer scores 0 (fine), 1 or 2 (stuck). The highest score leads, and the earlier part wins a tie.
    Seven in ten saying yes also counts against the price (his "too cheap" rule of thumb from the numbers tool). */
 const CHECK_SCORE = {
@@ -113,7 +113,7 @@ const CHECK_SCORE = {
   sale: { low: 2, unknown: 1, mid: 0, high: 0 }, scale: { fine: 0, limps: 1, stops: 2 }
 };
 const CHECK_ORDER = ["offer", "leads", "sale", "scale"];
-const CHECK_NAME = { offer: "your price", leads: "where your customers come from", sale: "the sale", scale: "what runs without you", none: "nothing broken" };
+const CHECK_NAME = { offer: "your price", leads: "ads", sale: "the sale", scale: "automations", none: "nothing broken" };
 function checkRead(a) {
   if (!CHECK_ORDER.every((k) => a && a[k] in CHECK_SCORE[k])) return null;
   const sc = {}; CHECK_ORDER.forEach((k) => { sc[k] = CHECK_SCORE[k][a[k]]; });
@@ -123,10 +123,10 @@ function checkRead(a) {
   CHECK_ORDER.forEach((k) => { if (sc[k] > (key === "none" ? 0 : sc[key])) key = k; });
   let text;
   if (key === "offer") text = cheap && a.offer === "hold" ? "Seven in ten saying yes usually means you’re too cheap. I’d start with your price, before a dollar goes to marketing." : "I’d start with your price. Every customer you already get is worth more once the work pays what it should.";
-  else if (key === "leads") text = "I’d start with where your customers come from. You need one way in that you control, so a slow month is something you can fix.";
-  else if (key === "sale") text = "I’d start with the sale. People are already asking, and more customers would mean more people to lose.";
-  else if (key === "scale") text = "I’d start with getting the business out of your head. Growth lands on you until it can run on the days you’re out.";
-  else text = "Nothing here is broken. That’s when it makes sense to spend on growth, and I’d show you where on the call.";
+  else if (key === "leads") text = "I’d start with ads. Google first, pointed at people already searching for what you do. Then a slow month is something you can fix.";
+  else if (key === "sale") text = "I’d start with the sale. People are already asking, and more ads would send more people to lose.";
+  else if (key === "scale") text = "I’d start with automations. Until the follow-up and the booking run without you, every new customer is more work on your plate.";
+  else text = "Nothing here is broken. This is when ads earn their keep, and I’d show you where on the call.";
   const rest = CHECK_ORDER.filter((k) => k !== key && sc[k] > 0).map((k) => CHECK_NAME[k]).slice(0, 2); /* two at most */
   const then = key === "none" ? "" : (rest.length ? "After that: " + rest.join(" and ") + "." : "The other three look solid.");
   return { key, text, then };
@@ -204,7 +204,7 @@ function selfTest() {
     ["check tie goes to the earlier part", checkRead({ offer: "drop", leads: "quiet", sale: "low", scale: "stops" }).key === "offer"],
     ["check 7 in 10 counts against the price", checkRead({ offer: "hold", leads: "steady", sale: "high", scale: "fine" }).key === "offer" && checkRead({ offer: "hold", leads: "steady", sale: "high", scale: "fine" }).text.startsWith("Seven in ten")],
     ["check nothing broken", checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "fine" }).key === "none" && checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "fine" }).then === ""],
-    ["check names what comes after", checkRead({ offer: "hold", leads: "quiet", sale: "low", scale: "limps" }).then === "After that: the sale and what runs without you." && checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "stops" }).then === "The other three look solid."],
+    ["check names what comes after", checkRead({ offer: "hold", leads: "quiet", sale: "low", scale: "limps" }).then === "After that: the sale and automations." && checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "stops" }).then === "The other three look solid."],
     ["check line rides with the booking", checkLine({ offer: "drop", leads: "quiet", sale: "low", scale: "stops" }, { key: "offer" }).endsWith("The page led with: your price.")],
     ["no em dashes in reads", ![monthRead(40, 22, 6, 3000), monthRead(40, 12, 6, 3000), monthRead(20, 16, 13, 3000), monthRead(20, 14, 6, 3000), monthRead(3, 2, 1, 3000)].some((r) => /—/.test(r.text))]
   ];

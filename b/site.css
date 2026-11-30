@@ -227,6 +227,15 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 .pain em{font-style:normal;color:var(--sky)}
 .lede b{color:var(--white);font-weight:700}
 
+/* The face behind "I'll" in the headline, and the four things he builds */
+.by{display:flex;align-items:center;gap:12px;margin:18px 0 0}
+.by img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--sky)}
+.by span{color:var(--on-dark);font-size:15px;line-height:1.35}
+.by b{display:block;color:var(--white);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.build{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:34em}
+.build li{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--panel-line);border-left:3px solid var(--sky);border-radius:var(--radius);background:var(--panel);color:var(--white);font-weight:700;font-size:15px;line-height:1.25}
+.build i{flex:none;font-style:normal;color:var(--sky);font-stretch:125%;font-weight:800;font-size:12px}
+
 /* ---------- Coach: where is your business stuck? Four tap questions and one reply ---------- */
 .check-grid{display:grid;gap:18px;margin-top:22px}
 @media (min-width:900px){.check-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}.check-grid .reply{position:sticky;top:20px}}

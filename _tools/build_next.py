@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261129b"                        # cache tag for b/site.css and b/lp2.js
+V = "20261129c"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -290,29 +290,29 @@ def stepper(fid, label, value, c_label="", sub=""):
             f'<input id="{fid}" inputmode="numeric" value="{value}" autocomplete="off">'
             f'<button type="button" data-step="1" data-for="{fid}" aria-label="One more">+</button></div></div>')
 # Where is your business stuck? (Nov 29 2026). Four tap questions, one for each part he coaches:
-# offer, lead gen, sales, scaling, worded for any local owner-run business.
+# offer (price), lead gen (ads), sales, scaling (automations), worded for any local owner-run business.
 # Each question: part key, label, the question, then (value, chip, what he says back). The reads live in b/lp2.js (checkRead).
 CHECK = [
-    ("offer", "What you sell", "A customer pushes back on your price. What do you do?", "", [
+    ("offer", "Your price", "A customer pushes back on your price. What do you do?", "", [
         ("hold", "I hold my number", "Good. That’s worth more than any ad."),
         ("some", "I come down a little", "A little off every job is a real number by December."),
         ("drop", "I drop it to win the job", "Then the customer is setting your price. We put the real cost of the work on paper so you can hold it."),
     ]),
-    ("leads", "Getting customers", "Referrals stop tomorrow. Then what?", "", [
+    ("leads", "Ads and new customers", "Referrals stop tomorrow. Then what?", "", [
         ("steady", "Customers still come in", "Good. You have something you can turn up."),
-        ("slow", "It gets slow", "So part of every month is luck. We build the part you control."),
-        ("quiet", "The phone goes quiet", "That’s living and dying by referrals. We build a second way in that you can turn on."),
+        ("slow", "It gets slow", "So part of every month is luck. Ads on the searches your customers already type cover the rest."),
+        ("quiet", "The phone goes quiet", "That’s living and dying by referrals. I build the ads that bring customers in on the weeks referrals don’t."),
     ]),
-    ("sale", "Closing the sale", "10 people ask for a price. How many say yes?", "10 people ask for a bid. How many say yes?", [
-        ("low", "3 or fewer", "Most of the people asking are walking. I’d fix that before sending you more of them."),
-        ("mid", "4 to 6", "That’s healthy. Follow-up is where the next few come from."),
+    ("sale", "The sale", "10 people ask for a price. How many say yes?", "10 people ask for a bid. How many say yes?", [
+        ("low", "3 or fewer", "Most of the people asking are walking. I’d fix that before you pay for more of them."),
+        ("mid", "4 to 6", "That’s healthy. Follow-up that sends itself is where the next few come from."),
         ("high", "7 or more", "That many yeses usually means you’re too cheap."),
         ("unknown", "No idea", "That’s the first number we’d start tracking."),
     ]),
-    ("scale", "Growing it", "You take two weeks off. What happens?", "", [
+    ("scale", "Automations", "You take two weeks off. What happens?", "", [
         ("fine", "It runs fine", "That’s rare. You’ve built a real business."),
-        ("limps", "It limps along", "Some of it is written down and the rest is in your head. We get the rest out."),
-        ("stops", "The money stops", "Right now the business is you. We build what lets it run on the days you’re out."),
+        ("limps", "It limps along", "Some of it is written down and the rest is in your head. We get it out and automate what repeats."),
+        ("stops", "The money stops", "Right now the business is you. I build the automations that answer and follow up on the days you’re out."),
     ]),
 ]
 def check():
@@ -339,21 +339,22 @@ def check():
 '''
 def coach():
     h = head("Business Coach in Roseville and Sacramento | Garrison Cole",
-             "Business coach in Roseville and Sacramento for owner-run companies. Get booked solid at your price, and I do the hard parts with you. Book a free call.",
+             "Business coach in Roseville and Sacramento. Pricing, ads, sales and automations for owner-run companies, and I do the hard parts with you. Book a free call.",
              "business-coach", "coach", "coach", "Roseville")
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>Booked solid. <mark>At your price.</mark></h1>
-<p class="pain">Living and dying by <em>referrals?</em> Dropping your number to <em>win the job?</em></p>
-<p class="lede">I’m Garrison, a Roseville local. I find what’s holding your business back, then <b>I do the hard parts with you.</b></p>
+<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>I’ll get you booked solid. <mark>At your price.</mark></h1>
+<p class="by"><img src="/garrison-112.webp" alt="" width="44" height="44"><span><b>Garrison Cole</b>Roseville local. I do the hard parts with you.</span></p>
+<p class="pain">Done living and dying by <em>referrals?</em> Done dropping your number to <em>win the job?</em></p>
+<ul class="build" aria-label="What I build with you"><li><i>01</i>Pricing that holds</li><li><i>02</i>Ads that bring customers in</li><li><i>03</i>A sale that closes</li><li><i>04</i>Automations that follow up</li></ul>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. We find your next 10.</a><a class="quiet" href="#check">Find where you’re stuck in 4 taps</a></div>
 </div>
-<div class="card-d"><div class="who-mini"><img src="/garrison.webp" alt="" width="64" height="64"><span><b>Garrison Cole</b>Roseville, CA</span></div>{climb()}</div>
+<div class="card-d">{climb()}</div>
 </div></section>
 '''
-    h += check()
     h += book("Pick a time. We’ll find your next 10 customers.", "Free, 30 minutes, on Zoom or in person. I look you up first. Then we work out where your next 10 customers can come from. You keep that either way.")
+    h += check()
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
 '''
     h += who(" I started out selling face to face on a gym floor. Later I built a sales team from zero at a startup and ran sales for founder-led companies. Eight years in, I still take sales calls every week. I live in Roseville with my wife and our son, and you deal with me, start to finish.")
