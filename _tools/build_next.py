@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261129a"                        # cache tag for b/site.css and b/lp2.js
+V = "20261129b"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -289,73 +289,71 @@ def stepper(fid, label, value, c_label="", sub=""):
             f'<button type="button" data-step="-1" data-for="{fid}" aria-label="One less">&minus;</button>'
             f'<input id="{fid}" inputmode="numeric" value="{value}" autocomplete="off">'
             f'<button type="button" data-step="1" data-for="{fid}" aria-label="One more">+</button></div></div>')
-# The four places a business gets stuck (Nov 29 2026). Same four parts as his Coach Academy work
-# (offer, lead gen, sales, scaling), worded for any local owner-run business.
-# Each row: label, pain headline (HTML, <mark> is the highlight), what it looks like, what changes.
-STUCK = [
-    ("What you sell", "Your price <mark>changes with every customer.</mark>",
-     "You quote from your gut and drop the number when they push back. Most months you find out what you made after the work is done.",
-     "One clear offer and a price that holds, so the work pays what it should."),
-    ("Getting customers", "You <mark>live and die by referrals.</mark>",
-     "A great month, then a quiet phone, and nothing you can turn on to fix it. Maybe you’ve paid for leads that three other companies got too.",
-     "New customers every month from places you control, and you know what each one cost you."),
-    ("Closing the sale", "People ask for a price and <mark>disappear.</mark>",
-     "They say they’ll think about it, and that’s the last you hear. Nobody follows up because everyone’s busy with the customers you already have.",
-     "More of the people who ask for a price say yes, and follow-up happens while you work."),
-    ("Growing it", "<mark>Half-built systems,</mark> and the rest is in your head.",
-     "The business runs because you answer every call and make every decision. Take a week off and the money stops.",
-     "A business that keeps booking work and getting paid on the days you aren’t in it."),
+# Where is your business stuck? (Nov 29 2026). Four tap questions, one for each part he coaches:
+# offer, lead gen, sales, scaling, worded for any local owner-run business.
+# Each question: part key, label, the question, then (value, chip, what he says back). The reads live in b/lp2.js (checkRead).
+CHECK = [
+    ("offer", "What you sell", "A customer pushes back on your price. What do you do?", "", [
+        ("hold", "I hold my number", "Good. That’s worth more than any ad."),
+        ("some", "I come down a little", "A little off every job is a real number by December."),
+        ("drop", "I drop it to win the job", "Then the customer is setting your price. We put the real cost of the work on paper so you can hold it."),
+    ]),
+    ("leads", "Getting customers", "Referrals stop tomorrow. Then what?", "", [
+        ("steady", "Customers still come in", "Good. You have something you can turn up."),
+        ("slow", "It gets slow", "So part of every month is luck. We build the part you control."),
+        ("quiet", "The phone goes quiet", "That’s living and dying by referrals. We build a second way in that you can turn on."),
+    ]),
+    ("sale", "Closing the sale", "10 people ask for a price. How many say yes?", "10 people ask for a bid. How many say yes?", [
+        ("low", "3 or fewer", "Most of the people asking are walking. I’d fix that before sending you more of them."),
+        ("mid", "4 to 6", "That’s healthy. Follow-up is where the next few come from."),
+        ("high", "7 or more", "That many yeses usually means you’re too cheap."),
+        ("unknown", "No idea", "That’s the first number we’d start tracking."),
+    ]),
+    ("scale", "Growing it", "You take two weeks off. What happens?", "", [
+        ("fine", "It runs fine", "That’s rare. You’ve built a real business."),
+        ("limps", "It limps along", "Some of it is written down and the rest is in your head. We get the rest out."),
+        ("stops", "The money stops", "Right now the business is you. We build what lets it run on the days you’re out."),
+    ]),
 ]
-def stuck():
-    cards = "".join(
-        f'<article><span class="k"><i>{i:02d}</i>{e(k)}</span><h3>{pain}</h3><p>{e(looks)}</p>'
-        f'<p class="fix"><b>With me</b>{e(fix)}</p></article>'
-        for i, (k, pain, looks, fix) in enumerate(STUCK, 1))
-    return f'''<section class="sec sec-s" id="stuck" aria-labelledby="stuck-h"><div class="wrap">
-<h2 id="stuck-h">Four places a good business gets stuck.</h2>
-<p class="sub">Find yours. It’s usually more than one.</p>
-<div class="stuck">{cards}</div>
-<div class="stuck-end"><p>On the free call, I’ll tell you which one I’d fix first.</p><a class="btn" href="#book">Book a free call. We find your next 10.</a></div>
+def check():
+    qs = ""
+    for i, (part, label, ask, c_ask, opts) in enumerate(CHECK, 1):
+        chips = "".join(f'<label class="opt"><input type="radio" name="q-{part}" value="{v}" data-say="{e(say)}"><span>{e(chip)}</span></label>' for v, chip, say in opts)
+        c = f' data-c-label="{e(c_ask)}"' if c_ask else ""
+        qs += (f'<fieldset class="q" data-part="{part}"><legend><span class="k"><i>{i:02d}</i>{e(label)}</span>'
+               f'<span class="ask"{c}>{e(ask)}</span></legend><div class="opts">{chips}</div><p class="say"></p></fieldset>')
+    return f'''<section class="sec sec-s" id="check" aria-labelledby="check-h"><div class="wrap">
+<h2 id="check-h">Where is your business stuck?</h2>
+<p class="sub">Four taps. I’ll tell you where I’d start.</p>
+<div class="check-grid">
+<form class="check" id="check-form" onsubmit="return false">{qs}</form>
+<div class="reply" id="check-reply" aria-live="polite">
+<div class="reply-hd"><img src="/garrison-112.webp" alt="" width="44" height="44"><div><b>Garrison</b><span>Where I’d start</span></div><span class="count" id="check-count">0 of 4</span></div>
+<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bubble" id="check-bubble">Answer all four and I’ll tell you where I’d start.</div>
+<p class="then" id="check-then"></p>
+<a class="btn" id="check-book" href="#book">Book a free call. We find your next 10.</a>
+</div>
+</div>
 </div></section>
 '''
 def coach():
     h = head("Business Coach in Roseville and Sacramento | Garrison Cole",
-             "Business coach in Roseville and Sacramento for owner-run companies tired of living and dying by referrals. I do the hard parts with you. Book a free call.",
+             "Business coach in Roseville and Sacramento for owner-run companies. Get booked solid at your price, and I do the hard parts with you. Book a free call.",
              "business-coach", "coach", "coach", "Roseville")
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>Stop living and dying by <mark>referrals.</mark></h1>
-<p class="pain">Pricing that <em>changes with every customer?</em> Systems that are <em>half built?</em></p>
-<p class="lede">I’m Garrison, a Roseville local. I tell you what I’d change in your business, then <b>I do the hard parts with you.</b></p>
-<div class="hero-acts"><a class="btn" href="#book">Book a free call. We find your next 10.</a><a class="quiet" href="#month">Run your month past me first</a></div>
+<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>Booked solid. <mark>At your price.</mark></h1>
+<p class="pain">Living and dying by <em>referrals?</em> Dropping your number to <em>win the job?</em></p>
+<p class="lede">I’m Garrison, a Roseville local. I find what’s holding your business back, then <b>I do the hard parts with you.</b></p>
+<div class="hero-acts"><a class="btn" href="#book">Book a free call. We find your next 10.</a><a class="quiet" href="#check">Find where you’re stuck in 4 taps</a></div>
 </div>
 <div class="card-d"><div class="who-mini"><img src="/garrison.webp" alt="" width="64" height="64"><span><b>Garrison Cole</b>Roseville, CA</span></div>{climb()}</div>
 </div></section>
 '''
-    h += stuck()
+    h += check()
     h += book("Pick a time. We’ll find your next 10 customers.", "Free, 30 minutes, on Zoom or in person. I look you up first. Then we work out where your next 10 customers can come from. You keep that either way.")
-    h += f'''<section class="sec sec-s" id="month" aria-labelledby="month-h"><div class="wrap">
-<h2 id="month-h">Run your month past me.</h2>
-<p class="sub">Three numbers. I’ll tell you where I’d start.</p>
-<div class="month">
-<div class="steps">
-{stepper("m-reach", "People who reach out in a month", 40)}
-{stepper("m-priced", "How many get a price", 22, c_label="How many get a bid")}
-{stepper("m-yes", "How many say yes", 6)}
-<div class="step worth"><label for="m-worth">A customer is worth about<small>Optional</small></label><div class="stepper"><span style="font-weight:800;font-size:20px">$</span><input id="m-worth" inputmode="numeric" value="3,000" autocomplete="off"></div></div>
-</div>
-<div class="reply" id="reply" aria-live="polite">
-<div class="reply-hd"><img src="/garrison-112.webp" alt="" width="44" height="44"><div><b>Garrison</b><span>What I’d text you</span></div></div>
-<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="bubble" id="bubble">16 people heard your price and walked. I’d start with the sale. More ads would send more people to lose.</div>
-<p class="cash" id="cash">That’s about $13,200 a month you aren’t collecting yet.</p>
-<a class="btn" id="reply-book" href="#book">Do this on my real numbers. Book a free call.</a>
-<a class="btn" id="reply-text" data-sms href="sms:+17606444559" hidden>Text me</a>
-</div>
-</div>
-</div></section>
-'''
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
 '''
     h += who(" I started out selling face to face on a gym floor. Later I built a sales team from zero at a startup and ran sales for founder-led companies. Eight years in, I still take sales calls every week. I live in Roseville with my wife and our son, and you deal with me, start to finish.")

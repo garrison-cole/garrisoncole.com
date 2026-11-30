@@ -223,22 +223,27 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 .pill{flex:none;padding:4px 10px;border-radius:4px;background:var(--sky);color:var(--ink);font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
 
 /* ---------- Highlights (Nov 29 2026): the one marked phrase in a headline, and the pain words in the hero ---------- */
-.hero mark,.stuck mark{background:var(--sky);color:var(--ink);padding:.02em .16em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero mark{background:var(--sky);color:var(--ink);padding:.02em .16em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pain em{font-style:normal;color:var(--sky)}
 .lede b{color:var(--white);font-weight:700}
 
-/* ---------- Coach: four places a business gets stuck ---------- */
-.stuck{display:grid;gap:14px;margin-top:22px}
-@media (min-width:760px){.stuck{grid-template-columns:1fr 1fr}}
-.stuck article{display:flex;flex-direction:column;border:2px solid var(--ink);border-radius:var(--radius);background:var(--white);overflow:hidden}
-.stuck .k{display:flex;align-items:center;gap:10px;padding:18px 20px 0;color:var(--muted);font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.stuck .k i{font-style:normal;font-weight:800;color:var(--ink)}
-.stuck h3{margin:10px 20px 8px;font-weight:800;font-size:clamp(22px,19px + .8vw,27px);line-height:1.22;letter-spacing:-.005em;text-wrap:balance}
-.stuck p{margin:0 20px 18px;color:var(--muted)}
-.stuck .fix{margin:auto 0 0;padding:14px 20px 16px;background:var(--brand);color:var(--white);font-weight:600;line-height:1.45}
-.stuck .fix b{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:4px;background:var(--sky);color:var(--ink);font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
-.stuck-end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:22px}
-.stuck-end p{margin:0;font-weight:700;font-size:18px}
+/* ---------- Coach: where is your business stuck? Four tap questions and one reply ---------- */
+.check-grid{display:grid;gap:18px;margin-top:22px}
+@media (min-width:900px){.check-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}.check-grid .reply{position:sticky;top:20px}}
+.check{display:grid;gap:12px}
+.q{margin:0;padding:0;min-width:0;border:2px solid var(--ink);border-radius:var(--radius);background:var(--white);overflow:hidden}
+.q legend{float:left;width:100%;padding:18px 20px 0}
+.q .k{display:flex;align-items:center;gap:10px;color:var(--muted);font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.q .k i{font-style:normal;font-weight:800;color:var(--ink)}
+.q .ask{display:block;margin-top:8px;font-weight:800;font-size:clamp(20px,18px + .6vw,24px);line-height:1.22;letter-spacing:-.005em}
+.q .opts{padding:14px 20px 18px}
+.q .say{display:none;margin:0;padding:14px 20px 16px;background:var(--brand);color:var(--white);font-weight:600;line-height:1.45}
+.q.done .say{display:block;animation:rise .3s ease both}
+.reply-hd .count{margin-left:auto;padding:4px 10px;border-radius:4px;background:var(--panel);border:1px solid var(--panel-line);color:var(--on-dark);font-stretch:125%;font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.reply.ready .count{background:var(--sky);border-color:var(--sky);color:var(--ink)}
+.then{margin:14px 0 0;color:var(--white);font-weight:600}
+.then:empty{display:none}
+.reply.is-typing .then{display:none}
 
 /* ---------- Coach: run your month past me ---------- */
 .month{display:grid;gap:18px;margin-top:22px}

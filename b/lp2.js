@@ -104,6 +104,35 @@ const BOARD_KEYS = ["found", "page", "phone", "quote", "tracking"];
 const BOARD_WORD = { me: "me", paid: "paid", nobody: "nobody" };
 const boardLine = (taps) => "On it: " + BOARD_KEYS.map((k, i) => k + " " + (BOARD_WORD[taps[i]] || "not tapped")).join(", ");
 
+/* ---------- Coach: where is your business stuck? ----------
+   Four taps, one for each part he coaches, in the order a business grows: what you sell, getting customers, the sale, growing it.
+   Each answer scores 0 (fine), 1 or 2 (stuck). The highest score leads, and the earlier part wins a tie.
+   Seven in ten saying yes also counts against the price (his "too cheap" rule of thumb from the numbers tool). */
+const CHECK_SCORE = {
+  offer: { hold: 0, some: 1, drop: 2 }, leads: { steady: 0, slow: 1, quiet: 2 },
+  sale: { low: 2, unknown: 1, mid: 0, high: 0 }, scale: { fine: 0, limps: 1, stops: 2 }
+};
+const CHECK_ORDER = ["offer", "leads", "sale", "scale"];
+const CHECK_NAME = { offer: "your price", leads: "where your customers come from", sale: "the sale", scale: "what runs without you", none: "nothing broken" };
+function checkRead(a) {
+  if (!CHECK_ORDER.every((k) => a && a[k] in CHECK_SCORE[k])) return null;
+  const sc = {}; CHECK_ORDER.forEach((k) => { sc[k] = CHECK_SCORE[k][a[k]]; });
+  const cheap = a.sale === "high";
+  if (cheap) sc.offer = Math.min(2, sc.offer + 1);
+  let key = "none";
+  CHECK_ORDER.forEach((k) => { if (sc[k] > (key === "none" ? 0 : sc[key])) key = k; });
+  let text;
+  if (key === "offer") text = cheap && a.offer === "hold" ? "Seven in ten saying yes usually means you’re too cheap. I’d start with your price, before a dollar goes to marketing." : "I’d start with your price. Every customer you already get is worth more once the work pays what it should.";
+  else if (key === "leads") text = "I’d start with where your customers come from. You need one way in that you control, so a slow month is something you can fix.";
+  else if (key === "sale") text = "I’d start with the sale. People are already asking, and more customers would mean more people to lose.";
+  else if (key === "scale") text = "I’d start with getting the business out of your head. Growth lands on you until it can run on the days you’re out.";
+  else text = "Nothing here is broken. That’s when it makes sense to spend on growth, and I’d show you where on the call.";
+  const rest = CHECK_ORDER.filter((k) => k !== key && sc[k] > 0).map((k) => CHECK_NAME[k]).slice(0, 2); /* two at most */
+  const then = key === "none" ? "" : (rest.length ? "After that: " + rest.join(" and ") + "." : "The other three look solid.");
+  return { key, text, then };
+}
+const checkLine = (a, rd) => "Check: price pushback " + a.offer + ", referrals stop " + a.leads + ", say yes " + a.sale + ", two weeks off " + a.scale + ". The page led with: " + CHECK_NAME[rd.key] + ".";
+
 /* ---------- Coach: run your month past me ----------
    Garrison's rules of thumb, carried over from lp.js (v12) unchanged. Change a number here and the read follows.
    answerMin: under this share getting a price, the phone is the problem.
@@ -170,6 +199,13 @@ function selfTest() {
     ["month clamps", monthRead(10, 50, 99, 1000).lostA === 0 && monthRead(10, 50, 99, 1000).lostB === 0],
     ["month says bid for contractors", monthRead(40, 12, 6, 3000, true).text.includes("never got a bid")],
     ["month money has commas", cashLine(monthRead(40, 22, 6, 3000)) === "That’s about $13,200 a month you aren’t collecting yet."],
+    ["check waits for all four", checkRead({ offer: "drop", leads: "quiet" }) === null],
+    ["check worst part leads", checkRead({ offer: "some", leads: "quiet", sale: "mid", scale: "limps" }).key === "leads"],
+    ["check tie goes to the earlier part", checkRead({ offer: "drop", leads: "quiet", sale: "low", scale: "stops" }).key === "offer"],
+    ["check 7 in 10 counts against the price", checkRead({ offer: "hold", leads: "steady", sale: "high", scale: "fine" }).key === "offer" && checkRead({ offer: "hold", leads: "steady", sale: "high", scale: "fine" }).text.startsWith("Seven in ten")],
+    ["check nothing broken", checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "fine" }).key === "none" && checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "fine" }).then === ""],
+    ["check names what comes after", checkRead({ offer: "hold", leads: "quiet", sale: "low", scale: "limps" }).then === "After that: the sale and what runs without you." && checkRead({ offer: "hold", leads: "steady", sale: "mid", scale: "stops" }).then === "The other three look solid."],
+    ["check line rides with the booking", checkLine({ offer: "drop", leads: "quiet", sale: "low", scale: "stops" }, { key: "offer" }).endsWith("The page led with: your price.")],
     ["no em dashes in reads", ![monthRead(40, 22, 6, 3000), monthRead(40, 12, 6, 3000), monthRead(20, 16, 13, 3000), monthRead(20, 14, 6, 3000), monthRead(3, 2, 1, 3000)].some((r) => /—/.test(r.text))]
   ];
   console.table(t.map(([name, pass]) => ({ name, pass })));
@@ -320,6 +356,36 @@ function initBoard() {
   });
 }
 
+/* ---------- Coach: where is your business stuck? ---------- */
+function initCheck() {
+  const form = $("#check-form"); if (!form) return;
+  if (isContractor(cleanName((store.get("gc-utm") || {}).utm_term, 60))) {
+    $$("[data-c-label]", form).forEach((el) => { el.textContent = el.dataset.cLabel; });
+  }
+  const reply = $("#check-reply"), bubble = $("#check-bubble"), then = $("#check-then"), count = $("#check-count"), bookBtn = $("#check-book");
+  const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let timer = null, tracked = false;
+  const answers = () => { const a = {}; CHECK_ORDER.forEach((k) => { const c = $("input[name=q-" + k + "]:checked", form); if (c) a[k] = c.value; }); return a; };
+  form.addEventListener("change", (ev) => {
+    const input = ev.target, q = input.closest && input.closest(".q"); if (!q) return;
+    $(".say", q).textContent = input.dataset.say || "";
+    q.classList.remove("done"); void q.offsetWidth; q.classList.add("done");
+    const a = answers(), n = Object.keys(a).length, rd = checkRead(a);
+    count.textContent = n + " of 4";
+    if (!rd) return;
+    clearTimeout(timer);
+    if (!still) reply.classList.add("is-typing");
+    timer = setTimeout(() => {
+      reply.classList.remove("is-typing"); reply.classList.add("ready");
+      bubble.textContent = rd.text; then.textContent = rd.then;
+      bookBtn.textContent = rd.key === "none" ? "Book a free call. We find your next 10." : "Book a free call. We start there.";
+      bubble.classList.remove("in"); void bubble.offsetWidth; bubble.classList.add("in");
+      said = checkLine(a, rd);
+      if (!tracked) { tracked = true; track("coach_read", { call: rd.key }); }
+    }, still ? 0 : 550);
+  });
+}
+
 /* ---------- Coach: run your month past me ---------- */
 function initMonth() {
   const box = $("#month"); if (!box) return;
@@ -397,7 +463,7 @@ function initDoors() {
   const page = PAGE === "home" ? "other" : PAGE;
   $$("a[data-sms]").forEach((a) => { a.href = smsHref("", page); });
   startCalendar();
-  initViewer(); initBoard(); initMonth(); initDoors();
+  initViewer(); initBoard(); initCheck(); initMonth(); initDoors();
   /* Phone bottom bar steps aside while the calendar is on screen. */
   let queued = false;
   const check = () => {
