@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261127g"                        # cache tag for b/site.css and b/lp2.js
+V = "20261129a"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -289,21 +289,51 @@ def stepper(fid, label, value, c_label="", sub=""):
             f'<button type="button" data-step="-1" data-for="{fid}" aria-label="One less">&minus;</button>'
             f'<input id="{fid}" inputmode="numeric" value="{value}" autocomplete="off">'
             f'<button type="button" data-step="1" data-for="{fid}" aria-label="One more">+</button></div></div>')
+# The four places a business gets stuck (Nov 29 2026). Same four parts as his Coach Academy work
+# (offer, lead gen, sales, scaling), worded for any local owner-run business.
+# Each row: label, pain headline (HTML, <mark> is the highlight), what it looks like, what changes.
+STUCK = [
+    ("What you sell", "Your price <mark>changes with every customer.</mark>",
+     "You quote from your gut and drop the number when they push back. Most months you find out what you made after the work is done.",
+     "One clear offer and a price that holds, so the work pays what it should."),
+    ("Getting customers", "You <mark>live and die by referrals.</mark>",
+     "A great month, then a quiet phone, and nothing you can turn on to fix it. Maybe you’ve paid for leads that three other companies got too.",
+     "New customers every month from places you control, and you know what each one cost you."),
+    ("Closing the sale", "People ask for a price and <mark>disappear.</mark>",
+     "They say they’ll think about it, and that’s the last you hear. Nobody follows up because everyone’s busy with the customers you already have.",
+     "More of the people who ask for a price say yes, and follow-up happens while you work."),
+    ("Growing it", "<mark>Half-built systems,</mark> and the rest is in your head.",
+     "The business runs because you answer every call and make every decision. Take a week off and the money stops.",
+     "A business that keeps booking work and getting paid on the days you aren’t in it."),
+]
+def stuck():
+    cards = "".join(
+        f'<article><span class="k"><i>{i:02d}</i>{e(k)}</span><h3>{pain}</h3><p>{e(looks)}</p>'
+        f'<p class="fix"><b>With me</b>{e(fix)}</p></article>'
+        for i, (k, pain, looks, fix) in enumerate(STUCK, 1))
+    return f'''<section class="sec sec-s" id="stuck" aria-labelledby="stuck-h"><div class="wrap">
+<h2 id="stuck-h">Four places a good business gets stuck.</h2>
+<p class="sub">Find yours. It’s usually more than one.</p>
+<div class="stuck">{cards}</div>
+<div class="stuck-end"><p>On the free call, I’ll tell you which one I’d fix first.</p><a class="btn" href="#book">Book a free call. We find your next 10.</a></div>
+</div></section>
+'''
 def coach():
     h = head("Business Coach in Roseville and Sacramento | Garrison Cole",
-             "Business coach for owner-run companies in Roseville and Sacramento. More customers every month, and I do the hard parts with you. Book a free call.",
+             "Business coach in Roseville and Sacramento for owner-run companies tired of living and dying by referrals. I do the hard parts with you. Book a free call.",
              "business-coach", "coach", "coach", "Roseville")
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>More customers every month. No more guessing.</h1>
-<p class="pain">Referrals slowing down? Good at the work, but customers come and go?</p>
-<p class="lede">I’m Garrison, a Roseville local. I help with getting customers and getting them to say yes. I tell you what I’d change, then I do the hard parts with you.</p>
+<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>Stop living and dying by <mark>referrals.</mark></h1>
+<p class="pain">Pricing that <em>changes with every customer?</em> Systems that are <em>half built?</em></p>
+<p class="lede">I’m Garrison, a Roseville local. I tell you what I’d change in your business, then <b>I do the hard parts with you.</b></p>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. We find your next 10.</a><a class="quiet" href="#month">Run your month past me first</a></div>
 </div>
 <div class="card-d"><div class="who-mini"><img src="/garrison.webp" alt="" width="64" height="64"><span><b>Garrison Cole</b>Roseville, CA</span></div>{climb()}</div>
 </div></section>
 '''
+    h += stuck()
     h += book("Pick a time. We’ll find your next 10 customers.", "Free, 30 minutes, on Zoom or in person. I look you up first. Then we work out where your next 10 customers can come from. You keep that either way.")
     h += f'''<section class="sec sec-s" id="month" aria-labelledby="month-h"><div class="wrap">
 <h2 id="month-h">Run your month past me.</h2>
