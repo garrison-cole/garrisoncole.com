@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261129c"                        # cache tag for b/site.css and b/lp2.js
+V = "20261129d"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -344,7 +344,7 @@ def coach():
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>I’ll get you booked solid. <mark>At your price.</mark></h1>
+<h1><span class="eyebrow" data-topic>Business coach in Roseville</span>You’re great at the work. <mark>I’ll build the rest.</mark></h1>
 <p class="by"><img src="/garrison-112.webp" alt="" width="44" height="44"><span><b>Garrison Cole</b>Roseville local. I do the hard parts with you.</span></p>
 <p class="pain">Done living and dying by <em>referrals?</em> Done dropping your number to <em>win the job?</em></p>
 <ul class="build" aria-label="What I build with you"><li><i>01</i>Pricing that holds</li><li><i>02</i>Ads that bring customers in</li><li><i>03</i>A sale that closes</li><li><i>04</i>Automations that follow up</li></ul>
@@ -365,7 +365,7 @@ def coach():
         ("Is this business coaching or a business consultant?", "Call it either one. I tell you what I’d change the way a business consultant would, then I build it with you."),
         ("Where do you offer business coaching?", "I’m a business coach in Roseville and Sacramento, and I meet in person in Rocklin and Folsom too. Anywhere else, we meet on Zoom."),
     ], "Business coaching questions.")
-    h += close("Let’s find your next 10.", "Book a free call. We find your next 10.")
+    h += close("Hand me the parts of your business you hate.", "Book a free call. We find your next 10.")
     h += footer("Business coaching for owner-run companies in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom, El Dorado Hills and Sacramento. Glad to meet in person. Outside the area, we meet on Zoom.", [])
     h += end()
     write("business-coach", h)
