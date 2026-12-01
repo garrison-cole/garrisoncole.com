@@ -123,6 +123,18 @@ button,input{font:inherit;color:inherit}
 .rev footer b{color:var(--ink);font-weight:700}
 .stars{display:block;margin-bottom:10px;color:var(--ink);letter-spacing:.2em;font-size:14px}
 
+/* What people say: one trait a row, their words beside it */
+.sec h2:not(.vh)+.rev{margin-top:20px}
+.said{margin:18px 0 0;padding:4px clamp(18px,3vw,30px);border-radius:var(--radius);background:var(--brand);color:var(--white)}
+.said div{display:grid;gap:8px;padding:20px 0;border-bottom:1px solid var(--panel-line)}
+.said div:last-child{border-bottom:0}
+@media (min-width:860px){.said div{grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:baseline}}
+.said dt{color:var(--sky);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.said dd{margin:0}
+.said q{display:block;quotes:"\201C" "\201D";font-weight:600;font-size:clamp(18px,16px + .5vw,21px);line-height:1.4;text-wrap:pretty}
+.said cite{display:block;margin-top:8px;font-style:normal;font-size:14px;color:var(--on-dark-quiet)}
+.said-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
 /* Who you get */
 .who{display:grid;gap:22px;align-items:start}
 @media (min-width:760px){.who{grid-template-columns:140px minmax(0,1fr)}}

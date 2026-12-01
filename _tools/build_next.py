@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261201a"                        # cache tag for b/site.css and b/lp2.js
+V = "20261201b"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -39,6 +39,25 @@ def rev_card(r, who, full=True, extra=""):
     body = r["text"] if full else first_para(r["text"])
     return ('<blockquote class="rev">' + paras(body) +
             '<footer><b>' + e(r["name"]) + '</b>, ' + e(who) + ' Review on Thumbtack.' + extra + '</footer></blockquote>')
+
+# What people say about working with him: one trait a row, their words beside it.
+# Every line is word for word from a public review, read Dec 1 2026. A leading or trailing "…" marks
+# where a sentence was cut at its start or end. Nothing is cut or changed inside a line.
+# Lines with a source review are checked against b/reviews.json on every build.
+SAID = [
+    ("Tells you the truth", "…tell you the truth when you are making excuses or letting fear drive decisions. I needed that.", "1:1 client", None),
+    ("Listens first", "Garrison took the time to listen, understand my aesthetic, and translate my ideas into exactly what I had envisioned.", "Wedding florist, Auburn", LARAYE),
+    ("Moves fast", "On top of his incredible talent, his turnaround time was unbelievably fast.", "Wedding florist, Auburn", LARAYE),
+    ("Never rushes you", "I never feel rushed on calls, and I never feel like I am being talked at.", "1:1 client", None),
+    ("It turns into sales", "Within a short time of working with my coach I had six client calls. Four of these people signed up…", "Business owner, 1:1 client", None),
+]
+def said():
+    rows = ""
+    for trait, line, by, src in SAID:
+        if src:
+            assert line.strip("…") in src["text"], "not word for word: " + line
+        rows += f'<div><dt>{e(trait)}</dt><dd><q>{e(line)}</q><cite>{e(by)}</cite></dd></div>'
+    return f'<dl class="said">{rows}</dl><p class="said-note">Word for word, from public reviews by people I’ve worked with.</p>'
 
 # ---------- Shared parts ----------
 def head(title, desc, canon, page, lp, town="", topic=""):
@@ -260,7 +279,7 @@ def growth(sac=False):
 <div class="answer" id="board-answer" aria-live="polite"><h3 id="board-line"></h3><p>With me: <b style="color:#fff">Garrison, on all five.</b></p><ul class="mine">{mine}</ul><a class="btn" href="#book">Book a free call. I take all five.</a></div>
 </div></section>
 '''
-    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
+    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{rev_card(AVERY, "coaching company owner.")}{said()}</div></section>
 '''
     h += who(" I started out selling face to face and sold $1 million in two years. Then I walked into a company with no sales system, built one, and took it from $70,000 a month to $250,000. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(GROW_QA)
