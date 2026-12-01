@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261201c"                        # cache tag for b/site.css and b/lp2.js
+V = "20261201d"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -54,9 +54,13 @@ SAID = [
     ("Takes the weight off", "I feel a lot better than I did 45 minutes ago.", "1:1 client, end of a call", None),
     ("Bottom line", "…help with your marketing, Garrison is your guy!", "Wedding florist, Auburn", LARAYE),
 ]
-def said():
+# Home page mix: the website work gets La Raye's "listens first" line in place of "Earns your trust".
+HOME_SAID = [SAID[0],
+    ("Listens first", "Garrison took the time to listen, understand my aesthetic, and translate my ideas into exactly what I had envisioned.", "Wedding florist, Auburn", LARAYE),
+    *SAID[1:5], SAID[6], SAID[7]]
+def said(items=None):
     rows = ""
-    for trait, line, by, src in SAID:
+    for trait, line, by, src in (items or SAID):
         if src:
             assert line.strip("…") in src["text"], "not word for word: " + line
         rows += f'<div><dt>{e(trait)}</dt><dd><q>{e(line)}</q><cite>{e(by)}</cite></dd></div>'
@@ -437,10 +441,11 @@ def home():
 </div></section>
 '''
     h += f'''<section class="sec sec-s" aria-labelledby="owners-h"><div class="wrap">
-<h2 id="owners-h">Two owners, in their own words.</h2>
+<h2 id="owners-h">What it’s like to work with me. Their words.</h2>
+{said(HOME_SAID)}
 <div class="owners">
-<article class="owner"><button type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn" aria-label="Open the wedding florist site"><img src="/work-florist-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button>{rev_card(LARAYE, LARAYE_ATTRIBUTION, full=False)}</article>
-<article class="owner"><button type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company" aria-label="Open the coaching company site"><img src="/work-coaching-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button>{rev_card(AVERY, "coaching company owner.")}</article>
+<article class="owner"><button type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn" aria-label="Open the wedding florist site"><img src="/work-florist-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button><p class="owner-cap">A site I built. Wedding florist, Auburn.</p></article>
+<article class="owner"><button type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company" aria-label="Open the coaching company site"><img src="/work-coaching-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button><p class="owner-cap">A site I built. Coaching company.</p></article>
 </div>
 <a class="tt" href="{THUMBTACK}" target="_blank" rel="noopener">Reviews on Thumbtack</a>
 <p class="result-line">$4.08 came back for every $1 one client spent on ads. In one spring, $12,149 went in and $49,616 came out.</p>

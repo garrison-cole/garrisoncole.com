@@ -317,6 +317,8 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 .owner button{display:block;padding:0;border:0;border-bottom:2px solid var(--ink);background:var(--surface);cursor:pointer}
 .owner button img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
 .owner .rev{border:0;border-radius:0}
+.owner-cap{margin:0;padding:14px 18px;font-weight:600;font-size:15px}
+.said+.said-note+.owners{margin-top:26px}
 .tt{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:5px}
 .result-line{margin:18px 0 0;font-weight:600}
 
