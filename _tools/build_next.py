@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
 OUT = ROOT if LIVE else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/"          # where the other new pages live
-V = "20261129d"                        # cache tag for b/site.css and b/lp2.js
+V = "20261201a"                        # cache tag for b/site.css and b/lp2.js
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -238,12 +238,12 @@ def growth(sac=False):
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>{topic}</span>More booked jobs. One person who answers for all of it.</h1>
+<h1><span class="eyebrow" data-topic>{topic}</span>More jobs from Google. <mark>More of them closed.</mark></h1>
 <p class="pain">Paying for leads three other guys get? Quotes going out and nothing coming back?</p>
-<p class="lede">{e(first)} I run your ads and build the page behind them. I track every call and help you close the ones that come in. You see every dollar, and you deal with me.</p>
+<p class="lede">{e(first)} I bring you the customers and I help you close them. One person, start to finish.</p>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. I look you up first.</a></div>
 </div>
-<div class="card-d"><span class="big">$4.08</span><p>came back for every $1 one client spent on ads. In one spring, $12,149 went in and $49,616 came out.</p><div class="rule"></div><p style="color:#fff;font-weight:600;margin:0">{e(GROWTH_CLAIM)}</p></div>
+<div class="card-d"><span class="big">$4.08</span><p>back for every $1. One client put $12,149 into ads in one spring and booked $49,616 in work.</p><div class="rule"></div><p style="color:#fff;font-weight:600;margin:0">I’ve built the sales systems behind businesses doing $250,000 and $300,000+ a month.</p></div>
 </div></section>
 '''
     h += book("Pick a time. I’ll look at your Google listing and website first.", e(cal_body), kicker="Your complimentary audit")
@@ -262,7 +262,7 @@ def growth(sac=False):
 '''
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
 '''
-    h += who(" I started out selling face to face on a gym floor. Later I built a sales team from zero at a startup and ran sales for founder-led companies. Eight years in, I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and our son.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I walked into a company with no sales system, built one, and took it from $70,000 a month to $250,000. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(GROW_QA)
     h += quick([
         ("Do you do Google Ads management?", ("Yes. Google Ads management for service businesses in Sacramento and Roseville, sometimes called PPC. You pay Google directly." if sac else "Yes. Google Ads management for local service businesses in Roseville and the Sacramento area, sometimes called PPC. You pay Google directly.")),
@@ -357,7 +357,7 @@ def coach():
     h += check()
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
 '''
-    h += who(" I started out selling face to face on a gym floor. Later I built a sales team from zero at a startup and ran sales for founder-led companies. Eight years in, I still take sales calls every week. I live in Roseville with my wife and our son, and you deal with me, start to finish.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I walked into a company with no sales system, built one, and took it from $70,000 a month to $250,000. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(COACH_QA)
     h += quick([
         ("Are you a small business coach?", "Yes. I’m a small business coach for owner-run companies that already have customers and want more of them."),
@@ -424,7 +424,7 @@ def home():
 <p class="result-line">$4.08 came back for every $1 one client spent on ads. In one spring, $12,149 went in and $49,616 came out.</p>
 </div></section>
 '''
-    h += who(" I started out selling face to face on a gym floor. Later I built a sales team from zero at a startup and ran sales for founder-led companies. Eight years in, I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and our son.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I walked into a company with no sales system, built one, and took it from $70,000 a month to $250,000. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(HOME_QA)
     h += close("Let’s get you more customers.", "Book a free call. I look you up first.")
     h += footer("Websites, ads and business coaching for owner-run businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills. Glad to meet in person. Outside the area, we meet on Zoom.",
