@@ -381,7 +381,7 @@ def coach():
 '''
     h += book("Pick a time. We’ll find your next 10 customers.", "Free, 30 minutes, on Zoom or in person. I look you up first. Then we work out where your next 10 customers can come from. You keep that either way.")
     h += check()
-    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h" class="vh">What an owner says</h2>{rev_card(AVERY, "coaching company owner.")}</div></section>
+    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{said()}</div></section>
 '''
     h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(COACH_QA)
