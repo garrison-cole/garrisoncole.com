@@ -23,7 +23,6 @@ LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut ou
 LARAYE_ATTRIBUTION = "wedding florist, Auburn."
 GROWTH_CLAIM = "I’ve grown online businesses from $5,000 a month to more than $300,000 a month."
 GROWTH_TIMEFRAME = ""   # blank: no time frame shown
-THUMBTACK = "https://www.thumbtack.com/ca/roseville/web-design/garrison-cole-websites-for-local-businesses/service/595967527377379336"
 
 R = {r["name"]: r for r in json.load(open(os.path.join(ROOT, "b", "reviews.json")))["reviews"]}
 AVERY, LARAYE = R["Avery A."], R["LaRaye E."]
@@ -447,7 +446,6 @@ def home():
 <article class="owner"><button type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn" aria-label="Open the wedding florist site"><img src="/work-florist-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button><p class="owner-cap">A site I built. Wedding florist, Auburn.</p></article>
 <article class="owner"><button type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company" aria-label="Open the coaching company site"><img src="/work-coaching-v2-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></button><p class="owner-cap">A site I built. Coaching company.</p></article>
 </div>
-<a class="tt" href="{THUMBTACK}" target="_blank" rel="noopener">Reviews on Thumbtack</a>
 <p class="result-line">$4.08 came back for every $1 one client spent on ads. In one spring, $12,149 went in and $49,616 came out.</p>
 </div></section>
 '''
