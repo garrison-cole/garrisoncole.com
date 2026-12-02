@@ -67,28 +67,6 @@ p{margin:0}
 .pause{position:absolute;right:18px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,241,236,.3);background:rgba(10,20,34,.5);color:var(--chalk);cursor:pointer;display:grid;place-items:center}
 .pause svg{width:14px;height:14px}
 
-/* 336 BAR */
-.bar-sec{position:relative;height:280vh;background:linear-gradient(var(--deck),#0B1626 40%,var(--deck))}
-.bar-stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:60px 16px 30px}
-.bar-stick:before{content:"";position:absolute;left:50%;top:50%;width:min(1100px,140vw);height:min(1100px,140vw);transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(77,195,184,.10),transparent 60%);pointer-events:none}
-.count{position:relative;text-align:center}
-.count .num{font-family:var(--sten);font-size:clamp(6rem,22vw,15rem);line-height:.85;color:var(--chalk);font-variant-numeric:tabular-nums;text-shadow:0 0 60px rgba(210,174,82,.18)}
-.count .num.done{color:var(--brass)}
-.count .unit{font-family:var(--sten);font-size:clamp(1rem,2.4vw,1.5rem);letter-spacing:.3em;color:var(--steel);margin-top:8px}
-.count .kg{font-family:var(--body);font-size:.85rem;letter-spacing:.14em;color:var(--steel2);margin-top:4px;font-variant-numeric:tabular-nums}
-.barsvg{width:min(1060px,100%);margin-top:34px;overflow:visible}
-.plate{transition:transform .55s cubic-bezier(.3,1.35,.5,1),opacity .2s}
-.plate.off-l{transform:translateX(-520px);opacity:0}
-.plate.off-r{transform:translateX(520px);opacity:0}
-.bar-lines{margin-top:30px;text-align:center;min-height:5.2em}
-.bar-lines .l1{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,3.6vw,2.6rem);opacity:0;transform:translateY(14px);transition:.6s var(--ease)}
-.bar-lines .l2{margin-top:10px;font-size:.86rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel);opacity:0;transform:translateY(10px);transition:.6s .25s var(--ease)}
-.bar-lines.show .l1,.bar-lines.show .l2{opacity:1;transform:none}
-.bar-label{position:absolute;top:70px;left:24px;font-family:var(--sten);font-size:.74rem;letter-spacing:.26em;color:var(--steel2)}
-.bar-steps{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
-.bar-steps i{width:22px;height:3px;background:rgba(141,153,166,.25);border-radius:2px;transition:background .3s}
-.bar-steps i.on{background:var(--brass)}
-
 /* SIGNAL FLAGS */
 .signal{position:relative;padding:130px 0 120px;background:radial-gradient(ellipse at 80% 0%,rgba(15,95,99,.35),transparent 55%),var(--deck)}
 .sec-head{max-width:760px}
@@ -135,15 +113,6 @@ p{margin:0}
 .watch .now{margin-top:18px;font-family:var(--sten);letter-spacing:.12em;color:var(--sea-deep);font-size:1rem}
 .watch .btn{margin-top:30px}
 
-/* OCEAN BAND */
-.band{position:relative;min-height:78vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
-.band picture,.band img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;z-index:-2;will-change:transform}
-.band:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,20,34,.85) 0%,rgba(10,20,34,.15) 40%,rgba(10,20,34,.55) 75%,var(--deck) 100%)}
-.band .wrap{width:100%;padding-bottom:90px}
-.band .big{font-family:var(--sten);font-size:clamp(2.6rem,9vw,7.4rem);line-height:.95;letter-spacing:.02em}
-.band .big b{color:var(--sea);font-weight:400}
-.band .who{margin-top:16px;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel)}
-
 /* DECK LOG */
 .log{padding:120px 0;background:var(--deck)}
 .log .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,80px);align-items:start}
@@ -163,18 +132,43 @@ p{margin:0}
 .feed .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important;max-width:540px!important}
 .feed .ph{display:grid;place-items:center;text-align:center;min-height:420px;border-radius:14px;background:linear-gradient(160deg,#13233a,#0b1626);color:var(--steel);font-size:.9rem;padding:24px}
 
-/* ROLL CALL */
-.roll{position:relative;padding:130px 0;overflow:hidden;isolation:isolate;text-align:center}
-.roll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.roll:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--deck),rgba(10,20,34,.72) 25%,rgba(10,20,34,.72) 75%,var(--deck))}
-.roll .n{font-family:var(--sten);font-size:clamp(5rem,18vw,12rem);line-height:.9;color:var(--chalk);font-variant-numeric:tabular-nums}
-.roll .n span{color:var(--sea)}
-.roll .lbl{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);margin-top:10px}
-.roll .sub{margin-top:14px;color:#C4CBD3}
-.roll a.ig{display:inline-flex;margin-top:26px;color:var(--sea);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(77,195,184,.4);padding-bottom:2px}
-.ticks{display:flex;justify-content:center;gap:5px;margin:26px auto 0;max-width:520px;flex-wrap:wrap}
-.ticks i{width:4px;height:18px;background:rgba(243,241,236,.18);border-radius:1px}
-.ticks i.on{background:var(--brass)}
+/* FIT */
+.fit{padding:120px 0 40px;background:var(--deck)}
+.fitgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:40px}
+.fitcol{border-radius:22px;padding:32px clamp(22px,3vw,38px);border:1px solid rgba(141,153,166,.22)}
+.fitcol.yes{background:linear-gradient(160deg,rgba(77,195,184,.12),rgba(15,28,46,.9));border-color:rgba(77,195,184,.35)}
+.fitcol.no{background:rgba(15,28,46,.6)}
+.fitcol h3{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:12px}
+.fitcol .dot{width:12px;height:12px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 5px rgba(77,195,184,.18)}
+.fitcol.no .dot{background:var(--steel2);box-shadow:0 0 0 5px rgba(141,153,166,.14)}
+.fitcol ul{list-style:none;margin:20px 0 0;padding:0}
+.fitcol li{position:relative;padding:12px 0 12px 32px;border-top:1px solid rgba(141,153,166,.14);font-size:1.02rem;color:#D9DEE3}
+.fitcol li:first-child{border-top:0}
+.fitcol li:before{position:absolute;left:0;top:12px;font-weight:800;font-family:var(--head)}
+.fitcol.yes li:before{content:"\2713";color:var(--sea)}
+.fitcol.no li:before{content:"\2715";color:var(--steel2)}
+.fitcol.no li{color:#AEB7C1}
+.fitcol a{color:var(--sea)}
+/* WINS */
+.wins{position:relative;padding:130px 0 110px;overflow:hidden;isolation:isolate}
+.winsbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35}
+.wins:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--deck),rgba(10,20,34,.8) 20%,rgba(10,20,34,.88) 80%,var(--deck))}
+.winshead{text-align:center}
+.wins .n{font-family:var(--sten);font-size:clamp(4.5rem,15vw,10rem);line-height:.9;color:var(--chalk);font-variant-numeric:tabular-nums;margin-top:10px}
+.wins .n span{color:var(--sea)}
+.wins .lbl{font-family:var(--head);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.7rem);margin-top:10px;color:#D9DEE3}
+.wall{columns:3 300px;column-gap:20px;margin-top:56px}
+.win{break-inside:avoid;margin:0 0 20px;background:#F3F1EC;color:var(--ink);border-radius:20px 20px 20px 6px;padding:22px 22px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);opacity:0;transform:translateY(18px);transition:.6s var(--ease)}
+.win.alt{background:#E4F5F3}
+.win.kat{background:var(--deck2);color:var(--chalk);border:1px solid rgba(77,195,184,.3);border-radius:20px 20px 6px 20px}
+.win.in{opacity:1;transform:none}
+.win .chip{display:inline-block;font-family:var(--head);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:var(--sea);color:#06202A;padding:6px 10px;border-radius:999px}
+.win.kat .chip{background:var(--brass);color:#1d1400}
+.win blockquote{margin:14px 0 0;font-size:1.02rem;line-height:1.55}
+.win figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#5C6878}
+.win.kat figcaption{color:var(--steel)}
+.winsnote{text-align:center;margin-top:24px;font-size:.8rem;color:var(--steel2)}
+.winsnote a{color:var(--sea)}
 
 /* REPORT IN */
 .final{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate;padding:120px 22px}
@@ -205,16 +199,13 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   .hero-top{top:40px}
   .navy{display:none}
   .entry{grid-template-columns:70px 1fr}
-  .bar-sec{height:240vh}
+  .fitgrid{grid-template-columns:1fr}
   .concept .cl{display:none}.concept{font-size:.62rem;letter-spacing:.06em}
-  .barsvg{width:118vw;max-width:none;margin-left:0}
-  .count .num{font-size:clamp(6rem,30vw,9rem)}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .bar-sec{height:auto}.bar-stick{position:relative;height:auto;min-height:100svh}
+  .win{opacity:1;transform:none}
   .entry{opacity:1;transform:none}
-  .bar-lines .l1,.bar-lines .l2{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -227,59 +218,50 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   <img class="poster" src="assets/chalk-1920.webp" srcset="assets/chalk-960.webp 960w, assets/chalk-1920.webp 1920w" sizes="100vw" alt="" aria-hidden="true">
   <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true"></video>
   <div class="hero-top">
-    <div class="clock"><span id="clk">0500</span><small>FIRST LIGHT</small></div>
-    <div class="navy">NAVY VET<br>AMERICAN RECORD BENCH 336</div>
+    <div class="clock"><small>@KATYLIFTZ · 758K</small></div>
+    <div class="navy">AMERICAN RECORD BENCH 336</div>
   </div>
   <div class="hero-inner">
     <img class="logo" src="assets/logo.png" width="360" height="312" alt="Gladiators Coaching">
     <h1>Build A Body That Looks Like <em>You Lift.</em></h1>
-    <p class="sub">Strategy, education, and mindset coaching to build that slutty waist, big bicep, dumptruck combo with the gut health and metabolic support you need to sustain it.</p>
+    <p class="sub">Strategy, education, and mindset coaching to build a strong, lean body you’re proud of, with the gut health and metabolic support you need to keep it.</p>
     <div class="ctas">
       <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="open"><i></i>Applications open</div>
     </div>
   </div>
-  <div class="scrollcue">LOAD THE BAR<span></span></div>
+  <div class="scrollcue">SCROLL<span></span></div>
   <button class="pause" id="pauseBtn" aria-label="Pause background video"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
 </header>
 
-<!-- 336 BAR -->
-<section class="bar-sec" id="bar" aria-label="American record bench press">
-  <div class="bar-stick">
-    <div class="bar-label">THE BAR · 152.5 KG</div>
-    <div class="count" aria-live="polite">
-      <div class="num" id="lbs">44</div>
-      <div class="unit">LBZ</div>
-      <div class="kg" id="kgs">20.0 KG</div>
+
+<!-- WHO IT'S FOR -->
+<section class="fit" id="fit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag">Is this you?</div>
+      <h2>Built for women who already show up.</h2>
     </div>
-    <svg class="barsvg" id="barsvg" viewBox="0 0 1000 240" aria-hidden="true">
-      <defs>
-        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EDF2"/><stop offset=".45" stop-color="#9AA5B1"/><stop offset="1" stop-color="#4A535E"/></linearGradient>
-        <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FB"/><stop offset=".5" stop-color="#AEB7C1"/><stop offset="1" stop-color="#5E6773"/></linearGradient>
-        <linearGradient id="pRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E1520"/><stop offset=".5" stop-color="#D8293A"/><stop offset="1" stop-color="#7C121C"/></linearGradient>
-        <linearGradient id="pGreen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#11552F"/><stop offset=".5" stop-color="#25A35A"/><stop offset="1" stop-color="#0F4A29"/></linearGradient>
-        <pattern id="knurl" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#9AA5B1"/><path d="M0 0h2v2H0z" fill="#6B7581"/></pattern>
-      </defs>
-      <!-- shaft -->
-      <rect x="250" y="113" width="500" height="14" rx="3" fill="url(#steel)"/>
-      <rect x="330" y="113" width="120" height="14" fill="url(#knurl)" opacity=".7"/>
-      <rect x="550" y="113" width="120" height="14" fill="url(#knurl)" opacity=".7"/>
-      <!-- inner collars (bar) -->
-      <rect x="232" y="101" width="18" height="38" rx="3" fill="url(#chrome)"/>
-      <rect x="750" y="101" width="18" height="38" rx="3" fill="url(#chrome)"/>
-      <!-- sleeves -->
-      <rect x="40" y="108" width="192" height="24" rx="4" fill="url(#chrome)"/>
-      <rect x="768" y="108" width="192" height="24" rx="4" fill="url(#chrome)"/>
-      <g id="plates"></g>
-      <!-- floor shadow -->
-      <ellipse cx="500" cy="232" rx="420" ry="6" fill="rgba(0,0,0,.35)"/>
-    </svg>
-    <div class="bar-lines" id="barLines">
-      <div class="l1">American record. 2019.</div>
-      <div class="l2">152.5 kg bench · USAPL Collegiate Nationals · April 12, 2019</div>
+    <div class="fitgrid">
+      <div class="fitcol yes">
+        <h3><span class="dot"></span>This is for you if</h3>
+        <ul>
+          <li>You train, you track, you're doing "everything right," and your body still doesn't look like you lift.</li>
+          <li>Your schedule is a mess of shifts, travel, kids and a real career.</li>
+          <li>You want to build muscle and actually see it in the mirror.</li>
+          <li>You're ready to start now and let an expert take the guessing out of it.</li>
+        </ul>
+      </div>
+      <div class="fitcol no">
+        <h3><span class="dot"></span>It's not for you if</h3>
+        <ul>
+          <li>You want a quick fix you can quit in a month.</li>
+          <li>You'd rather keep guessing on leg day.</li>
+          <li>You're not in a spot to invest in coaching right now. Her free tutorials on <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a> are the place to start.</li>
+        </ul>
+      </div>
     </div>
-    <div class="bar-steps" id="barSteps" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -287,7 +269,7 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
 <section class="signal" id="signal">
   <div class="wrap">
     <div class="sec-head">
-      <div class="tag">Hoist your signal</div>
+      <div class="tag">Pick yours</div>
       <h2>What's in your way?</h2>
       <p>Pick the flag that sounds like your week. Katie has something to say about every one of them.</p>
     </div>
@@ -295,8 +277,8 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     <div class="mast">
       <div class="pole" aria-hidden="true"><div class="halyard"></div><svg class="hoisted" id="hoisted" viewBox="0 0 60 40"></svg></div>
       <div class="card empty" id="card" aria-live="polite">
-        <div class="code" id="cCode">AWAITING SIGNAL</div>
-        <blockquote id="cQuote">Tap a flag. It runs up the line and Katie answers.</blockquote>
+        <div class="code" id="cCode">PICK A FLAG</div>
+        <blockquote id="cQuote">Tap a flag and Katie answers.</blockquote>
         <div class="src" id="cSrc"></div>
         <div class="act" id="cAct" hidden>
           <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
@@ -304,7 +286,28 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
         </div>
       </div>
     </div>
-    <p class="flagnote">Each one is the real maritime signal flag for its first letter.</p>
+    
+  </div>
+</section>
+
+<!-- CLIENT WINS -->
+<section class="wins grain" id="wins">
+  <img class="winsbg" src="assets/chalk-1920.webp" srcset="assets/chalk-960.webp 960w, assets/chalk-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="winshead">
+      <div class="tag">Client wins</div>
+      <div class="n" id="rollN" aria-label="2,500 plus">0<span>+</span></div>
+      <div class="lbl">women and counting. Here's what a few of them said.</div>
+    </div>
+    <div class="wall">
+      <figure class="win"><div class="chip">&minus;10 lb · &minus;4% body fat</div><blockquote>I started with this group early May and I'm down 10 pounds, 4% body fat and down three full points of visceral fat!! PLUS I've maintained that muscle gain of 3 lbs without loosing any of it! Today my doctor told me I was the healthiest she's ever seen me.</blockquote><figcaption>Gladiators client</figcaption></figure>
+      <figure class="win alt"><div class="chip">+5 lb muscle</div><blockquote>My dexa body scan showed i gained 5lbs of muscle lost 2 lbs subcutaneous fat and 1/2 lb visceral fat. And the best news i increased my bone density!!!!!</blockquote><figcaption>Gladiators client</figcaption></figure>
+      <figure class="win"><div class="chip">Mind first</div><blockquote>I know I didn't get started with the umph I thought I would, but this program has been so good for me mentally it's kinda crazy. I joined just to look better physically and now feel that's not even in my top 10 reasons to join this program.</blockquote><figcaption>Gladiators client, one month in</figcaption></figure>
+      <figure class="win"><div class="chip">Leg day, handled</div><blockquote>Stop playing guesswork with your leg day and let an expert handle it.</blockquote><figcaption>Gladiators client</figcaption></figure>
+      <figure class="win kat"><div class="chip">7.5 lb weighted pull-ups</div><blockquote>My client got so fit she started her own fitness page!!!</blockquote><figcaption>Katie</figcaption></figure>
+      <figure class="win kat alt"><div class="chip">Leaner · stronger</div><blockquote>All we've done with this client is strength optimization through perfect macros. She's leaner, stronger, more muscular. Huge downside to the Gladiator method, she had to sell a ton of her clothes bc they were too big.</blockquote><figcaption>Katie</figcaption></figure>
+    </div>
+    <p class="winsnote">Shared by Katie in her Client wins highlight on <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a>. Names left off.</p>
   </div>
 </section>
 
@@ -327,7 +330,7 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     <div>
       <div class="tag">On your watch</div>
       <h2>We coach women to lose fat &amp; build strong muscle on <em>insane schedules.</em></h2>
-      <p class="lead">Night shifts, duty days, a 6 AM flight, the kids' practices. That's a real schedule, and the plan gets built around it.</p>
+      <p class="lead">Night shifts, a 6 AM flight, back-to-back meetings, the kids' practices. That's a real schedule, and the plan gets built around it.</p>
       <div class="now" id="nowLine">IT'S 0500 WHERE YOU ARE. PLENTY OF DAY LEFT.</div>
       <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -335,26 +338,18 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   </div>
 </section>
 
-<!-- OCEAN BAND -->
-<section class="band grain" aria-label="Katie's line">
-  <picture><source media="(max-width:860px)" srcset="assets/ocean-960.webp"><img id="oceanImg" src="assets/ocean-1920.webp" alt="" loading="lazy" width="1920" height="1072"></picture>
-  <div class="wrap">
-    <div class="big">MIND <b>→</b> BODY <b>→</b><br>LIFE BABY</div>
-    <div class="who">Katie Salerni · @katyliftz</div>
-  </div>
-</section>
 
 <!-- DECK LOG -->
 <section class="log" id="log">
   <div class="wrap">
     <div>
-      <div class="tag">Deck log</div>
+      <div class="tag">Her story</div>
       <h2 style="font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-top:14px">The woman behind the bar.</h2>
       <div class="entries" id="entries">
         <div class="entry"><div class="yr">2012</div><div class="tx"><span class="typed">Picks up a barbell.</span></div></div>
-        <div class="entry"><div class="yr">2015</div><div class="tx"><span class="typed">Starts powerlifting at the U.S. Naval Academy.</span></div></div>
+        <div class="entry"><div class="yr">2015</div><div class="tx"><span class="typed">Starts competing in powerlifting.</span><small>U.S. Naval Academy. Navy vet.</small></div></div>
         <div class="entry"><div class="yr">2019</div><div class="tx"><span class="typed">American record bench. Collegiate national champion.</span><small>152.5 kg (336 lb) · USAPL Collegiate Nationals</small></div></div>
-        <div class="entry"><div class="yr">NOW</div><div class="tx"><span class="typed">Navy vet. 2,500+ women coached, and counting.</span></div></div>
+        <div class="entry"><div class="yr">NOW</div><div class="tx"><span class="typed">2,500+ women coached, and counting.</span></div></div>
       </div>
     </div>
     <div class="feed">
@@ -364,23 +359,12 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   </div>
 </section>
 
-<!-- ROLL CALL -->
-<section class="roll" id="roll">
-  <img src="assets/deck-1920.webp" srcset="assets/deck-960.webp 960w, assets/deck-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
-  <div class="wrap">
-    <div class="tag">Roll call</div>
-    <div class="n" id="rollN" aria-label="2,500 plus">0<span>+</span></div>
-    <div class="lbl">women and counting.</div>
-    <div class="ticks" id="ticksRoll" aria-hidden="true"></div>
-    <a class="ig" href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">See their wins on Instagram</a>
-  </div>
-</section>
 
 <!-- REPORT IN -->
 <section class="final" id="final">
   <img src="assets/tunnel-1920.webp" srcset="assets/tunnel-960.webp 960w, assets/tunnel-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
   <div>
-    <div class="tag">Report in</div>
+    <div class="tag">Your turn</div>
     <h2>I help women who are doing <em>"everything right..."</em> finally get results.</h2>
     <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -420,67 +404,7 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     else { v.pause(); pb.setAttribute('aria-label','Play background video'); pb.innerHTML='<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg>'; }
   });
 
-  /* ---------- 336 BAR ---------- */
-  // IPF loading for 152.5 kg: bar 20, then per side 25, 25, 10, 2.5, 1.25, collar 2.5
-  var plateSpec = [
-    {kg:25, w:34, h:212, fill:'url(#pRed)'},
-    {kg:25, w:34, h:212, fill:'url(#pRed)'},
-    {kg:10, w:24, h:212, fill:'url(#pGreen)'},
-    {kg:2.5,w:15, h:92,  fill:'url(#pRed)'},
-    {kg:1.25,w:11,h:72,  fill:'url(#chrome)'},
-    {kg:2.5,w:20, h:46,  fill:'url(#chrome)', collar:true}
-  ];
-  var g = document.getElementById('plates'), NS='http://www.w3.org/2000/svg';
-  var steps=[], xl=230, xr=770;
-  plateSpec.forEach(function(p,i){
-    var pair=[];
-    [['l',xl-p.w],['r',xr]].forEach(function(side){
-      var grp=document.createElementNS(NS,'g'); grp.setAttribute('class','plate off-'+side[0]);
-      var y=120-p.h/2;
-      var r=document.createElementNS(NS,'rect');
-      r.setAttribute('x',side[1]); r.setAttribute('y',y); r.setAttribute('width',p.w); r.setAttribute('height',p.h); r.setAttribute('rx',p.collar?4:3); r.setAttribute('fill',p.fill);
-      grp.appendChild(r);
-      if(!p.collar && p.h>200){
-        var t=document.createElementNS(NS,'rect'); t.setAttribute('x',side[1]+3); t.setAttribute('y',y+6); t.setAttribute('width',p.w-6); t.setAttribute('height',p.h-12); t.setAttribute('rx',2); t.setAttribute('fill','none'); t.setAttribute('stroke','rgba(255,255,255,.14)'); grp.appendChild(t);
-        var lbl=document.createElementNS(NS,'text'); lbl.setAttribute('x',side[1]+p.w/2); lbl.setAttribute('y',120); lbl.setAttribute('fill','rgba(255,255,255,.85)'); lbl.setAttribute('font-size','11'); lbl.setAttribute('font-family','Saira Stencil One, sans-serif'); lbl.setAttribute('text-anchor','middle'); lbl.setAttribute('transform','rotate(-90 '+(side[1]+p.w/2)+' 120)'); lbl.setAttribute('dy','4'); lbl.textContent=p.kg+' KG'; grp.appendChild(lbl);
-      }
-      if(p.collar){ var k=document.createElementNS(NS,'rect'); k.setAttribute('x',side[0]==='l'?side[1]-10:side[1]+p.w); k.setAttribute('y',94); k.setAttribute('width',10); k.setAttribute('height',12); k.setAttribute('rx',2); k.setAttribute('fill','#C9D0D7'); grp.appendChild(k); }
-      g.appendChild(grp); pair.push(grp);
-    });
-    xl-=p.w+1; xr+=p.w+1;
-    steps.push({kg:p.kg, els:pair});
-  });
-  var totals=[20]; steps.forEach(function(s,i){ totals.push(totals[i]+s.kg*2); });
-  var stepsEl=document.getElementById('barSteps');
-  steps.forEach(function(){ stepsEl.appendChild(document.createElement('i')); });
-  var lbsEl=document.getElementById('lbs'), kgEl=document.getElementById('kgs'), lines=document.getElementById('barLines');
-  var shownKg=20, targetKg=20, loaded=-1, raf=null;
-  function toLb(kg){ return Math.round(kg*2.20462); }
-  function render(kg){ lbsEl.textContent=toLb(kg); kgEl.textContent=kg.toFixed(1)+' KG'; }
-  function tween(){
-    var d=targetKg-shownKg;
-    if(Math.abs(d)<.05){ shownKg=targetKg; render(shownKg); raf=null; return; }
-    shownKg+=d*.16; render(shownKg); raf=requestAnimationFrame(tween);
-  }
-  function setLoaded(n){
-    if(n===loaded) return; loaded=n;
-    steps.forEach(function(s,i){ s.els.forEach(function(e){ e.classList.toggle('off-l', i>n && e.classList.contains('plate') && e.querySelector('rect').getAttribute('x')<500); e.classList.toggle('off-r', i>n && e.querySelector('rect').getAttribute('x')>=500); }); stepsEl.children[i].classList.toggle('on', i<=n); });
-    targetKg=totals[n+1]; if(!raf) raf=requestAnimationFrame(tween);
-    var done = n===steps.length-1;
-    lbsEl.classList.toggle('done', done); lines.classList.toggle('show', done);
-  }
-  var barSec=document.getElementById('bar');
-  if(RM){ setLoaded(steps.length-1); shownKg=152.5; render(152.5); }
-  else {
-    var onScroll=function(){
-      var r=barSec.getBoundingClientRect(), span=r.height-window.innerHeight;
-      var p=Math.min(1,Math.max(0,-r.top/span));
-      var n=Math.min(steps.length-1, Math.floor(p*(steps.length+0.6))-1);
-      setLoaded(n);
-    };
-    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  }
-
+  var NS='http://www.w3.org/2000/svg';
   /* ---------- SIGNAL FLAGS ---------- */
   var FLAGS = {
     K:'<rect width="30" height="40" fill="#F5C400"/><rect x="30" width="30" height="40" fill="#1D4EA8"/>',
@@ -510,7 +434,7 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     void hoisted.offsetWidth; requestAnimationFrame(function(){ hoisted.classList.add('up'); });
     card.classList.remove('empty'); cQuote.style.opacity=0;
     setTimeout(function(){
-      cCode.textContent='SIGNAL RECEIVED · '+it.code+' · '+it.word.toUpperCase();
+      cCode.textContent=it.word.toUpperCase();
       cQuote.textContent=it.q;
       cSrc.innerHTML=it.src+' · <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">@katyliftz</a>';
       cAct.hidden=false; cQuote.style.opacity=1;
@@ -545,16 +469,12 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   }
   tick(); setInterval(tick, RM?60000:1000);
 
-  /* hero clock: count up to 0500 once */
-  var clk=document.getElementById('clk');
-  if(!RM){ var c=0; var ci=setInterval(function(){ c+=13; if(c>=300){c=300; clearInterval(ci);} clk.textContent=pad(Math.floor(c/60))+pad(c%60); },24); }
-
   /* ---------- reveal + counters ---------- */
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting) return;
       var t=e.target;
-      if(t.classList.contains('entry')){ t.classList.add('in'); }
+      if(t.classList.contains('entry')||t.classList.contains('win')){ t.classList.add('in'); }
       if(t.id==='rollN'){ countRoll(); }
       if(t.id==='final'){ t.classList.add('in'); }
       if(t.id==='embedSlot'){ loadEmbed(); }
@@ -562,15 +482,14 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     });
   },{threshold:.3, rootMargin:'0px 0px -8% 0px'});
   document.querySelectorAll('.entry').forEach(function(e,i){ e.style.transitionDelay=(i*.12)+'s'; io.observe(e); });
+  document.querySelectorAll('.win').forEach(function(e,i){ e.style.transitionDelay=((i%3)*.1)+'s'; io.observe(e); });
   ['rollN','final','embedSlot'].forEach(function(id){ io.observe(document.getElementById(id)); });
 
-  var tr=document.getElementById('ticksRoll'); for(var j=0;j<50;j++) tr.appendChild(document.createElement('i'));
-  function countRoll(){
+    function countRoll(){
     var el=document.getElementById('rollN'), end=2500, dur=RM?0:1800, t0=performance.now();
     function f(now){
       var p=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-p,3), v=Math.round(end*e);
       el.innerHTML=v.toLocaleString('en-US')+'<span>+</span>';
-      var on=Math.round(50*e); for(var k=0;k<50;k++) tr.children[k].classList.toggle('on',k<on);
       if(p<1) requestAnimationFrame(f);
     }
     requestAnimationFrame(f);
@@ -582,16 +501,6 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     if(embedded) return; embedded=true;
     document.getElementById('embedSlot').innerHTML='<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgVGI-nG_6v/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;margin:0;max-width:540px;min-width:0;padding:0;width:100%"><a href="https://www.instagram.com/p/DgVGI-nG_6v/" target="_blank" rel="noopener" style="display:block;padding:40px 20px;text-align:center;color:#0A1422;font-family:Montserrat,sans-serif">View this post on Instagram</a></blockquote>';
     var s=document.createElement('script'); s.async=true; s.src='https://www.instagram.com/embed.js'; document.body.appendChild(s);
-  }
-
-  /* ocean parallax */
-  var oc=document.getElementById('oceanImg');
-  if(!RM && oc){
-    window.addEventListener('scroll',function(){
-      var r=oc.parentNode.parentNode.getBoundingClientRect();
-      if(r.bottom<0||r.top>innerHeight) return;
-      oc.style.transform='translateY('+(-(r.top/innerHeight)*60-40).toFixed(1)+'px)';
-    },{passive:true});
   }
 
   /* mobile apply dock */
