@@ -1,0 +1,18 @@
+Stand-in media for the Agent Landscapes homepage preview (Dec 2 2026).
+All from Pexels under the Pexels License (free for commercial use, no attribution required): https://www.pexels.com/license/
+Replace with Agent Landscapes' own project photos before launch.
+
+hero.mp4 / hero.jpg      Pexels videos 18531392 (deck at dusk), 32054992 (bulb lights at night), 13265279 (fire pit)
+hardscape-photo.jpg      Pexels photo 7546775
+turf.mp4 / turf.jpg      Pexels video 39334564
+lighting.mp4 / .jpg      Pexels video 35255670 (garden globe light)
+irrigation.mp4 / .jpg    Pexels video 5514357 (sprinkler)
+band.mp4 / band.jpg      Pexels video 5617372 (backyard dinner under string lights)
+final.jpg                Pexels photo 7510489
+hour4-photo.jpg          Pexels photo 13871294
+hour6-photo.jpg          Pexels photo 13871307
+hour8-photo.jpg          Pexels photo 13871249
+lighting-photo.jpg       Pexels photo 19740269
+planting-photo.jpg       Pexels photo 34553671
+wall-photo.jpg           Pexels photo 40098551
+Video pages: https://www.pexels.com/video/<id>/   Photo pages: https://www.pexels.com/photo/<id>/

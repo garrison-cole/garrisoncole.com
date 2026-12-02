@@ -1,0 +1,14 @@
+Stand-in media for the Stacy's Cleaning Services homepage preview (Dec 2 2026).
+All from Pexels under the Pexels License (free for commercial use, no attribution required): https://www.pexels.com/license/
+Replace with Stacy's own photos before launch.
+
+hero.mp4 / hero.jpg   Pexels videos 7533207 (white living room), 15887084 (bright living room), 2934978 (sunlit dining table)
+final.jpg             Frame from Pexels video 15887084
+band.mp4 / band.jpg   Pexels video 38675645 (sheer curtains in a breeze)
+windows.mp4 / .jpg    Pexels video 6548932 (window with plant)
+kitchen-photo.jpg     Pexels photo 2635038
+bath-photo.jpg        Pexels photo 7601170
+bedroom-photo.jpg     Pexels photo 40080688
+living-photo.jpg      Pexels photo 36777534
+movein-photo.jpg      Pexels photo 4258277
+Video pages: https://www.pexels.com/video/<id>/   Photo pages: https://www.pexels.com/photo/<id>/
