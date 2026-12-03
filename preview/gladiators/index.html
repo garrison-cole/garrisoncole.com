@@ -67,40 +67,31 @@ p{margin:0}
 .pause{position:absolute;right:18px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,241,236,.3);background:rgba(10,20,34,.5);color:var(--chalk);cursor:pointer;display:grid;place-items:center}
 .pause svg{width:14px;height:14px}
 
-/* SIGNAL FLAGS */
-.signal{position:relative;padding:130px 0 120px;background:radial-gradient(ellipse at 80% 0%,rgba(15,95,99,.35),transparent 55%),var(--deck)}
 .sec-head{max-width:760px}
 .sec-head h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin-top:14px}
 .sec-head p{margin-top:16px;color:#C4CBD3;font-size:1.06rem}
-.flags{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
-.flag-btn{appearance:none;border:1px solid rgba(141,153,166,.25);background:rgba(15,28,46,.7);color:var(--chalk);border-radius:16px;padding:16px 18px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;min-width:132px;flex:1 1 132px;transition:border-color .2s,transform .2s var(--ease),background .2s;font-family:var(--body)}
-.flag-btn:hover{border-color:var(--sea);transform:translateY(-3px)}
-.flag-btn[aria-pressed="true"]{border-color:var(--brass);background:rgba(210,174,82,.08)}
-.flag-btn svg{width:72px;height:48px;box-shadow:0 4px 14px rgba(0,0,0,.4);border-radius:2px;overflow:hidden}
-.flag-btn .w{font-family:var(--head);font-weight:800;font-size:1.05rem}
-.flag-btn .c{font-family:var(--sten);font-size:.68rem;letter-spacing:.24em;color:var(--steel)}
-.mast{margin-top:30px;display:grid;grid-template-columns:120px 1fr;gap:0;align-items:stretch;min-height:340px}
-.pole{position:relative;border-right:0}
-.pole:before{content:"";position:absolute;left:48px;top:0;bottom:0;width:6px;border-radius:3px;background:linear-gradient(90deg,#6c7682,#c9d0d7 45%,#5b646f)}
-.pole:after{content:"";position:absolute;left:42px;top:-8px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6e2a6,var(--brass) 55%,var(--brass-deep))}
-.halyard{position:absolute;left:58px;top:6px;bottom:0;width:1px;background:repeating-linear-gradient(var(--steel) 0 6px,transparent 6px 9px)}
-.hoisted{position:absolute;left:59px;width:58px;height:39px;top:calc(100% - 60px);transition:top 1.1s cubic-bezier(.2,.9,.25,1);transform-origin:left center;animation:wave 2.4s ease-in-out infinite;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.4)}
-.hoisted.up{top:18px}
-@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-3deg) scaleX(.96)}}
-.card{position:relative;border:1px solid rgba(141,153,166,.22);border-radius:22px;padding:38px clamp(22px,4vw,48px);background:linear-gradient(160deg,rgba(15,28,46,.95),rgba(10,20,34,.95));overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(141,153,166,.05) 0 1px,transparent 1px 34px);pointer-events:none}
-.card .code{font-family:var(--sten);font-size:.8rem;letter-spacing:.26em;color:var(--brass)}
-.card blockquote{margin:18px 0 0;font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.35rem);line-height:1.18;color:var(--chalk);transition:opacity .25s}
-.card blockquote:before{content:"\201C";color:var(--sea)}
-.card blockquote:after{content:"\201D";color:var(--sea)}
-.card .src{margin-top:14px;font-size:.82rem;color:var(--steel);letter-spacing:.04em}
-.card .src a{color:var(--sea);text-decoration:none}
-.card .act{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.card .act span{font-size:.92rem;color:#C4CBD3}
-.card.empty blockquote{color:var(--steel2)}
-.card.empty blockquote:before,.card.empty blockquote:after{content:""}
-.flagnote{margin-top:18px;font-size:.78rem;color:var(--steel2)}
-
+/* TRANSFORMATIONS */
+.tx{padding:120px 0;background:radial-gradient(ellipse at 15% 10%,rgba(15,95,99,.35),transparent 55%),var(--deck)}
+.txgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:44px;align-items:start}
+.txmain{margin:0}
+.cmp{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:390/586;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);border:1px solid rgba(141,153,166,.25);touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp img.before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--chalk);box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+.cmp .handle i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--sea);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.cmp .handle i:before,.cmp .handle i:after{content:"";position:absolute;top:50%;width:0;height:0;border:7px solid transparent;margin-top:-7px}
+.cmp .handle i:before{left:6px;border-right-color:#06202A}
+.cmp .handle i:after{right:6px;border-left-color:#06202A}
+.cmp .lab{position:absolute;top:14px;font-family:var(--head);font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(10,20,34,.75);color:var(--chalk);pointer-events:none}
+.cmp .lb{left:14px}.cmp .la{right:14px;background:var(--sea);color:#06202A}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.txmain figcaption,.txcard figcaption{margin-top:14px;font-size:.92rem;color:#AEB7C1}
+.txmain figcaption b,.txcard figcaption b{color:var(--chalk);font-family:var(--head);font-weight:800;font-size:1.05rem;display:block;margin-bottom:2px}
+.txside{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.txcard{margin:0}
+.txcard img{width:100%;height:auto;border-radius:18px;border:1px solid rgba(141,153,166,.22);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.txcard.tall{grid-row:span 2}
+.txnote{margin-top:22px;font-size:.78rem;color:var(--steel2)}
 /* WATCH */
 .watch{background:var(--chalk);color:var(--ink);padding:120px 0;position:relative;overflow:hidden}
 .watch .wrap{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
@@ -193,8 +184,7 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
 @media (max-width:860px){
   .watch .wrap,.log .wrap{grid-template-columns:1fr}
   .dial{max-width:300px}
-  .mast{grid-template-columns:76px 1fr}
-  .pole:before{left:22px}.pole:after{left:16px}.halyard{left:32px}.hoisted{left:33px;width:40px;height:27px}
+  .txgrid{grid-template-columns:1fr}
   .dock{display:block}
   .hero-top{top:40px}
   .navy{display:none}
@@ -265,28 +255,31 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   </div>
 </section>
 
-<!-- SIGNAL FLAGS -->
-<section class="signal" id="signal">
+<!-- TRANSFORMATIONS -->
+<section class="tx" id="tx">
   <div class="wrap">
     <div class="sec-head">
-      <div class="tag">Pick yours</div>
-      <h2>What's in your way?</h2>
-      <p>Pick the flag that sounds like your week. Katie has something to say about every one of them.</p>
+      <div class="tag">Transformations</div>
+      <h2>This is what "finally" looks like.</h2>
+      <p>Real Gladiators clients, shared on Katie's Instagram. Drag the bar to see the change.</p>
     </div>
-    <div class="flags" role="group" aria-label="Pick what's in your way" id="flags"></div>
-    <div class="mast">
-      <div class="pole" aria-hidden="true"><div class="halyard"></div><svg class="hoisted" id="hoisted" viewBox="0 0 60 40"></svg></div>
-      <div class="card empty" id="card" aria-live="polite">
-        <div class="code" id="cCode">PICK A FLAG</div>
-        <blockquote id="cQuote">Tap a flag and Katie answers.</blockquote>
-        <div class="src" id="cSrc"></div>
-        <div class="act" id="cAct" hidden>
-          <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <div class="txgrid">
+      <figure class="txmain">
+        <div class="cmp" id="cmp" style="--pos:50%">
+          <img src="assets/tx1-after.webp" alt="Client after coaching, leaner and more muscular" width="390" height="586">
+          <img class="before" src="assets/tx1-before.webp" alt="Same client before coaching" width="390" height="586">
+          <span class="lab lb">Before</span><span class="lab la">After</span>
+          <div class="handle" aria-hidden="true"><i></i></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="cmpRange">
         </div>
+        <figcaption><b>"She's leaner, stronger, more muscular."</b> Katie on this client, whose friends started asking what she was doing.</figcaption>
+      </figure>
+      <div class="txside">
+        <figure class="txcard tall"><img src="assets/tx2.webp" alt="Client before and after, with her own words: insecure and drained before, secure and confident after" loading="lazy" width="656" height="1103"><figcaption><b>"Best investment I ever made."</b> Client, in her own post</figcaption></figure>
+        <figure class="txcard"><img src="assets/tx3.webp" alt="Client flexing on a mountain summit" loading="lazy" width="524" height="727"><figcaption><b>"I have created a muscle Barbie."</b> Katie</figcaption></figure>
+        <figure class="txcard"><img src="assets/tx4.webp" alt="Client flexing her arm in a mirror selfie, captioned feeling jacked" loading="lazy" width="360" height="476"><figcaption><b>Arms bigger than her coach's.</b> Katie's words, not ours</figcaption></figure>
       </div>
     </div>
-    
   </div>
 </section>
 
@@ -305,7 +298,6 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
       <figure class="win"><div class="chip">Mind first</div><blockquote>I know I didn't get started with the umph I thought I would, but this program has been so good for me mentally it's kinda crazy. I joined just to look better physically and now feel that's not even in my top 10 reasons to join this program.</blockquote><figcaption>Gladiators client, one month in</figcaption></figure>
       <figure class="win"><div class="chip">Leg day, handled</div><blockquote>Stop playing guesswork with your leg day and let an expert handle it.</blockquote><figcaption>Gladiators client</figcaption></figure>
       <figure class="win kat"><div class="chip">7.5 lb weighted pull-ups</div><blockquote>My client got so fit she started her own fitness page!!!</blockquote><figcaption>Katie</figcaption></figure>
-      <figure class="win kat alt"><div class="chip">Leaner · stronger</div><blockquote>All we've done with this client is strength optimization through perfect macros. She's leaner, stronger, more muscular. Huge downside to the Gladiator method, she had to sell a ton of her clothes bc they were too big.</blockquote><figcaption>Katie</figcaption></figure>
     </div>
     <p class="winsnote">Shared by Katie in her Client wins highlight on <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a>. Names left off.</p>
   </div>
@@ -405,40 +397,16 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   });
 
   var NS='http://www.w3.org/2000/svg';
-  /* ---------- SIGNAL FLAGS ---------- */
-  var FLAGS = {
-    K:'<rect width="30" height="40" fill="#F5C400"/><rect x="30" width="30" height="40" fill="#1D4EA8"/>',
-    T:'<rect width="20" height="40" fill="#D0202E"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#1D4EA8"/>',
-    S:'<rect width="60" height="40" fill="#fff"/><rect x="21" y="11" width="18" height="18" fill="#1D4EA8"/>',
-    A:'<path d="M0 0h30v40H0z" fill="#fff"/><path d="M30 0h30L46 20l14 20H30z" fill="#1D4EA8"/>',
-    M:'<rect width="60" height="40" fill="#1D4EA8"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/>'
-  };
-  var ITEMS = [
-    {k:'K', word:'Knowledge', code:'K · KILO', q:'You sometimes don’t need more info just more audacity', src:'Katie on Instagram, Nov 2026'},
-    {k:'T', word:'Time', code:'T · TANGO', q:'We coach women to lose fat & build strong muscle on insane schedules.', src:'Katie’s Instagram bio'},
-    {k:'S', word:'Stress', code:'S · SIERRA', q:'Stressing about the future without planting seeds is a grievous way to suffer fruitlessly', src:'Katie on Instagram, Dec 2, 2026'},
-    {k:'A', word:'Accountability', code:'A · ALFA', q:'Control your inputs, be patient with the outputs.', src:'Katie on Instagram, Dec 2, 2026'},
-    {k:'M', word:'Mindset', code:'M · MIKE', q:'Identity drives behavior stronger than willpower (which is finite)', src:'Katie on Instagram, Nov 29, 2026'}
-  ];
-  var flagsEl=document.getElementById('flags'), hoisted=document.getElementById('hoisted'), card=document.getElementById('card');
-  var cCode=document.getElementById('cCode'), cQuote=document.getElementById('cQuote'), cSrc=document.getElementById('cSrc'), cAct=document.getElementById('cAct');
-  ITEMS.forEach(function(it){
-    var b=document.createElement('button'); b.className='flag-btn'; b.type='button'; b.setAttribute('aria-pressed','false');
-    b.innerHTML='<svg viewBox="0 0 60 40" aria-hidden="true">'+FLAGS[it.k]+'</svg><span class="w">'+it.word+'</span><span class="c">'+it.code+'</span>';
-    b.addEventListener('click',function(){ pick(it,b); });
-    flagsEl.appendChild(b);
-  });
-  function pick(it,b){
-    flagsEl.querySelectorAll('.flag-btn').forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
-    hoisted.classList.remove('up'); hoisted.innerHTML=FLAGS[it.k];
-    void hoisted.offsetWidth; requestAnimationFrame(function(){ hoisted.classList.add('up'); });
-    card.classList.remove('empty'); cQuote.style.opacity=0;
-    setTimeout(function(){
-      cCode.textContent=it.word.toUpperCase();
-      cQuote.textContent=it.q;
-      cSrc.innerHTML=it.src+' · <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">@katyliftz</a>';
-      cAct.hidden=false; cQuote.style.opacity=1;
-    }, RM?0:260);
+  /* ---------- BEFORE / AFTER ---------- */
+  var cmp=document.getElementById('cmp'), rng=document.getElementById('cmpRange');
+  rng.addEventListener('input',function(){ cmp.style.setProperty('--pos', rng.value+'%'); });
+  if(!RM){
+    var hinted=false, cio=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting||hinted) return; hinted=true;
+      var t0=performance.now();
+      (function hint(now){ var p=Math.min(1,(now-t0)/1600), v=50+Math.sin(p*Math.PI*2)*22*(1-p);
+        cmp.style.setProperty('--pos',v+'%'); rng.value=v; if(p<1) requestAnimationFrame(hint); })(t0);
+    },{threshold:.6}); cio.observe(cmp);
   }
 
   /* ---------- WATCH ---------- */
