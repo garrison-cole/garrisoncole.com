@@ -1,223 +1,42 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-base="/preview/gladiators/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gladiators Coaching | Concept preview</title>
-<meta name="description" content="Build a body that looks like you lift. Concept page for Gladiators Coaching by Katie Salerni.">
+<title>Gladiators Coaching | Build a body that looks like you lift</title>
+<meta name="description" content="Strategy, education, and mindset coaching for women. 2,500+ women coached by Katie Salerni.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0A1422">
-<meta property="og:title" content="Gladiators Coaching | Concept preview">
-<meta property="og:description" content="Build a body that looks like you lift.">
+<meta property="og:title" content="Gladiators Coaching | Build a body that looks like you lift">
+<meta property="og:description" content="Strategy, education, and mindset coaching for women. 2,500+ women coached by Katie Salerni.">
 <meta property="og:image" content="https://garrisoncole.com/preview/gladiators/assets/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="/preview/gladiators/assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700&family=Saira+Stencil+One&display=swap">
-<style>
-:root{
-  --deck:#0A1422; --deck2:#0F1C2E; --steel:#8D99A6; --steel2:#5C6878;
-  --sea:#4DC3B8; --sea-deep:#0F5F63; --brass:#D2AE52; --brass-deep:#A8831C;
-  --chalk:#F3F1EC; --ink:#0A1422; --red:#C8202F; --green:#1E8A4C;
-  --head:"Raleway",system-ui,sans-serif; --body:"Montserrat",system-ui,sans-serif; --sten:"Saira Stencil One","Raleway",sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--deck);color:var(--chalk);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
-img,video,svg{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:var(--head);margin:0;line-height:1.05;letter-spacing:-.01em}
-p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.sten{font-family:var(--sten);letter-spacing:.06em}
-.tag{font-family:var(--sten);font-size:.82rem;letter-spacing:.22em;color:var(--brass);text-transform:uppercase}
-:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:6px}
-.btn{display:inline-flex;align-items:center;gap:.6em;background:var(--sea);color:#06202A;font-family:var(--head);font-weight:800;font-size:1.02rem;letter-spacing:.02em;text-decoration:none;padding:1.05em 1.7em;border-radius:999px;border:0;cursor:pointer;transition:transform .2s var(--ease),background .2s,box-shadow .2s;box-shadow:0 10px 30px -10px rgba(77,195,184,.7)}
-.btn:hover{background:#6FD6CC;transform:translateY(-2px)}
-.btn:active{transform:translateY(1px)}
-.btn svg{width:18px;height:18px}
-.grain:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-
-/* concept bar */
-.concept{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:center;gap:.6em;align-items:center;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--steel);background:rgba(10,20,34,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:7px 12px;border-bottom:1px solid rgba(141,153,166,.15)}
-.concept b{color:var(--chalk);font-weight:600}
-
-/* HERO */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;isolation:isolate}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
-.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(10,20,34,.55) 0%,rgba(10,20,34,.25) 35%,rgba(10,20,34,.7) 72%,var(--deck) 100%),radial-gradient(ellipse at 50% 40%,rgba(10,20,34,0) 0%,rgba(10,20,34,.55) 75%)}
-.hero-top{position:absolute;top:46px;left:0;right:0;display:flex;justify-content:space-between;padding:0 24px;max-width:1280px;margin:0 auto}
-.clock{font-family:var(--sten);font-size:clamp(1.4rem,3vw,2rem);color:var(--brass);line-height:1}
-.clock small{display:block;font-family:var(--body);font-size:.62rem;letter-spacing:.24em;color:var(--steel);margin-top:6px}
-.navy{font-family:var(--sten);font-size:.78rem;letter-spacing:.24em;color:var(--steel);text-align:right;line-height:1.5}
-.hero-inner{text-align:center;padding:120px 22px 160px;max-width:960px;margin:0 auto}
-.logo{width:120px;height:auto;margin:0 auto 22px;filter:drop-shadow(0 0 24px rgba(77,195,184,.35)) drop-shadow(0 6px 18px rgba(0,0,0,.5))}
-.hero h1{font-weight:800;font-size:clamp(2.5rem,7vw,5.4rem);letter-spacing:-.025em;text-shadow:0 4px 40px rgba(0,0,0,.55)}
-.hero h1 em{font-style:normal;color:var(--sea)}
-.hero .sub{margin:22px auto 0;max-width:720px;font-size:clamp(1rem,1.6vw,1.18rem);color:#D9DEE3;text-shadow:0 2px 20px rgba(0,0,0,.6)}
-.hero .ctas{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.hero .open{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--steel)}
-.hero .open i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sea);margin-right:8px;box-shadow:0 0 0 0 rgba(77,195,184,.7);animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(77,195,184,.6)}80%,100%{box-shadow:0 0 0 12px rgba(77,195,184,0)}}
-.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:var(--sten);font-size:.7rem;letter-spacing:.3em;color:var(--steel);display:flex;flex-direction:column;align-items:center;gap:10px}
-.scrollcue span{width:1px;height:40px;background:linear-gradient(var(--steel),transparent);animation:drop 2.2s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.pause{position:absolute;right:18px;bottom:22px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(243,241,236,.3);background:rgba(10,20,34,.5);color:var(--chalk);cursor:pointer;display:grid;place-items:center}
-.pause svg{width:14px;height:14px}
-
-.sec-head{max-width:760px}
-.sec-head h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin-top:14px}
-.sec-head p{margin-top:16px;color:#C4CBD3;font-size:1.06rem}
-/* TRANSFORMATIONS */
-.tx{padding:120px 0;background:radial-gradient(ellipse at 15% 10%,rgba(15,95,99,.35),transparent 55%),var(--deck)}
-.txgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:44px;align-items:start}
-.txmain{margin:0}
-.cmp{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:390/586;box-shadow:0 30px 60px -25px rgba(0,0,0,.8);border:1px solid rgba(141,153,166,.25);touch-action:pan-y}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cmp img.before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-.cmp .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--chalk);box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
-.cmp .handle i{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--sea);box-shadow:0 6px 18px rgba(0,0,0,.45)}
-.cmp .handle i:before,.cmp .handle i:after{content:"";position:absolute;top:50%;width:0;height:0;border:7px solid transparent;margin-top:-7px}
-.cmp .handle i:before{left:6px;border-right-color:#06202A}
-.cmp .handle i:after{right:6px;border-left-color:#06202A}
-.cmp .lab{position:absolute;top:14px;font-family:var(--head);font-weight:800;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:rgba(10,20,34,.75);color:var(--chalk);pointer-events:none}
-.cmp .lb{left:14px}.cmp .la{right:14px;background:var(--sea);color:#06202A}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.txmain figcaption,.txcard figcaption{margin-top:14px;font-size:.92rem;color:#AEB7C1}
-.txmain figcaption b,.txcard figcaption b{color:var(--chalk);font-family:var(--head);font-weight:800;font-size:1.05rem;display:block;margin-bottom:2px}
-.txside{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.txcard{margin:0}
-.txcard img{width:100%;height:auto;border-radius:18px;border:1px solid rgba(141,153,166,.22);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
-.txcard.tall{grid-row:span 2}
-.txnote{margin-top:22px;font-size:.78rem;color:var(--steel2)}
-/* WATCH */
-.watch{background:var(--chalk);color:var(--ink);padding:120px 0;position:relative;overflow:hidden}
-.watch .wrap{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(30px,6vw,90px);align-items:center}
-.dial{width:100%;max-width:420px;margin:0 auto}
-.dial .read{font-family:var(--sten)}
-.watch .tag{color:var(--brass-deep)}
-.watch h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;margin-top:14px;color:var(--ink)}
-.watch h2 em{font-style:normal;color:var(--sea-deep)}
-.watch p.lead{margin-top:18px;font-size:1.1rem;color:#33404F;max-width:560px}
-.watch .now{margin-top:18px;font-family:var(--sten);letter-spacing:.12em;color:var(--sea-deep);font-size:1rem}
-.watch .btn{margin-top:30px}
-
-/* DECK LOG */
-.log{padding:120px 0;background:var(--deck)}
-.log .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,80px);align-items:start}
-.entries{margin-top:40px;border-left:2px solid rgba(141,153,166,.22);padding-left:0}
-.entry{position:relative;display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0 22px 26px;opacity:0;transform:translateX(-10px);transition:.6s var(--ease)}
-.entry.in{opacity:1;transform:none}
-.entry:before{content:"";position:absolute;left:-7px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--deck);border:2px solid var(--brass)}
-.entry .yr{font-family:var(--sten);font-size:1.6rem;color:var(--brass);line-height:1}
-.entry .tx{font-family:var(--head);font-weight:700;font-size:1.25rem;line-height:1.3}
-.entry .tx small{display:block;margin-top:6px;font-family:var(--body);font-weight:400;font-size:.88rem;color:var(--steel);letter-spacing:.02em}
-.entry .tx .typed{border-right:2px solid var(--sea);padding-right:2px}
-.entry.in .tx .typed{animation:caret 1s steps(1) 3 forwards}
-@keyframes caret{50%{border-color:transparent}100%{border-color:transparent}}
-.feed{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(141,153,166,.22);background:var(--deck2);padding:18px}
-.feed .fhead{display:flex;justify-content:space-between;align-items:center;font-family:var(--sten);font-size:.72rem;letter-spacing:.24em;color:var(--steel);margin-bottom:12px}
-.feed .fhead a{color:var(--sea);text-decoration:none;font-family:var(--body);letter-spacing:.06em;font-size:.82rem}
-.feed .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important;max-width:540px!important}
-.feed .ph{display:grid;place-items:center;text-align:center;min-height:420px;border-radius:14px;background:linear-gradient(160deg,#13233a,#0b1626);color:var(--steel);font-size:.9rem;padding:24px}
-
-/* FIT */
-.fit{padding:120px 0 40px;background:var(--deck)}
-.fitgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:40px}
-.fitcol{border-radius:22px;padding:32px clamp(22px,3vw,38px);border:1px solid rgba(141,153,166,.22)}
-.fitcol.yes{background:linear-gradient(160deg,rgba(77,195,184,.12),rgba(15,28,46,.9));border-color:rgba(77,195,184,.35)}
-.fitcol.no{background:rgba(15,28,46,.6)}
-.fitcol h3{font-size:1.35rem;font-weight:800;display:flex;align-items:center;gap:12px}
-.fitcol .dot{width:12px;height:12px;border-radius:50%;background:var(--sea);box-shadow:0 0 0 5px rgba(77,195,184,.18)}
-.fitcol.no .dot{background:var(--steel2);box-shadow:0 0 0 5px rgba(141,153,166,.14)}
-.fitcol ul{list-style:none;margin:20px 0 0;padding:0}
-.fitcol li{position:relative;padding:12px 0 12px 32px;border-top:1px solid rgba(141,153,166,.14);font-size:1.02rem;color:#D9DEE3}
-.fitcol li:first-child{border-top:0}
-.fitcol li:before{position:absolute;left:0;top:12px;font-weight:800;font-family:var(--head)}
-.fitcol.yes li:before{content:"\2713";color:var(--sea)}
-.fitcol.no li:before{content:"\2715";color:var(--steel2)}
-.fitcol.no li{color:#AEB7C1}
-.fitcol a{color:var(--sea)}
-/* WINS */
-.wins{position:relative;padding:130px 0 110px;overflow:hidden;isolation:isolate}
-.winsbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.35}
-.wins:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--deck),rgba(10,20,34,.8) 20%,rgba(10,20,34,.88) 80%,var(--deck))}
-.winshead{text-align:center}
-.wins .n{font-family:var(--sten);font-size:clamp(4.5rem,15vw,10rem);line-height:.9;color:var(--chalk);font-variant-numeric:tabular-nums;margin-top:10px}
-.wins .n span{color:var(--sea)}
-.wins .lbl{font-family:var(--head);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.7rem);margin-top:10px;color:#D9DEE3}
-.wall{columns:3 300px;column-gap:20px;margin-top:56px}
-.win{break-inside:avoid;margin:0 0 20px;background:#F3F1EC;color:var(--ink);border-radius:20px 20px 20px 6px;padding:22px 22px 18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);opacity:0;transform:translateY(18px);transition:.6s var(--ease)}
-.win.alt{background:#E4F5F3}
-.win.kat{background:var(--deck2);color:var(--chalk);border:1px solid rgba(77,195,184,.3);border-radius:20px 20px 6px 20px}
-.win.in{opacity:1;transform:none}
-.win .chip{display:inline-block;font-family:var(--head);font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;background:var(--sea);color:#06202A;padding:6px 10px;border-radius:999px}
-.win.kat .chip{background:var(--brass);color:#1d1400}
-.win blockquote{margin:14px 0 0;font-size:1.02rem;line-height:1.55}
-.win figcaption{margin-top:12px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#5C6878}
-.win.kat figcaption{color:var(--steel)}
-.winsnote{text-align:center;margin-top:24px;font-size:.8rem;color:var(--steel2)}
-.winsnote a{color:var(--sea)}
-
-/* REPORT IN */
-.final{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;isolation:isolate;padding:120px 22px}
-.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.06);transition:transform 6s var(--ease)}
-.final.in img{transform:scale(1)}
-.final:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(10,20,34,.35),rgba(10,20,34,.88) 75%),linear-gradient(180deg,var(--deck),transparent 25%)}
-.final h2{font-size:clamp(2.1rem,5.4vw,4.4rem);font-weight:800;max-width:900px;margin:18px auto 0;text-shadow:0 4px 40px rgba(0,0,0,.6)}
-.final h2 em{font-style:normal;color:var(--sea)}
-.final .btn{margin-top:36px;font-size:1.1rem;padding:1.15em 2em}
-.final .tag{font-size:.95rem}
-
-footer{background:#070F1A;padding:46px 24px 120px;text-align:center;color:var(--steel);font-size:.82rem}
-footer img{width:54px;height:auto;margin:0 auto 14px;opacity:.9}
-footer .handle{color:var(--chalk);font-weight:600}
-footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;margin-left:auto;margin-right:auto}
-
-/* sticky apply (mobile) */
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:none;transform:translateY(140%);transition:transform .4s var(--ease)}
-.dock.show{transform:none}
-.dock .btn{width:100%;justify-content:center}
-
-@media (max-width:860px){
-  .watch .wrap,.log .wrap{grid-template-columns:1fr}
-  .dial{max-width:300px}
-  .txgrid{grid-template-columns:1fr}
-  .dock{display:block}
-  .hero-top{top:40px}
-  .navy{display:none}
-  .entry{grid-template-columns:70px 1fr}
-  .fitgrid{grid-template-columns:1fr}
-  .concept .cl{display:none}.concept{font-size:.62rem;letter-spacing:.06em}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .win{opacity:1;transform:none}
-  .entry{opacity:1;transform:none}
-}
-</style>
+<link rel="stylesheet" href="/preview/gladiators/assets/site.css">
 </head>
 <body>
-
 <div class="concept"><span class="cl">Concept preview</span> <b>built for Katie Salerni by Garrison Cole</b></div>
-
-<!-- HERO -->
-<header class="hero grain" id="top">
-  <img class="poster" src="assets/chalk-1920.webp" srcset="assets/chalk-960.webp 960w, assets/chalk-1920.webp 1920w" sizes="100vw" alt="" aria-hidden="true">
-  <video id="heroVid" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true"></video>
-  <div class="hero-top">
-    <div class="clock"><small>@KATYLIFTZ · 758K</small></div>
-    <div class="navy">AMERICAN RECORD BENCH 336</div>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="in">
+    <a class="brand" href="/preview/gladiators/"><img src="/preview/gladiators/assets/logo.png" alt="" width="360" height="312"><span>Gladiators<small>COACHING</small></span></a>
+    <div class="links"><a href="/preview/gladiators/coaching/">Coaching</a><a href="/preview/gladiators/results/">Results</a><a href="/preview/gladiators/about/">About Katie</a><a href="/preview/gladiators/free/">Free stuff</a><a class="btn apply" href="https://gladiatorscoaching.com/application">Apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+</nav>
+<div class="sheet" id="sheet"><button class="x" id="sheetClose" aria-label="Close menu">&times;</button><a href="/preview/gladiators/">Home</a><a href="/preview/gladiators/coaching/">Coaching</a><a href="/preview/gladiators/results/">Results</a><a href="/preview/gladiators/about/">About Katie</a><a href="/preview/gladiators/free/">Free stuff</a><a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<main>
+<header class="hero grain" id="top">
+  <img class="poster" src="/preview/gladiators/assets/chalk-1920.webp" srcset="/preview/gladiators/assets/chalk-960.webp 960w, /preview/gladiators/assets/chalk-1920.webp 1920w" sizes="100vw" alt="" aria-hidden="true">
+  <video id="heroVid" muted loop playsinline preload="none" poster="/preview/gladiators/assets/hero.jpg" aria-hidden="true"></video>
   <div class="hero-inner">
-    <img class="logo" src="assets/logo.png" width="360" height="312" alt="Gladiators Coaching">
+    <div class="kick">AMERICAN RECORD BENCH 336 · 2,500+ WOMEN COACHED</div>
     <h1>Build A Body That Looks Like <em>You Lift.</em></h1>
-    <p class="sub">Strategy, education, and mindset coaching to build a strong, lean body you’re proud of, with the gut health and metabolic support you need to keep it.</p>
+    <p class="sub">Strategy, education, and mindset coaching to build a strong, lean body you&rsquo;re proud of, with the gut health and metabolic support you need to keep it.</p>
     <div class="ctas">
-      <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="open"><i></i>Applications open</div>
     </div>
   </div>
@@ -225,8 +44,6 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
   <button class="pause" id="pauseBtn" aria-label="Pause background video"><svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
 </header>
 
-
-<!-- WHO IT'S FOR -->
 <section class="fit" id="fit">
   <div class="wrap">
     <div class="sec-head">
@@ -248,14 +65,13 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
         <ul>
           <li>You want a quick fix you can quit in a month.</li>
           <li>You'd rather keep guessing on leg day.</li>
-          <li>You're not in a spot to invest in coaching right now. Her free tutorials on <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a> are the place to start.</li>
+          <li>You're not in a spot to invest in coaching right now. <a href="/preview/gladiators/free/">Katie's free stuff</a> is the place to start.</li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TRANSFORMATIONS -->
 <section class="tx" id="tx">
   <div class="wrap">
     <div class="sec-head">
@@ -266,8 +82,8 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
     <div class="txgrid">
       <figure class="txmain">
         <div class="cmp" id="cmp" style="--pos:50%">
-          <img src="assets/tx1-after.webp" alt="Client after coaching, leaner and more muscular" width="390" height="586">
-          <img class="before" src="assets/tx1-before.webp" alt="Same client before coaching" width="390" height="586">
+          <img src="/preview/gladiators/assets/tx1-after.webp" alt="Client after coaching, leaner and more muscular" width="390" height="586">
+          <img class="before" src="/preview/gladiators/assets/tx1-before.webp" alt="Same client before coaching" width="390" height="586">
           <span class="lab lb">Before</span><span class="lab la">After</span>
           <div class="handle" aria-hidden="true"><i></i></div>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after" id="cmpRange">
@@ -275,38 +91,32 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
         <figcaption><b>"She's leaner, stronger, more muscular."</b> Katie on this client, whose friends started asking what she was doing.</figcaption>
       </figure>
       <div class="txside">
-        <figure class="txcard tall"><img src="assets/tx2.webp" alt="Client before and after, with her own words: insecure and drained before, secure and confident after" loading="lazy" width="656" height="1103"><figcaption><b>"Best investment I ever made."</b> Client, in her own post</figcaption></figure>
-        <figure class="txcard"><img src="assets/tx3.webp" alt="Client flexing on a mountain summit" loading="lazy" width="524" height="727"><figcaption><b>"I have created a muscle Barbie."</b> Katie</figcaption></figure>
-        <figure class="txcard"><img src="assets/tx4.webp" alt="Client flexing her arm in a mirror selfie, captioned feeling jacked" loading="lazy" width="360" height="476"><figcaption><b>Arms bigger than her coach's.</b> Katie's words, not ours</figcaption></figure>
+        <figure class="txcard tall"><img src="/preview/gladiators/assets/tx2.webp" alt="Client before and after, with her own words: insecure and drained before, secure and confident after" loading="lazy" width="656" height="1103"><figcaption><b>"Best investment I ever made."</b> Client, in her own post</figcaption></figure>
+        <figure class="txcard"><img src="/preview/gladiators/assets/tx3.webp" alt="Client flexing on a mountain summit" loading="lazy" width="524" height="727"><figcaption><b>"I have created a muscle Barbie."</b> Katie</figcaption></figure>
+        <figure class="txcard"><img src="/preview/gladiators/assets/tx4.webp" alt="Client flexing her arm in a mirror selfie, captioned feeling jacked" loading="lazy" width="360" height="476"><figcaption><b>Arms bigger than her coach's.</b> Katie's words, not ours</figcaption></figure>
       </div>
     </div>
+    <a class="more" href="/preview/gladiators/results/">See more results <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
-<!-- CLIENT WINS -->
 <section class="wins grain" id="wins">
-  <img class="winsbg" src="assets/chalk-1920.webp" srcset="assets/chalk-960.webp 960w, assets/chalk-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
+  <img class="winsbg" src="/preview/gladiators/assets/chalk-1920.webp" srcset="/preview/gladiators/assets/chalk-960.webp 960w, /preview/gladiators/assets/chalk-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
   <div class="wrap">
     <div class="winshead">
       <div class="tag">Client wins</div>
-      <div class="n" id="rollN" aria-label="2,500 plus">0<span>+</span></div>
+      <div class="n" data-to="2500" aria-label="2,500 plus">0<span>+</span></div>
       <div class="lbl">women and counting. Here's what a few of them said.</div>
     </div>
-    <div class="wall">
-      <figure class="win"><div class="chip">&minus;10 lb · &minus;4% body fat</div><blockquote>I started with this group early May and I'm down 10 pounds, 4% body fat and down three full points of visceral fat!! PLUS I've maintained that muscle gain of 3 lbs without loosing any of it! Today my doctor told me I was the healthiest she's ever seen me.</blockquote><figcaption>Gladiators client</figcaption></figure>
-      <figure class="win alt"><div class="chip">+5 lb muscle</div><blockquote>My dexa body scan showed i gained 5lbs of muscle lost 2 lbs subcutaneous fat and 1/2 lb visceral fat. And the best news i increased my bone density!!!!!</blockquote><figcaption>Gladiators client</figcaption></figure>
-      <figure class="win"><div class="chip">Mind first</div><blockquote>I know I didn't get started with the umph I thought I would, but this program has been so good for me mentally it's kinda crazy. I joined just to look better physically and now feel that's not even in my top 10 reasons to join this program.</blockquote><figcaption>Gladiators client, one month in</figcaption></figure>
-      <figure class="win"><div class="chip">Leg day, handled</div><blockquote>Stop playing guesswork with your leg day and let an expert handle it.</blockquote><figcaption>Gladiators client</figcaption></figure>
-      <figure class="win kat"><div class="chip">7.5 lb weighted pull-ups</div><blockquote>My client got so fit she started her own fitness page!!!</blockquote><figcaption>Katie</figcaption></figure>
-    </div>
+    <div class="wall"><figure class="win "><div class="chip">&minus;10 lb · &minus;4% body fat</div><blockquote>I started with this group early May and I'm down 10 pounds, 4% body fat and down three full points of visceral fat!! PLUS I've maintained that muscle gain of 3 lbs without loosing any of it! Today my doctor told me I was the healthiest she's ever seen me.</blockquote><figcaption>Gladiators client</figcaption></figure><figure class="win "><div class="chip">Mind first</div><blockquote>I know I didn't get started with the umph I thought I would, but this program has been so good for me mentally it's kinda crazy. I joined just to look better physically and now feel that's not even in my top 10 reasons to join this program.</blockquote><figcaption>Gladiators client, one month in</figcaption></figure><figure class="win kat"><div class="chip">7.5 lb weighted pull-ups</div><blockquote>My client got so fit she started her own fitness page!!!</blockquote><figcaption>Katie</figcaption></figure></div>
     <p class="winsnote">Shared by Katie in her Client wins highlight on <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a>. Names left off.</p>
+    <div class="center"><a class="more" href="/preview/gladiators/results/">Read more client wins <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
-<!-- WATCH -->
 <section class="watch" id="watch">
   <div class="wrap">
-    <svg class="dial" id="dial" viewBox="0 0 400 400" role="img" aria-label="24-hour watch dial showing your local time">
+    <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="24-hour watch dial showing your local time">
       <circle cx="200" cy="200" r="188" fill="#FFFFFF" stroke="#0A1422" stroke-width="3"/>
       <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(10,20,34,.12)" stroke-width="1"/>
       <g id="ticks"></g>
@@ -323,161 +133,54 @@ footer .cp{margin-top:14px;font-size:.74rem;color:var(--steel2);max-width:560px;
       <div class="tag">On your watch</div>
       <h2>We coach women to lose fat &amp; build strong muscle on <em>insane schedules.</em></h2>
       <p class="lead">Night shifts, a 6 AM flight, back-to-back meetings, the kids' practices. That's a real schedule, and the plan gets built around it.</p>
-      <div class="now" id="nowLine">IT'S 0500 WHERE YOU ARE. PLENTY OF DAY LEFT.</div>
-      <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="now" id="nowLine">PLENTY OF DAY LEFT.</div>
+      <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-
-<!-- DECK LOG -->
 <section class="log" id="log">
   <div class="wrap">
     <div>
       <div class="tag">Her story</div>
       <h2 style="font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;margin-top:14px">The woman behind the bar.</h2>
-      <div class="entries" id="entries">
-        <div class="entry"><div class="yr">2012</div><div class="tx"><span class="typed">Picks up a barbell.</span></div></div>
-        <div class="entry"><div class="yr">2015</div><div class="tx"><span class="typed">Starts competing in powerlifting.</span><small>U.S. Naval Academy. Navy vet.</small></div></div>
-        <div class="entry"><div class="yr">2019</div><div class="tx"><span class="typed">American record bench. Collegiate national champion.</span><small>152.5 kg (336 lb) · USAPL Collegiate Nationals</small></div></div>
-        <div class="entry"><div class="yr">NOW</div><div class="tx"><span class="typed">2,500+ women coached, and counting.</span></div></div>
+      <div class="entries">
+        <div class="entry"><div class="yr">2012</div><div class="et"><span class="typed">Picks up a barbell.</span></div></div>
+        <div class="entry"><div class="yr">2015</div><div class="et"><span class="typed">Starts competing in powerlifting.</span><small>U.S. Naval Academy. Navy vet.</small></div></div>
+        <div class="entry"><div class="yr">2019</div><div class="et"><span class="typed">American record bench. Collegiate national champion.</span><small>152.5 kg (336 lb) · USAPL Collegiate Nationals</small></div></div>
+        <div class="entry"><div class="yr">NOW</div><div class="et"><span class="typed">2,500+ women coached, and counting.</span></div></div>
       </div>
+      <a class="more" href="/preview/gladiators/about/">Meet Katie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <div class="feed">
-      <div class="fhead"><span>FROM HER FEED</span><a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">@katyliftz</a></div>
-      <div id="embedSlot"><div class="ph">Loading Katie's post from Instagram…</div></div>
+    <div>
+      <div class="statstrip" style="grid-template-columns:1fr;margin-top:0">
+        <div><b>336 LB</b><span>American record bench press, 2019</span></div>
+        <div><b>2,500+</b><span>Women coached, and counting</span></div>
+        <div><b>758K</b><span>Following her on Instagram</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-
-<!-- REPORT IN -->
 <section class="final" id="final">
-  <img src="assets/tunnel-1920.webp" srcset="assets/tunnel-960.webp 960w, assets/tunnel-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
+  <img src="/preview/gladiators/assets/tunnel-1920.webp" srcset="/preview/gladiators/assets/tunnel-960.webp 960w, /preview/gladiators/assets/tunnel-1920.webp 1920w" sizes="100vw" alt="" loading="lazy">
   <div>
     <div class="tag">Your turn</div>
     <h2>I help women who are doing <em>"everything right..."</em> finally get results.</h2>
-    <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
-
-<footer>
-  <img src="assets/logo.png" alt="" width="360" height="312">
-  <div><span class="handle">Gladiators Coaching</span> · <a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">@katyliftz</a></div>
-  <p class="cp">Concept preview built for Katie Salerni by Garrison Cole. Not the live Gladiators Coaching site. Background imagery generated with Higgsfield.</p>
+</main>
+<footer class="site">
+  <div class="fin">
+    <div><img src="/preview/gladiators/assets/logo.png" alt="" width="360" height="312" style="width:54px;height:auto"><div><span class="handle">Gladiators Coaching</span></div><p style="margin-top:8px;color:var(--steel);max-width:280px">We coach women to lose fat &amp; build strong muscle on insane schedules.</p></div>
+    <div><h4>EXPLORE</h4><a href="/preview/gladiators/">Home</a><a href="/preview/gladiators/coaching/">Coaching</a><a href="/preview/gladiators/results/">Results</a><a href="/preview/gladiators/about/">About Katie</a><a href="/preview/gladiators/free/">Free stuff</a></div>
+    <div><h4>FOLLOW</h4><a href="https://www.instagram.com/katyliftz/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@katyliftz" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@katyliftz" target="_blank" rel="noopener">YouTube</a><a href="https://www.threads.com/@katyliftz" target="_blank" rel="noopener">Threads</a></div>
+    <div><h4>READY?</h4><a class="apply" href="https://gladiatorscoaching.com/application">Apply for coaching</a></div>
+  </div>
+  <p class="cp">Concept preview built for Katie Salerni by Garrison Cole. Not the live Gladiators Coaching site. Background imagery generated with Higgsfield. Client photos and words shared by Katie on Instagram.</p>
 </footer>
-
-<div class="dock" id="dock"><a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching</a></div>
-
-<script>
-(function(){
-  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var APPLY = 'https://gladiatorscoaching.com/application';
-
-  /* UTM pass-through: her form already has hidden utm fields */
-  (function(){
-    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
-    ['utm_source','utm_medium','utm_campaign'].forEach(function(k){ if(q.get(k)) keep.set(k,q.get(k)); });
-    var s = keep.toString();
-    document.querySelectorAll('a.apply').forEach(function(a){ a.href = APPLY + (s ? '?' + s : ''); });
-  })();
-
-  /* hero video */
-  var v = document.getElementById('heroVid'), pb = document.getElementById('pauseBtn');
-  if(!RM){
-    v.src = window.innerWidth < 860 ? 'assets/hero-m.mp4' : 'assets/hero.mp4';
-    v.preload = 'auto';
-    v.play().catch(function(){});
-  } else { pb.hidden = true; }
-  pb.addEventListener('click', function(){
-    if(v.paused){ v.play(); pb.setAttribute('aria-label','Pause background video'); pb.innerHTML='<svg viewBox="0 0 14 14" fill="currentColor"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>'; }
-    else { v.pause(); pb.setAttribute('aria-label','Play background video'); pb.innerHTML='<svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg>'; }
-  });
-
-  var NS='http://www.w3.org/2000/svg';
-  /* ---------- BEFORE / AFTER ---------- */
-  var cmp=document.getElementById('cmp'), rng=document.getElementById('cmpRange');
-  rng.addEventListener('input',function(){ cmp.style.setProperty('--pos', rng.value+'%'); });
-  if(!RM){
-    var hinted=false, cio=new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting||hinted) return; hinted=true;
-      var t0=performance.now();
-      (function hint(now){ var p=Math.min(1,(now-t0)/1600), v=50+Math.sin(p*Math.PI*2)*22*(1-p);
-        cmp.style.setProperty('--pos',v+'%'); rng.value=v; if(p<1) requestAnimationFrame(hint); })(t0);
-    },{threshold:.6}); cio.observe(cmp);
-  }
-
-  /* ---------- WATCH ---------- */
-  var ticks=document.getElementById('ticks');
-  for(var i=0;i<96;i++){
-    var a=i/96*Math.PI*2, big=i%4===0, r1=big?150:160, r2=172;
-    var l=document.createElementNS(NS,'line');
-    l.setAttribute('x1',200+Math.sin(a)*r1); l.setAttribute('y1',200-Math.cos(a)*r1);
-    l.setAttribute('x2',200+Math.sin(a)*r2); l.setAttribute('y2',200-Math.cos(a)*r2);
-    l.setAttribute('stroke', big?'#0A1422':'rgba(10,20,34,.35)'); l.setAttribute('stroke-width', big?3:1.2);
-    ticks.appendChild(l);
-  }
-  var hand=document.getElementById('hand'), sweep=document.getElementById('sweep'), read=document.getElementById('dialRead'), nowLine=document.getElementById('nowLine');
-  function pad(n){return (n<10?'0':'')+n;}
-  function arc(deg){
-    var a=deg*Math.PI/180, x=200+Math.sin(a)*172, y=200-Math.cos(a)*172;
-    return 'M200 200 L200 28 A172 172 0 '+(deg>180?1:0)+' 1 '+x.toFixed(1)+' '+y.toFixed(1)+' Z';
-  }
-  function tick(){
-    var d=new Date(), h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
-    var deg=((h*60+m+s/60)/1440)*360;
-    hand.setAttribute('transform','rotate('+deg.toFixed(2)+' 200 200)');
-    sweep.setAttribute('d',arc(Math.max(.5,deg)));
-    var hhmm=pad(h)+pad(m); read.textContent=hhmm;
-    var left=24-h;
-    nowLine.textContent = h<4 ? 'IT’S '+hhmm+' WHERE YOU ARE. GO TO BED, GLADIATOR.' :
-      'IT’S '+hhmm+' WHERE YOU ARE. '+(left>6?'PLENTY OF DAY LEFT.':'STILL TIME TO APPLY TONIGHT.');
-  }
-  tick(); setInterval(tick, RM?60000:1000);
-
-  /* ---------- reveal + counters ---------- */
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var t=e.target;
-      if(t.classList.contains('entry')||t.classList.contains('win')){ t.classList.add('in'); }
-      if(t.id==='rollN'){ countRoll(); }
-      if(t.id==='final'){ t.classList.add('in'); }
-      if(t.id==='embedSlot'){ loadEmbed(); }
-      io.unobserve(t);
-    });
-  },{threshold:.3, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.entry').forEach(function(e,i){ e.style.transitionDelay=(i*.12)+'s'; io.observe(e); });
-  document.querySelectorAll('.win').forEach(function(e,i){ e.style.transitionDelay=((i%3)*.1)+'s'; io.observe(e); });
-  ['rollN','final','embedSlot'].forEach(function(id){ io.observe(document.getElementById(id)); });
-
-    function countRoll(){
-    var el=document.getElementById('rollN'), end=2500, dur=RM?0:1800, t0=performance.now();
-    function f(now){
-      var p=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-p,3), v=Math.round(end*e);
-      el.innerHTML=v.toLocaleString('en-US')+'<span>+</span>';
-      if(p<1) requestAnimationFrame(f);
-    }
-    requestAnimationFrame(f);
-  }
-
-  /* Instagram embed of one of Katie's own posts, loaded only when scrolled near */
-  var embedded=false;
-  function loadEmbed(){
-    if(embedded) return; embedded=true;
-    document.getElementById('embedSlot').innerHTML='<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgVGI-nG_6v/" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;margin:0;max-width:540px;min-width:0;padding:0;width:100%"><a href="https://www.instagram.com/p/DgVGI-nG_6v/" target="_blank" rel="noopener" style="display:block;padding:40px 20px;text-align:center;color:#0A1422;font-family:Montserrat,sans-serif">View this post on Instagram</a></blockquote>';
-    var s=document.createElement('script'); s.async=true; s.src='https://www.instagram.com/embed.js'; document.body.appendChild(s);
-  }
-
-  /* mobile apply dock */
-  var dock=document.getElementById('dock'), hero=document.getElementById('top'), fin=document.getElementById('final');
-  window.addEventListener('scroll',function(){
-    var hb=hero.getBoundingClientRect().bottom, fr=fin.getBoundingClientRect();
-    dock.classList.toggle('show', hb<0 && !(fr.top<innerHeight*.6 && fr.bottom>0));
-  },{passive:true});
-})();
-</script>
+<div class="dock" id="dock"><a class="btn apply" href="https://gladiatorscoaching.com/application">Apply for coaching <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<script src="/preview/gladiators/assets/site.js" defer></script>
 </body>
 </html>
