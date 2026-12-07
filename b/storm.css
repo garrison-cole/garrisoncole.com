@@ -66,3 +66,6 @@
 .storm-still [data-storm-dim]{filter:none}
 .storm-still .close-mark{opacity:1}
 @media (prefers-reduced-motion:reduce){.sky *{transition:none!important;animation:none!important}}
+
+/* Hero, desktop: the house lights stay out from behind the words. They show under the phone side. */
+@media (min-width:761px){.sky-hero .lt{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}
