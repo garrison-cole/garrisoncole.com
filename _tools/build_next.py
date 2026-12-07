@@ -21,7 +21,7 @@ V = "20261207a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = set()
-STORM_V = "20261207a"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
+STORM_V = "20261207d"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
 STORM_LOOP = False                     # True once b/storm/loop*.mp4 and .webm exist
 def storm_on(page):
     return STORM_PREVIEW or page in STORM_LIVE
@@ -114,7 +114,9 @@ def head(title, desc, canon, page, lp, town="", topic=""):
 
 def storm_tags(storm):
     if not storm: return ""
-    return f'<link rel="stylesheet" href="/b/storm.css?v={STORM_V}">\n<script src="/b/storm.js?v={STORM_V}" defer></script>\n'
+    return (f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a-phone.webp?v={STORM_V}" media="(max-width: 760px)">\n'
+            f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a.webp?v={STORM_V}" media="(min-width: 761px)">\n'
+            f'<link rel="stylesheet" href="/b/storm.css?v={STORM_V}">\n<script src="/b/storm.js?v={STORM_V}" defer></script>\n')
 
 def logo():
     if LOGO_HEADER:
@@ -188,8 +190,17 @@ def phone_hero():
     img = '<img src="/florist-phone-680.webp" srcset="/florist-phone-340.webp 340w, /florist-phone-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="680" alt="A wedding florist’s website I built, on a phone" fetchpriority="high"'
     if not _STORM[0]:
         return img + ' style="margin:0 auto;max-width:340px;width:70%">'
-    return ('<div class="phone-scroll" data-storm-open data-storm-dim>' + img + '>'
-            '<img class="tall" data-src="/b/storm/florist-tall.webp?v=' + STORM_V + '" alt="" width="340" height="2336"></div>')
+    v = STORM_V
+    return ('<div class="hphone"><div class="phone-scroll" data-storm-open data-storm-dim>'
+            f'<img src="/b/storm/site-florist-top.webp?v={v}" width="340" height="584" alt="A wedding florist’s website I built, on a phone" fetchpriority="high">'
+            '<div class="phone-view" tabindex="0" role="group" aria-label="A website I built. Scroll to look through it.">'
+            f'<img class="tall" data-build="florist" data-src="/b/storm/site-florist.webp?v={v}" alt="" width="340" height="5459">'
+            f'<img class="tall" data-build="coaching" data-src="/b/storm/site-coaching.webp?v={v}" alt="" width="340" height="4633" hidden>'
+            '</div><span class="phone-hint" aria-hidden="true"></span></div>'
+            '<div class="phone-tabs" role="group" aria-label="Pick a site to look through">'
+            '<button type="button" data-phone="florist" aria-pressed="true">Wedding florist</button>'
+            '<button type="button" data-phone="coaching" aria-pressed="false">Coaching company</button>'
+            '</div></div>')
 
 def climb():
     tf = (" " + GROWTH_TIMEFRAME) if GROWTH_TIMEFRAME else ""

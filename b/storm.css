@@ -12,7 +12,7 @@
 .storm-done .sky .plate-c{opacity:1!important}
 .sky video.loop{opacity:0;transition:opacity 1.2s ease}
 .sky video.loop.on{opacity:1}
-.sky .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.86) 0%,rgba(17,19,21,.68) 48%,rgba(17,19,21,.42) 100%)}
+.sky .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.9) 0%,rgba(17,19,21,.7) 48%,rgba(17,19,21,.42) 100%)}
 .sky-close .scrim{background:rgba(10,11,13,.62)}
 .sky .lt{opacity:0;mix-blend-mode:screen;transition:opacity .6s ease}
 .lit1 .sky .l1,.lit2 .sky .l2,.lit3 .sky .l3,.lit4 .sky .l4{opacity:1}
@@ -22,7 +22,15 @@
 .sky .flicker{position:absolute;inset:0;opacity:0;background:radial-gradient(28% 22% at var(--fx,60%) var(--fy,25%),rgba(160,215,245,.55),transparent 70%)}
 .sky .flicker.go{animation:storm-flicker 1.1s ease-out}
 @keyframes storm-flicker{0%{opacity:0}8%{opacity:.09}16%{opacity:.02}24%{opacity:.07}100%{opacity:0}}
-@media (max-width:760px){.sky .scrim{background:rgba(17,19,21,.72)}.sky-in{top:-30%}}
+/* Phones: the sky is its own darker crop (highlights capped in the file), so it needs almost no scrim.
+   It fills the first screen, stays put while the page scrolls, and fades into the band color below. */
+@media (max-width:760px){
+.sky .scrim{background:rgba(17,19,21,.1)}
+.sky-close .scrim{background:rgba(10,11,13,.3)}
+.sky-hero .sky-in{top:0;bottom:auto;height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:440px;transform:none!important;-webkit-mask-image:linear-gradient(#000 0,#000 95%,transparent 100%);mask-image:linear-gradient(#000 0,#000 95%,transparent 100%)}
+.sky-close .sky-in{top:0;bottom:auto;height:128px;-webkit-mask-image:linear-gradient(#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(#000 0,#000 78%,transparent 100%)}
+[data-storm] .hero small{color:#B4BAC1}
+}
 
 /* Bolts draw on one canvas above the page. It never takes a tap. */
 .sky-cv{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -54,12 +62,26 @@
 .storm-ready .close-mark{opacity:0;transition:opacity .8s ease .1s}
 .storm-done .close-mark{opacity:1}
 
-/* The phone in the websites hero: the real site scrolls once it powers on */
-.phone-scroll{position:relative;margin:0 auto;max-width:340px;width:70%;aspect-ratio:340/584;overflow:hidden;border-radius:4px}
-.phone-scroll img{width:100%;max-width:none}
-.phone-scroll .tall{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s ease}
-.storm-on .phone-scroll .tall.ready{opacity:1;animation:storm-site 26s ease-in-out .6s infinite}
-@keyframes storm-site{0%,8%{transform:translateY(0)}46%,54%{transform:translateY(calc(-100% + var(--frame-h,584px)))}92%,100%{transform:translateY(0)}}
+/* The phone in the websites hero: real builds a visitor can scroll */
+.hphone{margin:0 auto;max-width:340px;width:70%}
+.phone-scroll{position:relative;aspect-ratio:340/584;overflow:hidden;border-radius:4px;background:#FBF7F0}
+.phone-scroll>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+.phone-view,.phone-hint,.phone-tabs{display:none}
+.phone-live .phone-view{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
+.phone-live .phone-view::-webkit-scrollbar{display:none}
+.phone-live .phone-on .phone-view{opacity:1}
+.phone-live .phone-open .phone-view{overflow-y:auto}
+.phone-view img{display:block;width:100%;height:auto;max-width:none}
+.phone-view img[hidden]{display:none}
+.phone-live .phone-scroll{cursor:pointer}
+.phone-live .phone-hint{display:block;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:rgba(17,19,21,.82);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.phone-live .phone-on .phone-hint{opacity:1}
+.phone-live .phone-open .phone-hint{opacity:0}
+.phone-live .phone-tabs{display:flex;justify-content:center;gap:6px;margin:10px -40px 0}
+.phone-tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px 10px;color:var(--on-dark);font:inherit;font-size:12px;font-weight:700;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.phone-tabs button[aria-pressed="true"]{color:var(--white);border-bottom-color:var(--sky)}
+.phone-tabs button:hover{color:var(--white)}
+@media (max-width:760px){.phone-tabs button{font-stretch:100%;letter-spacing:.07em}}
 
 /* Still mode: reduced motion */
 .storm-still .spark,.storm-still .storm-cv{display:none}
