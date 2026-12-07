@@ -49,7 +49,7 @@ function smsHref(co, page) {
 }
 
 /* What they searched decides the small line over the headline. */
-const PLACES = ["el dorado hills", "granite bay", "sacramento", "roseville", "rocklin", "folsom", "lincoln", "auburn"];
+const PLACES = ["el dorado hills", "granite bay", "rancho cordova", "citrus heights", "elk grove", "sacramento", "roseville", "rocklin", "folsom", "lincoln", "auburn"];
 function kwPlace(kw) {
   const k = String(kw == null ? "" : kw).toLowerCase();
   const hit = PLACES.find((p) => k.includes(p));
@@ -175,7 +175,7 @@ function selfTest() {
     ["money", money(120000) === "$120,000"],
     ["smsHref encodes", smsHref("A&B Fence", "websites").includes("A%26B%20Fence")],
     ["smsHref says the page", decodeURIComponent(smsHref("", "growth")).includes("complimentary audit") && decodeURIComponent(smsHref("", "coach")).includes("business coaching") && decodeURIComponent(smsHref("", "home")).includes("a question")],
-    ["kwPlace", kwPlace("website design el dorado hills") === "El Dorado Hills" && kwPlace("web designer near me") === ""],
+    ["kwPlace", kwPlace("website design el dorado hills") === "El Dorado Hills" && kwPlace("website design elk grove") === "Elk Grove" && kwPlace("web design rancho cordova") === "Rancho Cordova" && kwPlace("web designer near me") === ""],
     ["kwTopic web", kwTopic("website design sacramento", true) === "Website design in Sacramento" && kwTopic("", true) === "Website design in Roseville" && kwTopic("contractor website design", true) === "Contractor website design"],
     ["kwTopic web design", kwTopic("web design sacramento", true) === "Web design in Sacramento" && kwTopic("web designer near me", true) === "Web design in Roseville"],
     ["kwTopic web default Sacramento", kwTopic("", true, "Sacramento") === "Website design in Sacramento"],
