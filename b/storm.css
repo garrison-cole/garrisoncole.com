@@ -1,0 +1,71 @@
+/* Storm Front, Dec 7 2026. Only loads on pages with data-storm on <html>.
+   Glow lives in the sky only. Type, buttons and cards stay flat. */
+[data-storm] .hero,[data-storm] .close{position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--brand)}
+.sky-close{background:var(--deep)}
+.sky-in{position:absolute;left:0;right:0;bottom:0;top:-45%;will-change:transform}
+.sky-close .sky-in{top:0}
+.sky img,.sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.sky .plate{opacity:0;transition:opacity 1.4s ease}
+.storm-ready .sky .plate{opacity:1}
+.sky .plate-c{opacity:0!important;transition:opacity 2.4s ease}
+.storm-done .sky .plate-c{opacity:1!important}
+.sky video.loop{opacity:0;transition:opacity 1.2s ease}
+.sky video.loop.on{opacity:1}
+.sky .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.86) 0%,rgba(17,19,21,.68) 48%,rgba(17,19,21,.42) 100%)}
+.sky-close .scrim{background:rgba(10,11,13,.62)}
+.sky .lt{opacity:0;mix-blend-mode:screen;transition:opacity .6s ease}
+.lit1 .sky .l1,.lit2 .sky .l2,.lit3 .sky .l3,.lit4 .sky .l4{opacity:1}
+.sky .flash{position:absolute;inset:0;background:#CFEFFF;opacity:0}
+.sky .flash.go{animation:storm-flash .56s ease-out}
+@keyframes storm-flash{0%{opacity:0}11%{opacity:.1}100%{opacity:0}}
+.sky .flicker{position:absolute;inset:0;opacity:0;background:radial-gradient(28% 22% at var(--fx,60%) var(--fy,25%),rgba(160,215,245,.55),transparent 70%)}
+.sky .flicker.go{animation:storm-flicker 1.1s ease-out}
+@keyframes storm-flicker{0%{opacity:0}8%{opacity:.09}16%{opacity:.02}24%{opacity:.07}100%{opacity:0}}
+@media (max-width:760px){.sky .scrim{background:rgba(17,19,21,.72)}.sky-in{top:-30%}}
+
+/* Bolts draw on one canvas above the page. It never takes a tap. */
+.sky-cv{position:absolute;left:0;top:0;width:100%;height:100%}
+.storm-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
+
+/* The spark down the left edge */
+.spark{position:fixed;left:0;top:0;width:2px;height:100vh;z-index:41;pointer-events:none}
+.spark-line{position:absolute;left:0;top:0;width:2px;height:100%;background:rgba(17,19,21,.35);transform-origin:0 0;transform:scaleY(0);transition:background .3s}
+.spark.on-dark .spark-line{background:rgba(108,195,240,.75)}
+.spark-tip{position:absolute;left:-2px;top:0;width:6px;height:6px;border-radius:50%;background:#EAF7FF;box-shadow:0 0 0 1px var(--sky),0 0 8px 1px rgba(108,195,240,.8);animation:storm-tip 1.6s steps(6) infinite}
+
+.spark-tip.jump{animation:storm-jump .35s ease-out}
+@keyframes storm-jump{0%{box-shadow:0 0 0 1px var(--sky),0 0 14px 4px rgba(108,195,240,.95)}100%{box-shadow:0 0 0 1px var(--sky),0 0 8px 1px rgba(108,195,240,.8)}}
+@keyframes storm-tip{0%,100%{margin-left:0}33%{margin-left:.6px}66%{margin-left:-.5px}}
+@media (max-width:760px){.spark,.spark-line{width:3px}}
+
+/* A target's edge, traced once in sky */
+.storm-trace{position:absolute;z-index:39;pointer-events:none;overflow:visible}
+.storm-trace rect{fill:none;stroke:var(--sky);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:storm-draw .5s ease-out forwards,storm-fade .9s ease 1s forwards}
+.storm-trace.gold rect{stroke:var(--gold)}
+@keyframes storm-draw{to{stroke-dashoffset:0}}
+@keyframes storm-fade{to{opacity:0}}
+
+/* Power on */
+.storm-ready [data-storm-dim]{filter:brightness(.62) saturate(.8);transition:filter .7s ease}
+.storm-ready [data-storm-dim].storm-on,.storm-ready .storm-on [data-storm-dim]{filter:none}
+.storm-ready [data-storm-open] .climb .hi{transform:scaleY(.1);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.storm-ready [data-storm-open].storm-on .climb .hi{transform:none}
+.storm-ready .close-mark{opacity:0;transition:opacity .8s ease .1s}
+.storm-done .close-mark{opacity:1}
+
+/* The phone in the websites hero: the real site scrolls once it powers on */
+.phone-scroll{position:relative;margin:0 auto;max-width:340px;width:70%;aspect-ratio:340/584;overflow:hidden;border-radius:4px}
+.phone-scroll img{width:100%;max-width:none}
+.phone-scroll .tall{position:absolute;left:0;top:0;opacity:0;transition:opacity .6s ease}
+.storm-on .phone-scroll .tall.ready{opacity:1;animation:storm-site 26s ease-in-out .6s infinite}
+@keyframes storm-site{0%,8%{transform:translateY(0)}46%,54%{transform:translateY(calc(-100% + var(--frame-h,584px)))}92%,100%{transform:translateY(0)}}
+
+/* Still mode: reduced motion */
+.storm-still .spark,.storm-still .storm-cv{display:none}
+.storm-still [data-storm-dim]{filter:none}
+.storm-still .close-mark{opacity:1}
+@media (prefers-reduced-motion:reduce){.sky *{transition:none!important;animation:none!important}}
+
+/* Hero, desktop: the house lights stay out from behind the words. They show under the phone side. */
+@media (min-width:761px){.sky-hero .lt{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}
