@@ -28,9 +28,9 @@
   function el(t, c, h) { var n = D.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; }
 
   /* ---------- The sky, inside each dark band ---------- */
-  function pic(name, cls) {
+  function pic(name, cls, lazy) {
     return '<picture><source type="image/webp" media="(max-width: 760px)" srcset="' + CFG.BASE + name + '-phone.webp?v=' + CFG.V + '">' +
-      '<img class="' + cls + '" src="' + CFG.BASE + name + '.webp?v=' + CFG.V + '" alt="" decoding="async"></picture>';
+      '<img class="' + cls + '" src="' + CFG.BASE + name + '.webp?v=' + CFG.V + '" alt="" decoding="async"' + (lazy ? ' loading="lazy"' : '') + '></picture>';
   }
   function lights() {
     var s = "";
@@ -41,7 +41,7 @@
     var s = el("div", "sky sky-" + kind);
     s.setAttribute("aria-hidden", "true");
     var inner = '<div class="sky-in">' + pic("plate-a", "plate") +
-      (kind === "close" ? pic("plate-c", "plate plate-c") : "") +
+      (kind === "close" ? pic("plate-c", "plate plate-c", true) : "") +
       '<div class="scrim"></div>' + lights() + '<div class="flicker"></div><div class="flash"></div></div><canvas class="sky-cv"></canvas>';
     s.innerHTML = inner;
     band.insertBefore(s, band.firstChild);
@@ -61,9 +61,92 @@
   }
   light(1);
 
+
+  /* ---------- The phone in the websites hero: real builds a visitor can scroll ----------
+     It glides on its own until someone takes over. It only takes the scroll once a visitor shows
+     they mean it (mouse moved onto it, a tap, or keyboard focus), so it never traps the page scroll. */
+  var Phone = (function () {
+    var frame = D.querySelector(".phone-scroll"), view = frame && frame.querySelector(".phone-view");
+    if (!view) return null;
+    var hint = frame.querySelector(".phone-hint");
+    var talls = [].slice.call(view.querySelectorAll("img.tall"));
+    var tabs = [].slice.call(D.querySelectorAll(".phone-tabs [data-phone]"));
+    var touchy = matchMedia("(hover: none)").matches;
+    var cur = talls[0], raf2 = 0, hands = false, open2 = false, hover = false, seen = true, started = false, pos = 0;
+    R.classList.add("phone-live");
+    if (hint) hint.textContent = touchy ? "Tap to scroll it yourself" : "Scroll it yourself";
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (!seen && touchy) lock(); }).observe(frame);
+
+    function load(img, cb) {
+      if (img.getAttribute("src") && img.complete && img.naturalWidth) { cb(); return; }
+      img.addEventListener("load", cb, { once: true });
+      if (!img.getAttribute("src")) img.src = img.getAttribute("data-src");
+    }
+    function show(img) {
+      talls.forEach(function (t) { t.hidden = t !== img; });
+      cur = img; pos = 0; view.scrollTop = 0;
+      frame.classList.add("phone-on");
+      tabs.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-phone") === img.getAttribute("data-build") ? "true" : "false"); });
+      glide();
+    }
+    function unlock() { if (open2) return; open2 = true; frame.classList.add("phone-open"); }
+    function lock() { if (!open2) return; open2 = false; frame.classList.remove("phone-open"); pos = view.scrollTop; }
+    function take() {                         /* the visitor is scrolling it themselves */
+      if (hands) return; hands = true; cancelAnimationFrame(raf2); raf2 = 0;
+      frame.classList.add("phone-taken"); tag("phone_scroll");
+    }
+    function glide() {
+      cancelAnimationFrame(raf2); raf2 = 0;
+      if (reduce || hands) return;
+      var phase = "hold", until = performance.now() + 1400, lastT = 0, t0 = 0, from = 0;
+      (function step(now) {
+        raf2 = requestAnimationFrame(step);
+        var dt = Math.min(64, now - (lastT || now)); lastT = now;
+        if (!seen || D.hidden || hover) { if (phase === "hold") until += dt; return; }
+        var max = view.scrollHeight - view.clientHeight; if (max <= 0) return;
+        if (phase === "hold") { if (now >= until) { phase = pos >= max - 1 ? "back" : "down"; t0 = now; from = pos; } return; }
+        if (phase === "down") {
+          pos = Math.min(max, pos + dt * view.clientHeight * 0.00022);
+          if (pos >= max) { phase = "hold"; until = now + 1800; }
+        } else {
+          var k = Math.min(1, (now - t0) / 2400), e = 1 - Math.pow(1 - k, 3);
+          pos = from * (1 - e);
+          if (k >= 1) { phase = "hold"; until = now + 1600; }
+        }
+        view.scrollTop = pos;
+      })(performance.now());
+    }
+
+    /* Mouse: moving onto the phone hands it the wheel, leaving gives the wheel back to the page. */
+    frame.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { hover = true; unlock(); } });
+    frame.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hover = false; lock(); } });
+    view.addEventListener("wheel", function () { if (open2) take(); }, { passive: true });
+    view.addEventListener("keydown", function (e) { if (/^(Arrow|Page|Home|End| )/.test(e.key)) take(); });
+    view.addEventListener("focus", function () { if (view.matches(":focus-visible")) unlock(); });
+    view.addEventListener("blur", function () { if (!hover) lock(); });
+    /* Touch: one tap takes over. It hands back when the phone leaves the screen or on a tap elsewhere. */
+    frame.addEventListener("click", function () { start(); unlock(); if (touchy) take(); });
+    D.addEventListener("pointerdown", function (e) { if (touchy && open2 && !frame.contains(e.target)) lock(); }, { passive: true });
+
+    tabs.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var img = view.querySelector('img.tall[data-build="' + b.getAttribute("data-phone") + '"]');
+        if (!img || (img === cur && started)) return;
+        started = true; frame.classList.add("storm-on");
+        if (!(touchy && open2)) { hands = false; frame.classList.remove("phone-taken"); }
+        tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        load(img, function () { show(img); });
+        tag("phone_site_" + b.getAttribute("data-phone"));
+      });
+    });
+    function start() { if (started) return; started = true; load(cur, function () { show(cur); }); }
+    return { start: start, frame: frame };
+  })();
+
   if (reduce) {               /* still sky, valley lit, nothing moving */
     light(CFG.LIGHT_STEPS);
     R.classList.add("storm-still", "storm-done");
+    if (Phone) { Phone.frame.classList.add("storm-on"); if (!lean) Phone.start(); }
     return;
   }
 
@@ -96,10 +179,12 @@
   });
   function sizeLayer(L) {
     var w = L.band ? L.band.clientWidth : innerWidth, h = L.band ? L.band.clientHeight : innerHeight;
-    L.w = w; L.h = h; L.cv.width = Math.round(w * dpr); L.cv.height = Math.round(h * dpr);
-    L.cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var k = L.band && phone ? 1 : Math.min(dpr, 1.5);      /* bolts are soft lines: a lighter canvas costs nothing you can see */
+    L.w = w; L.h = h; L.cv.width = Math.round(w * k); L.cv.height = Math.round(h * k);
+    L.cx.setTransform(k, 0, 0, k, 0, 0);
   }
-  function size() { W = innerWidth; H = innerHeight; layers.forEach(sizeLayer); }
+  /* Only the small top canvas is sized up front. A band canvas is sized the first time a bolt lands in it. */
+  function size() { W = innerWidth; H = innerHeight; layers.forEach(function (L) { if (!L.band || L.w) sizeLayer(L); }); }
   size(); addEventListener("resize", size);
   function layerFor(band) { for (var i = 0; i < layers.length; i++) if (layers[i].band === band) return layers[i]; return layers[0]; }
 
@@ -136,16 +221,15 @@
     cx.stroke();
   }
   function frame(now) {
-    layers.forEach(function (L) { L.cx.clearRect(0, 0, L.w, L.h); L.cx.lineCap = "round"; L.cx.lineJoin = "round"; });
+    layers.forEach(function (L) { if (L.dirty) { L.cx.clearRect(0, 0, L.w, L.h); L.dirty = false; } });
     bolts = bolts.filter(function (b) {
-      cx = b.L.cx;
+      cx = b.L.cx; cx.lineCap = "round"; cx.lineJoin = "round"; b.L.dirty = true;
       var t = now - b.t0, grow = Math.min(1, t / b.grow), hold = b.grow + 60, fade = t <= hold ? 1 : Math.max(0, 1 - (t - hold) / 280);
       if (fade <= 0) return false;
       var outer = b.gold ? "#CFA545" : "#6CC3F0", core = b.gold ? "#FFF3D6" : "#EAF7FF";
       var ws = b.thin ? [4, 1.8, 1.1] : [9, 3.2, 1.5];
-      cx.shadowBlur = b.glow ? 18 : 0; cx.shadowColor = outer;
+      if (b.glow) stroke(b.main, grow, 22, outer, 0.07 * fade);     /* the glow is two wide faint strokes, far cheaper than a canvas blur */
       stroke(b.main, grow, ws[0], outer, 0.16 * fade);
-      cx.shadowBlur = 0;
       stroke(b.main, grow, ws[1], outer, 0.55 * fade);
       stroke(b.main, grow, ws[2], core, fade);
       b.forks.forEach(function (f) {
@@ -156,8 +240,9 @@
       });
       return true;
     });
-    layers.forEach(function (L) { L.cx.globalAlpha = 1; L.cx.shadowBlur = 0; });
+    layers.forEach(function (L) { L.cx.globalAlpha = 1; });
     raf = bolts.length ? requestAnimationFrame(frame) : 0;
+    if (!raf) layers.forEach(function (L) { if (L.dirty) { L.cx.clearRect(0, 0, L.w, L.h); L.dirty = false; } });
   }
   /* Viewport coordinates in; a band bolt is moved into that band's own canvas. */
   function bolt(x1, y1, x2, y2, o) {
@@ -246,6 +331,7 @@
   /* Sky inside the hero drifts at half speed, so it feels like it stays put while the page moves. */
   var skyIn = skyHero.querySelector(".sky-in");
   function parallax() {
+    if (phone) return;                        /* phones keep the sky still: cheaper, and the text contrast never changes */
     var r = hero.getBoundingClientRect();
     if (r.bottom < 0) return;
     skyIn.style.transform = "translate3d(0," + Math.round(Math.max(0, -r.top) * 0.5) + "px,0)";
@@ -280,12 +366,7 @@
       flash(skyHero);
       setTimeout(function () {
         target.classList.add("storm-on");
-        var tall = target.querySelector && target.querySelector("img.tall[data-src]");
-        if (tall) {
-          target.style.setProperty("--frame-h", target.clientHeight + "px");
-          tall.addEventListener("load", function () { tall.classList.add("ready"); }, { once: true });
-          tall.src = tall.getAttribute("data-src");
-        }
+        if (Phone && Phone.frame === target && !lean) Phone.start();
         var btn = hero.querySelector(".hero-acts .btn");
         if (btn) trace(btn, 4);
         light(2);
@@ -349,7 +430,7 @@
   }
 
   /* ---------- Tap the sky ---------- */
-  var NO_TAP = "a, button, input, select, textarea, label, summary, details, iframe, .card-d, .pull, .cal-box, img, h1, p, figure";
+  var NO_TAP = ".hphone, a, button, input, select, textarea, label, summary, details, iframe, .card-d, .pull, .cal-box, img, h1, p, figure";
   [hero, close].forEach(function (band) {
     if (!band) return;
     band.addEventListener("click", function (ev) {
@@ -384,6 +465,7 @@
       ["sky canvases", D.querySelectorAll(".sky-cv").length === (close ? 2 : 1)],
       ["spark ignores taps", getComputedStyle(sp).pointerEvents === "none"]
     ];
+    window.__storm = { strikes: function () { return strikes; }, lit: function () { return lit; } };
     console.table(ok);
     console.log("storm self-test " + (ok.every(function (r) { return r[1]; }) ? "passed" : "FAILED"));
   }
