@@ -14,9 +14,21 @@ import html, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
-OUT = ROOT if LIVE else os.path.join(ROOT, "next")
-P = "/" if LIVE else "/next/"          # where the other new pages live
+STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
+OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
+P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
 V = "20261207a"                        # cache tag for b/site.css and b/lp2.js
+# Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
+# Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
+STORM_LIVE = set()
+STORM_V = "20261207a"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
+STORM_LOOP = False                     # True once b/storm/loop*.mp4 and .webm exist
+def storm_on(page):
+    return STORM_PREVIEW or page in STORM_LIVE
+_STORM = [False]   # set by head() for the page being built
+def S(attrs):
+    """Storm markers only go into pages that load the storm."""
+    return (" " + attrs) if _STORM[0] else ""
 
 # ---------- SETTINGS (from the master build doc) ----------
 LOGO_HEADER = "/b/logo-gc.png"   # Garrison's horizontal logo, background cut out. Blank: the text wordmark
@@ -57,17 +69,20 @@ SAID = [
 HOME_SAID = [SAID[0],
     ("Listens first", "Garrison took the time to listen, understand my aesthetic, and translate my ideas into exactly what I had envisioned.", "Wedding florist, Auburn", LARAYE),
     *SAID[1:5], SAID[6], SAID[7]]
-def said(items=None):
+def said(items=None, arc=False):
     rows = ""
     for trait, line, by, src in (items or SAID):
         if src:
             assert line.strip("…") in src["text"], "not word for word: " + line
         rows += f'<div><dt>{e(trait)}</dt><dd><q>{e(line)}</q><cite>{e(by)}</cite></dd></div>'
-    return f'<dl class="said">{rows}</dl><p class="said-note">Word for word, from reviews and calls with people I’ve worked with.</p>'
+    return f'<dl class="said"{S("data-storm-arc") if arc else ""}>{rows}</dl><p class="said-note">Word for word, from reviews and calls with people I’ve worked with.</p>'
 
 # ---------- Shared parts ----------
 def head(title, desc, canon, page, lp, town="", topic=""):
     attrs = ' data-page="%s" data-lp="%s"' % (page, lp)
+    storm = storm_on(lp)
+    _STORM[0] = storm
+    if storm: attrs += ' data-storm="%s"' % STORM_V + (" data-storm-loop" if STORM_LOOP else "")
     if town: attrs += ' data-town="%s"' % town
     if topic: attrs += ' data-topic="%s"' % e(topic)
     url = "https://garrisoncole.com/" + canon
@@ -92,10 +107,14 @@ def head(title, desc, canon, page, lp, town="", topic=""):
 <link rel="preconnect" href="https://app.cal.com">
 <link rel="stylesheet" href="/b/site.css?v={V}">
 <script src="/b/lp2.js?v={V}" defer></script>
-</head>
+{storm_tags(storm)}</head>
 <body>
 <a class="vh skip" href="#start">Skip to the page</a>
 '''
+
+def storm_tags(storm):
+    if not storm: return ""
+    return f'<link rel="stylesheet" href="/b/storm.css?v={STORM_V}">\n<script src="/b/storm.js?v={STORM_V}" defer></script>\n'
 
 def logo():
     if LOGO_HEADER:
@@ -109,11 +128,12 @@ def header(nav=False, home_href=None):
 <main id="start">
 '''
 
-def book(h, body, kicker=""):
+def book(h, body, kicker="", arc=True):
+    CALARC = S("data-storm-arc") if arc else ""
     k = f'<span class="tag">{e(kicker)}</span>' if kicker else ""
     return f'''<section class="sec" id="book" aria-labelledby="book-h"><div class="wrap book-grid">
 <div>{k}<h2 id="book-h">{e(h)}</h2><p class="sub">{body}</p><p class="bring">If someone else helps you decide, bring them.</p></div>
-<div class="cal-box"><div id="cal-inline"></div><div class="cal-fallback"><p class="sub">The calendar didn’t load.</p><a class="btn" href="https://cal.com/garrison-cole/call">Pick a time on Cal.com</a></div></div>
+<div class="cal-box"{CALARC}><div id="cal-inline"></div><div class="cal-fallback"><p class="sub">The calendar didn’t load.</p><a class="btn" href="https://cal.com/garrison-cole/call">Pick a time on Cal.com</a></div></div>
 </div></section>
 '''
 
@@ -164,6 +184,13 @@ def rev_templates(book_label):
     return (f'<template id="rev-florist">{rev_card(LARAYE, LARAYE_ATTRIBUTION)}{btn}</template>'
             f'<template id="rev-coaching">{rev_card(AVERY, "coaching company owner.")}{btn}</template>\n')
 
+def phone_hero():
+    img = '<img src="/florist-phone-680.webp" srcset="/florist-phone-340.webp 340w, /florist-phone-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="680" alt="A wedding florist’s website I built, on a phone" fetchpriority="high"'
+    if not _STORM[0]:
+        return img + ' style="margin:0 auto;max-width:340px;width:70%">'
+    return ('<div class="phone-scroll" data-storm-open data-storm-dim>' + img + '>'
+            '<img class="tall" data-src="/b/storm/florist-tall.webp?v=' + STORM_V + '" alt="" width="340" height="2336"></div>')
+
 def climb():
     tf = (" " + GROWTH_TIMEFRAME) if GROWTH_TIMEFRAME else ""
     claim = GROWTH_CLAIM[:-1] + tf + "." if tf else GROWTH_CLAIM
@@ -209,7 +236,7 @@ def websites(sac=False):
 <div class="hero-acts"><a class="btn" href="#book">Book a call. I build yours first.</a></div>
 <figure class="pull"><q>{e(pull)}</q><small>{e(LARAYE["name"])}, {e(LARAYE_ATTRIBUTION)} Review on Thumbtack.</small></figure>
 </div>
-<div><img src="/florist-phone-680.webp" srcset="/florist-phone-340.webp 340w, /florist-phone-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="680" alt="A wedding florist’s website I built, on a phone" fetchpriority="high" style="margin:0 auto;max-width:340px;width:70%"></div>
+<div>{phone_hero()}</div>
 </div></section>
 '''
     h += book("Pick a time. I start on your site after we talk.", e(cal_body))
@@ -217,8 +244,8 @@ def websites(sac=False):
 <h2 id="sites-h">Open a site I built.</h2>
 <p class="sub">Website design for contractors, trades and other owner-run local businesses. Every site is built to get you the call or the quote request, even while you’re on a job.</p>
 <div class="sites">
-<article class="site"><img class="shot" src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button></div></article>
-<article class="site"><img class="shot" src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button></div></article>
+<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button></div></article>
+<article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button></div></article>
 </div>
 <div class="risk"><div><span>Until you’ve seen yours</span><b class="g">$0</b></div><div><span>When you say go</span><b>You pay, and it goes live.</b></div></div>
 <p style="margin:22px 0 0"><a class="btn" href="#book">Book a call. I build yours first.</a></p>
@@ -268,7 +295,7 @@ def growth(sac=False):
 <p class="lede">{e(first)} I bring you the customers and I help you close them. One person, start to finish.</p>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. I look you up first.</a></div>
 </div>
-<div class="card-d"><span class="big">$4.08</span><p>back for every $1. One client put $12,149 into ads in one spring and booked $49,616 in work.</p><div class="rule"></div><p style="color:#fff;font-weight:600;margin:0">I’ve built the sales systems behind online brands and local businesses doing $300,000+ a month.</p></div>
+<div class="card-d"{S("data-storm-open data-storm-gold")}><span class="big">$4.08</span><p>back for every $1. One client put $12,149 into ads in one spring and booked $49,616 in work.</p><div class="rule"></div><p style="color:#fff;font-weight:600;margin:0">I’ve built the sales systems behind online brands and local businesses doing $300,000+ a month.</p></div>
 </div></section>
 '''
     h += book("Pick a time. I’ll look at your Google listing and website first.", e(cal_body), kicker="Your complimentary audit")
@@ -281,7 +308,7 @@ def growth(sac=False):
     h += f'''<section class="sec sec-s" aria-labelledby="board-h"><div class="wrap">
 <h2 id="board-h">Who’s on it at your company?</h2>
 <p class="sub">Five steps between a stranger and a paid job. Tap who handles each one today.</p>
-<form class="board" id="board" onsubmit="return false">{rows}</form>
+<form class="board" id="board" onsubmit="return false"{S("data-storm-arc")}>{rows}</form>
 <div class="answer" id="board-answer" aria-live="polite"><h3 id="board-line"></h3><p>With me: <b style="color:#fff">Garrison, on all five.</b></p><ul class="mine">{mine}</ul><a class="btn" href="#book">Book a free call. I take all five.</a></div>
 </div></section>
 '''
@@ -375,12 +402,12 @@ def coach():
 <ul class="build" aria-label="What I build with you"><li><i>01</i>Pricing that holds</li><li><i>02</i>Ads that bring customers in</li><li><i>03</i>A sale that closes</li><li><i>04</i>Automations that follow up</li></ul>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. We find your next 10.</a><a class="quiet" href="#check">Find where you’re stuck in 4 taps</a></div>
 </div>
-<div class="card-d">{climb()}</div>
+<div class="card-d"{S("data-storm-open data-storm-gold")}>{climb()}</div>
 </div></section>
 '''
     h += book("Pick a time. We’ll find your next 10 customers.", "Free, 30 minutes, on Zoom or in person. I look you up first. Then we work out where your next 10 customers can come from. You keep that either way.")
     h += check()
-    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{said()}</div></section>
+    h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{said(arc=True)}</div></section>
 '''
     h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
     h += qa(COACH_QA)
@@ -424,7 +451,7 @@ def home():
 <div class="card-d"><div class="who-mini"><img src="/garrison.webp" alt="" width="64" height="64"><span><b>Garrison Cole</b>Roseville, CA</span></div>{climb()}</div>
 </div></section>
 '''
-    h += book("Pick a time. I’ll look at your business first.", "Free, 30 minutes, on Zoom or in person. I look up your website and your Google listing before we talk. You’ll leave knowing what I’d do first and what it would cost.")
+    h += book("Pick a time. I’ll look at your business first.", "Free, 30 minutes, on Zoom or in person. I look up your website and your Google listing before we talk. You’ll leave knowing what I’d do first and what it would cost.", arc=False)
     doors = "".join(f'<button class="door" type="button" aria-expanded="false" aria-controls="door-ans" data-line="{e(l)}" data-href="{e(hf)}" data-label="{e(lb)}">{e(t)}</button>' for t, l, hf, lb in DOORS)
     h += f'''<section class="sec sec-s" aria-labelledby="doors-h"><div class="wrap">
 <h2 id="doors-h">What do you need?</h2>
