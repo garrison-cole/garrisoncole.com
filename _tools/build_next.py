@@ -21,7 +21,7 @@ P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the
 V = "20261207a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
-STORM_LIVE = set()
+STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
 STORM_V = "20261207g"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
 STORM_LOOP = False                     # True once b/storm/loop*.mp4 and .webm exist
 def storm_on(page):

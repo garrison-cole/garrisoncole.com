@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-page="home" data-lp="home">
+<html lang="en" data-page="home" data-lp="home" data-storm="20261207g">
 <head>
 <meta charset="utf-8">
 <script>if(/[?&](co|trade)=/.test(location.search))location.replace("/home-v3"+location.search+location.hash)</script>
@@ -20,12 +20,109 @@
 <link rel="preconnect" href="https://app.cal.com">
 <link rel="stylesheet" href="/b/site.css?v=20261207a">
 <script src="/b/lp2.js?v=20261207a" defer></script>
+<script>if(/[?&]storm=off/.test(location.search))document.documentElement.removeAttribute("data-storm")</script>
+<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a-phone.webp?v=20261207g" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a.webp?v=20261207g" media="(min-width: 761px)" fetchpriority="high">
+<style id="storm-css">/* Storm Front, Dec 7 2026. Only loads on pages with data-storm on <html>.
+   Glow lives in the sky only. Type, buttons and cards stay flat. */
+[data-storm] .hero,[data-storm] .close{position:relative;isolation:isolate;overflow:hidden}
+.sky{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--brand)}
+.sky-close{background:var(--deep)}
+.sky-in{position:absolute;left:0;right:0;bottom:0;top:-45%;will-change:transform}
+.sky-close .sky-in{top:0}
+.sky img,.sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* The sky is in the page from the first paint. Without data-storm (?storm=off) it stays hidden. */
+html:not([data-storm]) .sky{display:none}
+.sky .plate-c{opacity:0!important;transition:opacity 2.4s ease}
+.storm-done .sky .plate-c{opacity:1!important}
+.sky video.loop{opacity:0;transition:opacity 1.2s ease}
+.sky video.loop.on{opacity:1}
+.sky .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,19,21,.9) 0%,rgba(17,19,21,.7) 48%,rgba(17,19,21,.42) 100%)}
+.sky-close .scrim{background:rgba(10,11,13,.62)}
+.sky .lt{opacity:0;mix-blend-mode:screen;transition:opacity .6s ease}
+.lit1 .sky .l1,.lit2 .sky .l2,.lit3 .sky .l3,.lit4 .sky .l4{opacity:1}
+.sky .flash{position:absolute;inset:0;background:#CFEFFF;opacity:0}
+.sky .flash.go{animation:storm-flash .56s ease-out}
+@keyframes storm-flash{0%{opacity:0}11%{opacity:.1}100%{opacity:0}}
+.sky .flicker{position:absolute;inset:0;opacity:0;background:radial-gradient(28% 22% at var(--fx,60%) var(--fy,25%),rgba(160,215,245,.55),transparent 70%)}
+.sky .flicker.go{animation:storm-flicker 1.1s ease-out}
+@keyframes storm-flicker{0%{opacity:0}8%{opacity:.09}16%{opacity:.02}24%{opacity:.07}100%{opacity:0}}
+/* Phones: the sky is its own darker crop (highlights capped in the file), so it needs almost no scrim.
+   It fills the first screen, stays put while the page scrolls, and fades into the band color below. */
+@media (max-width:760px){
+.sky .scrim{background:rgba(17,19,21,.1)}
+.sky-close .scrim{background:rgba(10,11,13,.3)}
+.sky-hero .sky-in{top:0;bottom:auto;height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:440px;transform:none!important;-webkit-mask-image:linear-gradient(#000 0,#000 95%,transparent 100%);mask-image:linear-gradient(#000 0,#000 95%,transparent 100%)}
+.sky-close .sky-in{top:0;bottom:auto;height:128px;-webkit-mask-image:linear-gradient(#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(#000 0,#000 78%,transparent 100%)}
+[data-storm] .hero small{color:#B4BAC1}
+}
+
+/* Bolts draw on one canvas above the page. It never takes a tap. */
+.sky-cv{position:absolute;left:0;top:0;width:100%;height:100%}
+.storm-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
+
+/* The spark down the left edge */
+.spark{position:fixed;left:0;top:0;width:2px;height:100vh;z-index:41;pointer-events:none}
+.spark-line{position:absolute;left:0;top:0;width:2px;height:100%;background:rgba(17,19,21,.35);transform-origin:0 0;transform:scaleY(0);transition:background .3s}
+.spark.on-dark .spark-line{background:rgba(108,195,240,.75)}
+.spark-tip{position:absolute;left:-2px;top:0;width:6px;height:6px;border-radius:50%;background:#EAF7FF;box-shadow:0 0 0 1px var(--sky),0 0 8px 1px rgba(108,195,240,.8);animation:storm-tip 1.6s steps(6) infinite}
+
+.spark-tip.jump{animation:storm-jump .35s ease-out}
+@keyframes storm-jump{0%{box-shadow:0 0 0 1px var(--sky),0 0 14px 4px rgba(108,195,240,.95)}100%{box-shadow:0 0 0 1px var(--sky),0 0 8px 1px rgba(108,195,240,.8)}}
+@keyframes storm-tip{0%,100%{margin-left:0}33%{margin-left:.6px}66%{margin-left:-.5px}}
+@media (max-width:760px){.spark,.spark-line{width:3px}}
+
+/* A target's edge, traced once in sky */
+.storm-trace{position:absolute;z-index:39;pointer-events:none;overflow:visible}
+.storm-trace rect{fill:none;stroke:var(--sky);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:storm-draw .5s ease-out forwards,storm-fade .9s ease 1s forwards}
+.storm-trace.gold rect{stroke:var(--gold)}
+@keyframes storm-draw{to{stroke-dashoffset:0}}
+@keyframes storm-fade{to{opacity:0}}
+
+/* Power on */
+.storm-ready [data-storm-dim]{filter:brightness(.62) saturate(.8)}
+.storm-ready [data-storm-dim].storm-on,.storm-ready .storm-on [data-storm-dim]{filter:none}
+.storm-ready [data-storm-open] .climb .hi{transform:scaleY(.1);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.storm-ready [data-storm-open].storm-on .climb .hi{transform:none}
+.storm-ready .close-mark{opacity:0;transition:opacity .8s ease .1s}
+.storm-done .close-mark{opacity:1}
+
+/* The phone in the websites hero: real builds a visitor can scroll */
+.hphone{margin:0 auto;max-width:340px;width:70%}
+.phone-scroll{position:relative;aspect-ratio:340/584;overflow:hidden;border-radius:4px;background:#FBF7F0}
+.phone-scroll>img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0}
+.phone-view,.phone-hint,.phone-tabs{display:none}
+.phone-live .phone-view{display:block;position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .6s ease;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
+.phone-live .phone-view::-webkit-scrollbar{display:none}
+.phone-live .phone-on .phone-view{opacity:1}
+.phone-live .phone-open .phone-view{overflow-y:auto}
+.phone-view img{display:block;width:100%;height:auto;max-width:none}
+.phone-view img[hidden]{display:none}
+.phone-live .phone-scroll{cursor:pointer}
+.phone-live .phone-hint{display:block;position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 12px;border-radius:999px;background:rgba(17,19,21,.82);color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.phone-live .phone-on .phone-hint{opacity:1}
+.phone-live .phone-open .phone-hint{opacity:0}
+.phone-live .phone-tabs{display:flex;justify-content:center;gap:6px;margin:10px -40px 0}
+.phone-tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 8px 10px;color:var(--on-dark);font:inherit;font-size:12px;font-weight:700;font-stretch:125%;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.phone-tabs button[aria-pressed="true"]{color:var(--white);border-bottom-color:var(--sky)}
+.phone-tabs button:hover{color:var(--white)}
+@media (max-width:760px){.phone-tabs button{font-stretch:100%;letter-spacing:.07em}}
+
+/* Still mode: reduced motion */
+.storm-still .spark,.storm-still .storm-cv{display:none}
+.storm-still [data-storm-dim]{filter:none}
+.storm-still .close-mark{opacity:1}
+@media (prefers-reduced-motion:reduce){.sky *{transition:none!important;animation:none!important}}
+
+/* Hero, desktop: the house lights stay out from behind the words. They show under the phone side. */
+@media (min-width:761px){.sky-hero .lt{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}</style>
+<script src="/b/storm.js?v=20261207g" defer></script>
 </head>
 <body>
 <a class="vh skip" href="#start">Skip to the page</a>
 <header class="hdr"><div class="wrap"><span class="mark"><img src="/b/logo-gc.png" alt="Garrison Cole" width="566" height="96"></span><div class="hdr-r"><nav class="hdr-nav" aria-label="Pages"><a href="/websites">Websites</a><a href="/growth">Ads</a><a href="/business-coach">Coaching</a></nav><a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="#book">Book a call</a></div></div></header>
 <main id="start">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="sky sky-hero" aria-hidden="true"><div class="sky-in"><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/plate-a-phone.webp?v=20261207g"><img class="plate" src="/b/storm/plate-a.webp?v=20261207g" alt="" decoding="async" fetchpriority="high"></picture><div class="scrim"></div><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-1-phone.webp?v=20261207g"><img class="lt l1" src="/b/storm/lights-1.webp?v=20261207g" alt="" decoding="async"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-2-phone.webp?v=20261207g"><img class="lt l2" src="/b/storm/lights-2.webp?v=20261207g" alt="" decoding="async"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-3-phone.webp?v=20261207g"><img class="lt l3" src="/b/storm/lights-3.webp?v=20261207g" alt="" decoding="async"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-4-phone.webp?v=20261207g"><img class="lt l4" src="/b/storm/lights-4.webp?v=20261207g" alt="" decoding="async"></picture><div class="flicker"></div><div class="flash"></div></div><canvas class="sky-cv"></canvas></div><div class="wrap">
 <div>
 <h1><span class="eyebrow">Roseville, CA. Websites, ads and coaching for owner-run businesses.</span>More customers for the business you built.</h1>
 <p class="pain">Good at the work, but customers come and go?</p>
@@ -68,7 +165,7 @@
 <section class="sec sec-s" aria-labelledby="qa-h"><div class="wrap">
 <h2 id="qa-h">What owners ask me first.</h2><dl class="qa"><div><dt>I’ve paid for marketing before and got nothing.</dt><dd>I hear that most weeks. On the free call I’ll look at what you tried and tell you what I think went wrong.</dd></div><div><dt>What does it cost?</dt><dd>It depends on what you need, and you hear the number on the call before anything starts. If the math doesn’t work for your business, I’ll say so.</dd></div><div><dt>Can we meet in person?</dt><dd>Yes, anywhere from Sacramento to Auburn. Zoom works too.</dd></div></dl>
 </div></section>
-<section class="close" aria-label="Book a call"><div class="wrap"><div class="close-l"><img class="close-mark" src="/b/mark-gc.png" alt="" width="379" height="200" loading="lazy" decoding="async"><div><h2>Let’s get you more customers.</h2><p>You deal with me, start to finish.</p></div></div><a class="btn" href="#book">Book a free call. I look you up first.</a></div></section>
+<section class="close" aria-label="Book a call"><div class="sky sky-close" aria-hidden="true"><div class="sky-in"><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/plate-a-phone.webp?v=20261207g"><img class="plate" src="/b/storm/plate-a.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/plate-c-phone.webp?v=20261207g"><img class="plate plate-c" src="/b/storm/plate-c.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><div class="scrim"></div><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-1-phone.webp?v=20261207g"><img class="lt l1" src="/b/storm/lights-1.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-2-phone.webp?v=20261207g"><img class="lt l2" src="/b/storm/lights-2.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-3-phone.webp?v=20261207g"><img class="lt l3" src="/b/storm/lights-3.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/lights-4-phone.webp?v=20261207g"><img class="lt l4" src="/b/storm/lights-4.webp?v=20261207g" alt="" decoding="async" loading="lazy"></picture><div class="flicker"></div><div class="flash"></div></div><canvas class="sky-cv"></canvas></div><div class="wrap"><div class="close-l"><img class="close-mark" src="/b/mark-gc.png" alt="" width="379" height="200" loading="lazy" decoding="async"><div><h2>Let’s get you more customers.</h2><p>You deal with me, start to finish.</p></div></div><a class="btn" href="#book">Book a free call. I look you up first.</a></div></section>
 </main>
 <footer class="foot"><div class="wrap">
 <p>Websites, ads and business coaching for owner-run businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills. Glad to meet in person. Outside the area, we meet on Zoom.</p>
