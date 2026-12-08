@@ -35,6 +35,8 @@ a{color:#022d14}a:hover{color:#011a0b}
 *{-webkit-tap-highlight-color:rgba(2,45,20,.15)}
 img,video{max-width:100%}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f89702;outline-offset:3px}
+p,h1,h2,h3,.tile span{text-wrap:balance}
+@media (max-width: 700px){#reel-toggle{min-height:40px !important;padding:0 14px !important;font-size:11px !important;border-color:rgba(255,255,255,.45) !important;background:transparent !important}}
 .eyebrow::before{content:"";display:inline-block;width:6px;height:6px;margin:0 14px 2px 0;background:#f89702;transform:rotate(45deg);vertical-align:middle}
 .rule{display:flex;align-items:center;justify-content:center;gap:14px;width:min(70vw,300px)}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(248,151,2,0),#f89702)}
@@ -188,7 +190,7 @@ html{scroll-behavior:auto}
 <video data-reel="aurora" src="assets/aurora.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(1, 26, 11, 0.9) 0%, rgba(1, 26, 11, 0.62) 46%, rgba(1, 26, 11, 0.1) 100%)"></div>
 <div style="position: relative; width: 100%; box-sizing: border-box; padding: 180px 5% 72px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #f89702">Northern lights &middot; The Arctic Circle</p>
+<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #f7f0e1; text-shadow: 0 1px 12px rgba(1, 26, 11, 0.8)">Northern lights &middot; The Arctic Circle</p>
 <h2 style="margin: 0; max-width: 980px; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.02; text-shadow: 0 2px 24px rgba(1, 26, 11, 0.5)">Some nights you remember for the <em style="font-style: italic; font-weight: 400">rest of your life.</em></h2>
 <a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFFFF">Plan yours</a>
 </div>
@@ -313,8 +315,7 @@ html{scroll-behavior:auto}
 <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <img src="assets/seal.svg" class="foot-seal" alt="" width="64" height="64" loading="lazy">
-<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 27px; font-weight: 500; letter-spacing: 0.04em; line-height: 1">Campus Commons Travel</span>
-<span style="font-size: 11px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; line-height: 1.4; color: #f89702">Extraordinary Travel Planning</span>
+<img src="assets/wordmark-ivory.svg" alt="Campus Commons Travel, Extraordinary Travel Planning" width="260" height="44" loading="lazy" decoding="async" style="width: 260px; max-width: 100%; height: auto; display: block">
 </div>
 <p style="margin: 0; max-width: 320px; font-weight: 300; color: #e2e7de">Custom travel, planned in person in Sacramento.</p>
 </div>
@@ -334,7 +335,7 @@ html{scroll-behavior:auto}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding-top: 22px; border-top: 1px solid #1f4a30; font-size: 13px; color: #bccabf">
 <span>&copy; 2027 Campus Commons Travel</span>
-<span>California Seller of Travel registration in progress</span>
+
 </div>
 </div>
 </footer>
