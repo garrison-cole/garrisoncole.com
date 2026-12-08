@@ -84,37 +84,42 @@
     }
     function show(img) {
       talls.forEach(function (t) { t.hidden = t !== img; });
-      cur = img; pos = 0; view.scrollTop = 0;
+      if (cur && cur !== img) cur.style.transform = "";
+      cur = img; view.scrollTop = 0;
+      if (open2) { pos = 0; cur.style.transform = ""; } else setPos(0);
       frame.classList.add("phone-on");
       tabs.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-phone") === img.getAttribute("data-build") ? "true" : "false"); });
       glide();
     }
-    function unlock() { if (open2) return; open2 = true; frame.classList.add("phone-open"); }
-    function lock() { if (!open2) return; open2 = false; frame.classList.remove("phone-open"); pos = view.scrollTop; }
+    /* While it glides, the capture slides with a GPU transform (no layout, no paint, nothing on the main thread).
+       The moment a visitor takes it, the slide position becomes a real scroll position. */
+    function setPos(y) { pos = y; cur.style.transform = "translate3d(0," + (-y).toFixed(1) + "px,0)"; }
+    function toScroll() { if (!cur.style.transform) return; var y = pos; cur.style.transform = ""; view.scrollTop = y; }
+    function unlock() { if (open2) return; open2 = true; cancelAnimationFrame(raf2); raf2 = 0; clearTimeout(holdT); toScroll(); frame.classList.add("phone-open"); }
+    function lock() { if (!open2) return; open2 = false; frame.classList.remove("phone-open"); pos = view.scrollTop; view.scrollTop = 0; setPos(pos); if (!hands) glide(); }
     function take() {                         /* the visitor is scrolling it themselves */
-      if (hands) return; hands = true; cancelAnimationFrame(raf2); raf2 = 0;
+      if (hands) return; hands = true; cancelAnimationFrame(raf2); raf2 = 0; clearTimeout(holdT);
       frame.classList.add("phone-taken"); tag("phone_scroll");
     }
+    var holdT = 0;
     function glide() {
-      cancelAnimationFrame(raf2); raf2 = 0;
-      if (reduce || hands) return;
-      var phase = "hold", until = performance.now() + 1400, lastT = 0, t0 = 0, from = 0;
-      (function step(now) {
-        raf2 = requestAnimationFrame(step);
-        var dt = Math.min(64, now - (lastT || now)); lastT = now;
-        if (!seen || D.hidden || hover) { if (phase === "hold") until += dt; return; }
-        var max = view.scrollHeight - view.clientHeight; if (max <= 0) return;
-        if (phase === "hold") { if (now >= until) { phase = pos >= max - 1 ? "back" : "down"; t0 = now; from = pos; } return; }
-        if (phase === "down") {
-          pos = Math.min(max, pos + dt * view.clientHeight * 0.00022);
-          if (pos >= max) { phase = "hold"; until = now + 1800; }
-        } else {
-          var k = Math.min(1, (now - t0) / 2400), e = 1 - Math.pow(1 - k, 3);
-          pos = from * (1 - e);
-          if (k >= 1) { phase = "hold"; until = now + 1600; }
-        }
-        view.scrollTop = pos;
-      })(performance.now());
+      cancelAnimationFrame(raf2); raf2 = 0; clearTimeout(holdT);
+      if (reduce || hands || open2) return;
+      var max = Math.max(0, (cur.offsetHeight || 0) - view.clientHeight);
+      if (!max) return;
+      var down = pos < max - 1;
+      holdT = setTimeout(function run() {
+        if (!seen || D.hidden || hover) { holdT = setTimeout(run, 700); return; }
+        var t0 = performance.now(), from = pos, to = down ? max : 0;
+        var dur = down ? (max - from) / (view.clientHeight * 0.00022) : 2400;
+        raf2 = requestAnimationFrame(function step(now) {
+          if (!seen || D.hidden || hover) { raf2 = 0; holdT = setTimeout(run, 700); return; }   /* pauses, then resumes from here */
+          var k = Math.min(1, (now - t0) / dur), e = down ? k : 1 - Math.pow(1 - k, 3);
+          setPos(from + (to - from) * e);
+          if (k < 1) { raf2 = requestAnimationFrame(step); return; }
+          raf2 = 0; glide();                  /* holds at the end, then turns around */
+        });
+      }, pos > 0 && pos < max - 1 ? 0 : 1400);
     }
 
     /* Mouse: moving onto the phone hands it the wheel, leaving gives the wheel back to the page. */
@@ -447,10 +452,28 @@
   /* ---------- Start ---------- */
   D.addEventListener("visibilitychange", function () { if (D.hidden) bolts = []; });
   onScroll();
+  /* The first strike waits for the booking calendar to finish loading, so the two never fight for the phone's attention.
+     It never waits longer than 2.6 s after the page loads. Pages without a calendar strike at 0.7 s. */
+  function calSettled(cb) {
+    var box = D.getElementById("cal-inline"), fired = false;
+    function done() { if (fired) return; fired = true; mo && mo.disconnect(); cb(); }
+    if (!box) { setTimeout(done, 700); return; }
+    var mo = null;
+    function watch(fr) { fr.addEventListener("load", function () { setTimeout(done, 250); }, { once: true }); }
+    var f0 = box.querySelector("iframe");
+    if (f0) watch(f0);
+    else if ("MutationObserver" in window) {
+      mo = new MutationObserver(function () { var f = box.querySelector("iframe"); if (f) { mo.disconnect(); watch(f); } });
+      mo.observe(box, { childList: true, subtree: true });
+    }
+    setTimeout(done, 2600);
+  }
   function go() {
-    setTimeout(opening, 700);
-    flicker();
-    ("requestIdleCallback" in window ? requestIdleCallback : function (f) { setTimeout(f, 1200); })(addLoop);
+    calSettled(function () {
+      opening();
+      setTimeout(flicker, 1500);
+      ("requestIdleCallback" in window ? requestIdleCallback : function (f) { setTimeout(f, 1200); })(addLoop);
+    });
   }
   if (D.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 

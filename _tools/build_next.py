@@ -21,7 +21,7 @@ V = "20261207a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = set()
-STORM_V = "20261207d"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
+STORM_V = "20261207e"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
 STORM_LOOP = False                     # True once b/storm/loop*.mp4 and .webm exist
 def storm_on(page):
     return STORM_PREVIEW or page in STORM_LIVE
@@ -187,15 +187,15 @@ def rev_templates(book_label):
             f'<template id="rev-coaching">{rev_card(AVERY, "coaching company owner.")}{btn}</template>\n')
 
 def phone_hero():
-    img = '<img src="/florist-phone-680.webp" srcset="/florist-phone-340.webp 340w, /florist-phone-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="680" alt="A wedding florist’s website I built, on a phone" fetchpriority="high"'
+    img = '<img src="/florist-phone-v2-680.webp" srcset="/florist-phone-v2-340.webp 340w, /florist-phone-v2-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="584" alt="A wedding florist’s website I built, on a phone" fetchpriority="high"'
     if not _STORM[0]:
         return img + ' style="margin:0 auto;max-width:340px;width:70%">'
     v = STORM_V
     return ('<div class="hphone"><div class="phone-scroll" data-storm-open data-storm-dim>'
-            f'<img src="/b/storm/site-florist-top.webp?v={v}" width="340" height="584" alt="A wedding florist’s website I built, on a phone" fetchpriority="high">'
+            '<img src="/florist-phone-v2-680.webp" srcset="/florist-phone-v2-340.webp 340w, /florist-phone-v2-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="584" alt="A wedding florist’s website I built, on a phone" fetchpriority="high">'
             '<div class="phone-view" tabindex="0" role="group" aria-label="A website I built. Scroll to look through it.">'
-            f'<img class="tall" data-build="florist" data-src="/b/storm/site-florist.webp?v={v}" alt="" width="340" height="5459">'
-            f'<img class="tall" data-build="coaching" data-src="/b/storm/site-coaching.webp?v={v}" alt="" width="340" height="4633" hidden>'
+            f'<img class="tall" data-build="florist" data-src="/b/storm/site-florist.webp?v={v}" alt="" width="340" height="5236">'
+            f'<img class="tall" data-build="coaching" data-src="/b/storm/site-coaching.webp?v={v}" alt="" width="340" height="3930" hidden>'
             '</div><span class="phone-hint" aria-hidden="true"></span></div>'
             '<div class="phone-tabs" role="group" aria-label="Pick a site to look through">'
             '<button type="button" data-phone="florist" aria-pressed="true">Wedding florist</button>'
