@@ -11,6 +11,7 @@ which holds them word for word from the Thumbtack profile.
 Folders starting with "_" are not published by GitHub Pages.
 """
 import html, json, os, sys
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIVE = "--live" in sys.argv
@@ -21,7 +22,7 @@ V = "20261207a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = set()
-STORM_V = "20261207e"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
+STORM_V = "20261207g"                  # cache tag for b/storm.css, b/storm.js and b/storm/*
 STORM_LOOP = False                     # True once b/storm/loop*.mp4 and .webm exist
 def storm_on(page):
     return STORM_PREVIEW or page in STORM_LIVE
@@ -114,9 +115,28 @@ def head(title, desc, canon, page, lp, town="", topic=""):
 
 def storm_tags(storm):
     if not storm: return ""
-    return (f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a-phone.webp?v={STORM_V}" media="(max-width: 760px)">\n'
-            f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a.webp?v={STORM_V}" media="(min-width: 761px)">\n'
-            f'<link rel="stylesheet" href="/b/storm.css?v={STORM_V}">\n<script src="/b/storm.js?v={STORM_V}" defer></script>\n')
+    css = open(os.path.join(ROOT, "b", "storm.css")).read().strip()
+    return ('<script>if(/[?&]storm=off/.test(location.search))document.documentElement.removeAttribute("data-storm")</script>\n'
+            f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a-phone.webp?v={STORM_V}" media="(max-width: 760px)" fetchpriority="high">\n'
+            f'<link rel="preload" as="image" type="image/webp" href="/b/storm/plate-a.webp?v={STORM_V}" media="(min-width: 761px)" fetchpriority="high">\n'
+            f'<style id="storm-css">{css}</style>\n<script src="/b/storm.js?v={STORM_V}" defer></script>\n')
+
+def _sky_pic(name, cls, lazy=False, high=False):
+    v = STORM_V
+    extra = (' loading="lazy"' if lazy else '') + (' fetchpriority="high"' if high else '')
+    return (f'<picture><source type="image/webp" media="(max-width: 760px)" srcset="/b/storm/{name}-phone.webp?v={v}">'
+            f'<img class="{cls}" src="/b/storm/{name}.webp?v={v}" alt="" decoding="async"{extra}></picture>')
+
+def sky_html(kind):
+    """The storm sky, written into the page so it shows on the first paint. storm.js finds it and adds the motion."""
+    lazy = kind == "close"
+    s = '<div class="sky sky-%s" aria-hidden="true"><div class="sky-in">' % kind
+    s += _sky_pic("plate-a", "plate", lazy=lazy, high=not lazy)
+    if kind == "close": s += _sky_pic("plate-c", "plate plate-c", lazy=True)
+    s += '<div class="scrim"></div>'
+    s += "".join(_sky_pic("lights-%d" % i, "lt l%d" % i, lazy=lazy) for i in range(1, 5))
+    s += '<div class="flicker"></div><div class="flash"></div></div><canvas class="sky-cv"></canvas></div>'
+    return s
 
 def logo():
     if LOGO_HEADER:
@@ -215,6 +235,9 @@ def end():
     return "</body>\n</html>\n"
 
 def write(name, text):
+    if ' data-storm="' in text[:600]:
+        text = text.replace('<section class="hero">', '<section class="hero">' + sky_html("hero"), 1)
+        text = re.sub(r'(<section class="close"[^>]*>)', lambda m: m.group(1) + sky_html("close"), text, count=1)
     path = os.path.join(OUT, name + ".html")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w").write(text)
