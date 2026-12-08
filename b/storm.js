@@ -38,6 +38,8 @@
     return s;
   }
   function buildSky(band, kind) {
+    var have = band.querySelector(".sky");       /* written into the page by the build */
+    if (have) return have;
     var s = el("div", "sky sky-" + kind);
     s.setAttribute("aria-hidden", "true");
     var inner = '<div class="sky-in">' + pic("plate-a", "plate") +
@@ -182,10 +184,13 @@
     var c = pair[0].querySelector(".sky-cv");
     layers.push({ cv: c, cx: c.getContext("2d"), band: pair[1] });
   });
+  /* A band canvas covers one screen of its band, not the whole band, and moves to where the bolt is.
+     Phones draw it at 0.6x: the bolt is a soft glow, so it looks the same and costs about a third as much. */
   function sizeLayer(L) {
-    var w = L.band ? L.band.clientWidth : innerWidth, h = L.band ? L.band.clientHeight : innerHeight;
-    var k = L.band && phone ? 1 : Math.min(dpr, 1.5);      /* bolts are soft lines: a lighter canvas costs nothing you can see */
-    L.w = w; L.h = h; L.cv.width = Math.round(w * k); L.cv.height = Math.round(h * k);
+    var w = L.band ? L.band.clientWidth : innerWidth, h = L.band ? Math.min(L.band.clientHeight, Math.ceil(innerHeight * 1.05)) : innerHeight;
+    var k = L.band ? (phone ? 0.6 : Math.min(dpr, 1.25)) : Math.min(dpr, 1.5);
+    L.w = w; L.h = h; L.k = k; L.cv.width = Math.round(w * k); L.cv.height = Math.round(h * k);
+    if (L.band) { L.cv.style.height = h + "px"; if (L.off == null) { L.off = 0; L.cv.style.top = "0px"; } }
     L.cx.setTransform(k, 0, 0, k, 0, 0);
   }
   /* Only the small top canvas is sized up front. A band canvas is sized the first time a bolt lands in it. */
@@ -254,8 +259,14 @@
     o = o || {};
     if (o.band) {
       var L = layerFor(o.band), r = o.band.getBoundingClientRect();
-      if (L.w !== o.band.clientWidth || L.h !== o.band.clientHeight) sizeLayer(L);
+      if (!L.w || L.w !== o.band.clientWidth) sizeLayer(L);
       o.L = L; x1 -= r.left; x2 -= r.left; y1 -= r.top; y2 -= r.top;
+      var lo = Math.min(y1, y2) - 30, hi = Math.max(y1, y2) + 30;
+      if (lo < L.off || hi > L.off + L.h) {                       /* move the canvas over this bolt */
+        var busy = bolts.some(function (b) { return b.L === L; });
+        if (!busy) { L.off = Math.max(0, Math.min(lo, o.band.clientHeight - L.h)); L.cv.style.top = L.off + "px"; L.cx.clearRect(0, 0, L.w, L.h); }
+      }
+      y1 -= L.off; y2 -= L.off;
     }
     bolts.push(makeBolt(x1, y1, x2, y2, o));
     if (!raf) raf = requestAnimationFrame(frame);
@@ -272,7 +283,7 @@
   function strike(fn, opts) {
     opts = opts || {};
     var now = performance.now();
-    if (now - last >= CFG.GAP && !queue.length) { last = now; if (!opts.tap) strikes++; fn(); return; }
+    if (now - last >= CFG.GAP && !queue.length) { if (fn() !== false) { last = now; if (!opts.tap) strikes++; } return; }
     if (opts.tap) return;                       /* sky taps never wait in line */
     queue.push(fn);
     if (!timer) pump();
@@ -282,7 +293,7 @@
     timer = setTimeout(function () {
       timer = 0;
       var fn = queue.shift();
-      if (fn) { last = performance.now(); strikes++; fn(); }
+      if (fn && fn() !== false) { last = performance.now(); strikes++; }   /* false: nothing drew, so it takes no time */
       if (queue.length) pump();
     }, wait);
   }
@@ -389,7 +400,7 @@
       var t = e.target;
       strike(function () {
         var r = t.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) { t.classList.add("storm-on"); light(lit + 1); return; }
+        if (r.bottom < 0 || r.top > innerHeight) { t.classList.add("storm-on"); light(lit + 1); return false; }
         /* The arc leaves the edge just above the target and lands on its top corner,
            so it crosses the section's white space and never cuts through text. */
         var ty = Math.max(8, r.top + 10), tx = Math.max(8, r.left + Math.min(24, r.width * 0.1));
@@ -456,9 +467,12 @@
      It never waits longer than 2.6 s after the page loads. Pages without a calendar strike at 0.7 s. */
   function calSettled(cb) {
     var box = D.getElementById("cal-inline"), fired = false;
-    function done() { if (fired) return; fired = true; mo && mo.disconnect(); cb(); }
-    if (!box) { setTimeout(done, 700); return; }
+    var evs = ["scroll", "touchstart", "pointerdown", "keydown", "wheel"];
+    function done() { if (fired) return; fired = true; mo && mo.disconnect(); evs.forEach(function (e) { removeEventListener(e, moved, true); }); cb(); }
+    function moved() { setTimeout(done, 0); }                     /* a visitor who is already moving gets the strike right away */
+    evs.forEach(function (e) { addEventListener(e, moved, { capture: true, passive: true }); });
     var mo = null;
+    if (!box) { setTimeout(done, 700); return; }
     function watch(fr) { fr.addEventListener("load", function () { setTimeout(done, 250); }, { once: true }); }
     var f0 = box.querySelector("iframe");
     if (f0) watch(f0);
