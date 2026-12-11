@@ -49,11 +49,19 @@ function smsHref(co, page) {
 }
 
 /* What they searched decides the small line over the headline. */
-const PLACES = ["el dorado hills", "granite bay", "rancho cordova", "citrus heights", "elk grove", "grass valley", "yuba city", "sacramento", "roseville", "rocklin", "folsom", "lincoln", "auburn", "vacaville", "lodi", "davis", "placerville"];
+const PLACES = ["el dorado hills", "granite bay", "rancho cordova", "citrus heights", "elk grove", "grass valley", "yuba city", "sacramento", "roseville", "rocklin", "folsom", "lincoln", "auburn", "vacaville", "lodi", "davis", "placerville",
+  "south lake tahoe", "nevada city", "truckee", "napa", "chico", "oroville", "redding"];
 function kwPlace(kw) {
   const k = String(kw == null ? "" : kw).toLowerCase();
   const hit = PLACES.find((p) => k.includes(p));
   return hit ? titleCase(hit) : "";
+}
+/* Towns next door don't need it. Anywhere else, the "a Roseville local" line says who he works with there. */
+const NEXT_DOOR = ["roseville", "rocklin", "granite bay", "lincoln"];
+function nearLine(first, kw, home = "Roseville") {
+  const place = kwPlace(kw);
+  if (!place || NEXT_DOOR.includes(place.toLowerCase()) || place === home || !/a Roseville local\.$/.test(first)) return first;
+  return first.replace(/\.$/, " who works with " + place + " owners.");
 }
 const kwMeta = (kw) => /facebook|instagram|meta ads/.test(String(kw == null ? "" : kw).toLowerCase());
 /** Words like "agency", "company" and "near me" never print. */
@@ -177,6 +185,8 @@ function selfTest() {
     ["smsHref says the page", decodeURIComponent(smsHref("", "growth")).includes("complimentary audit") && decodeURIComponent(smsHref("", "coach")).includes("business coaching") && decodeURIComponent(smsHref("", "home")).includes("a question")],
     ["kwPlace", kwPlace("website design el dorado hills") === "El Dorado Hills" && kwPlace("website design elk grove") === "Elk Grove" && kwPlace("web design rancho cordova") === "Rancho Cordova" && kwPlace("web designer near me") === ""],
     ["kwPlace ring towns", kwPlace("web design vacaville") === "Vacaville" && kwPlace("web design yuba city") === "Yuba City" && kwPlace("web design grass valley") === "Grass Valley" && kwPlace("web design davis ca") === "Davis" && kwPlace("web design placerville") === "Placerville" && kwPlace("web design lodi") === "Lodi" && kwTopic("website design vacaville", true) === "Website design in Vacaville"],
+    ["kwPlace far towns", kwPlace("web design truckee") === "Truckee" && kwPlace("website design napa") === "Napa" && kwPlace("web design redding") === "Redding" && kwPlace("web design south lake tahoe") === "South Lake Tahoe" && kwTopic("website design redding", true) === "Website design in Redding" && kwTopic("web design napa", true) === "Web design in Napa"],
+    ["nearLine", nearLine("I’m Garrison, a Roseville local.", "web design redding") === "I’m Garrison, a Roseville local who works with Redding owners." && nearLine("I’m Garrison, a Roseville local.", "web design rocklin") === "I’m Garrison, a Roseville local." && nearLine("I’m Garrison, a Roseville local.", "web designer near me") === "I’m Garrison, a Roseville local." && nearLine("I’m Garrison, a Roseville local.", "google ads management sacramento") === "I’m Garrison, a Roseville local who works with Sacramento owners."],
     ["kwTopic web", kwTopic("website design sacramento", true) === "Website design in Sacramento" && kwTopic("", true) === "Website design in Roseville" && kwTopic("contractor website design", true) === "Contractor website design"],
     ["kwTopic web design", kwTopic("web design sacramento", true) === "Web design in Sacramento" && kwTopic("web designer near me", true) === "Web design in Roseville"],
     ["kwTopic web default Sacramento", kwTopic("", true, "Sacramento") === "Website design in Sacramento"],
@@ -460,6 +470,8 @@ function initDoors() {
   if (topic && new URLSearchParams(location.search).get("utm_term")) {
     topic.textContent = PAGE === "coach" ? coachTopic(kw, HOME) : kwTopic(kw, PAGE === "websites", HOME, PAGE_TOPIC);
   }
+  const near = $("span[data-near]");
+  if (near && kw) near.textContent = nearLine(near.textContent, kw, HOME);
   if (isContractor(kw)) { const r4 = $("[data-row4]"); if (r4) r4.textContent = "Following up on the bid"; }
   const page = PAGE === "home" ? "other" : PAGE;
   $$("a[data-sms]").forEach((a) => { a.href = smsHref("", page); });

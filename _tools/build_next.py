@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261209a"                        # cache tag for b/site.css and b/lp2.js
+V = "20261210a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -231,6 +231,11 @@ def climb():
 <div class="col" aria-hidden="true"><span class="bar hi"></span><span class="lab"><b class="g">$300K+</b>a month</span></div></div>
 <p>{e(claim)}</p>'''
 
+def near(first, sac):
+    """The "a Roseville local" sentence. lp2.js adds the searcher's town to it ("who works with Redding owners")."""
+    if sac: return e(first)
+    return '<span data-near>' + e(first) + '</span>'
+
 def end():
     return "</body>\n</html>\n"
 
@@ -255,18 +260,18 @@ def websites(sac=False):
     cal_body = "Free, 30 minutes, on Zoom or in person. I look at your current site and your Google listing before the call." +(" Glad to meet in person in Sacramento." if sac else "")
     rows = WEB_QA + ([("Do you work with Sacramento businesses?", "Yes. I’m just up 80 in Roseville, and I’m glad to meet in person.")] if sac else [])
     area = ("Web design for owner-run businesses in Sacramento, Elk Grove, Rancho Cordova, Folsom, Roseville, Rocklin and the towns around them." if sac
-            else "Website design for owner-run businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom, El Dorado Hills and the rest of the Sacramento area. Glad to meet in person.")
+            else "Website design for owner-run businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom, El Dorado Hills and the rest of the Sacramento area, plus owners from Redding down to Napa. Glad to meet in person.")
     pull = first_para(LARAYE["text"]).split("! ")[0] + "!"
     title = f"Website Design in {town}, CA | Garrison Cole"
     desc = ("Website design for owner-run businesses in Sacramento, Folsom and Placer County. I build your site first. You pay only if you want it live." if sac
-            else "Website design for owner-run businesses in Roseville, Rocklin, Folsom and the Sacramento area. I build your site first. You pay only if you want it live.")
+            else "Website design for owner-run businesses in Roseville, Rocklin, Folsom and the Sacramento area, north to Redding. I build your site first. You pay only if you want it live.")
     h = head(title, desc, "websites-sacramento" if sac else "websites", "websites", "websites-sacramento" if sac else "websites", "Sacramento" if sac else "")
     h += header()
     h += f'''<section class="hero"><div class="wrap">
 <div>
 <h1><span class="eyebrow" data-topic>Website design in {town}</span>See your new website before you pay for it.</h1>
 <p class="pain">Customers look you up, then call the next guy?</p>
-<p class="lede">{e(first)} I design your site and write every word on it. You click through the real thing on your phone before you decide. If you pass, you owe nothing. If you say go, it’s live in about 10 days.</p>
+<p class="lede">{near(first, sac)} I design your site and write every word on it. You click through the real thing on your phone before you decide. If you pass, you owe nothing. If you say go, it’s live in about 10 days.</p>
 <div class="hero-acts"><a class="btn" href="#book">Book a call. I build yours first.</a></div>
 <figure class="pull"><q>{e(pull)}</q><small>{e(LARAYE["name"])}, {e(LARAYE_ATTRIBUTION)} Review on Thumbtack.</small></figure>
 </div>
@@ -285,12 +290,12 @@ def websites(sac=False):
 <p style="margin:22px 0 0"><a class="btn" href="#book">Book a call. I build yours first.</a></p>
 </div></section>
 '''
-    h += who(" I’ve spent eight years in sales and marketing, so your site gets built by someone who knows what a customer asks before they call. " + GROWTH_CLAIM + " I live in Roseville with my wife and our son, and you deal with me, start to finish.")
+    h += who(" I’ve spent eight years in sales and marketing, so your site gets built by someone who knows what a customer asks before they call. " + GROWTH_CLAIM + " I live in Roseville with my wife and our son. I build every site myself, and when you text, I’m the one who answers.")
     h += qa(rows)
     town_q = ([("Do you do web design in Sacramento?", "Yes. Web design and website design for owner-run businesses in Sacramento, Elk Grove, Rancho Cordova and Folsom. I’m glad to meet in person in Sacramento."),
                ("Are you a web design company in Sacramento?", "You get me. One local web designer, just up 80 from Sacramento, who builds your site and answers when you text."),
                ("Is a Sacramento website designer going to hand me a template?", "No. Every site is designed from scratch around your work and the way your customers pick who to call.")] if sac else
-              [("Where do you do web design?", "I’m a web designer in Roseville. I do web design and website design for businesses in Rocklin, Folsom, El Dorado Hills, Elk Grove, Lincoln, Auburn and Sacramento."),
+              [("Where do you do web design?", "I’m a web designer in Roseville. I do web design and website design for businesses in Rocklin, Folsom, El Dorado Hills, Elk Grove, Lincoln, Auburn and Sacramento. I also build for owners from Truckee and Tahoe over to Napa, and up north in Chico and Redding."),
                ("I searched for a web designer near me. Are you local?", "Yes. I live in Roseville and I’m glad to meet in person.")])
     h += quick(town_q + [
         ("Do you build websites for contractors?", "Yes. I do contractor website design for trades like concrete, fencing, tree service, landscaping and painting. I build for florists, home organizers and coaches too."),
@@ -315,7 +320,7 @@ def growth(sac=False):
     topic = "Digital marketing in Sacramento" if sac else "Google Ads management in Roseville"
     cal_body = "Free, 30 minutes, on Zoom or in person. You leave knowing the first thing I’d fix and what it should bring in." + (" Glad to meet in person in Sacramento." if sac else "")
     area = ("Google Ads, Meta ads and landing pages for owner-run service businesses in Sacramento, Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills. Glad to meet in person. Outside the area, we meet on Zoom." if sac
-            else "Google Ads, Meta ads and landing pages for owner-run service businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills. Glad to meet in person. Outside the area, we meet on Zoom.")
+            else "Google Ads, Meta ads and landing pages for owner-run service businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills, plus owners from Redding down to Napa. Glad to meet in person. Farther out, we meet on Zoom.")
     title = "Digital Marketing in Sacramento, CA | Garrison Cole" if sac else "Google Ads Management in Roseville, CA | Garrison Cole"
     desc = ("Google Ads and Meta ads for owner-run service businesses in Sacramento and Placer County, run by a local who builds the page behind them and knows sales. Book a free call." if sac
             else "Google Ads and Meta ads for owner-run service businesses in Roseville and Placer County, run by a local who builds the page behind them and knows sales. Book a free call.")
@@ -326,7 +331,7 @@ def growth(sac=False):
 <div>
 <h1><span class="eyebrow" data-topic>{topic}</span>More jobs from Google. <mark>More of them closed.</mark></h1>
 <p class="pain">Paying for leads three other guys get? Quotes going out and nothing coming back?</p>
-<p class="lede">{e(first)} I bring you the customers and I help you close them. One person, start to finish.</p>
+<p class="lede">{near(first, sac)} I bring you the customers and I help you close them. One person, start to finish.</p>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call. I look you up first.</a></div>
 </div>
 <div class="card-d"{S("data-storm-open data-storm-gold")}><span class="big">$4.08</span><p>back for every $1. One client put $12,149 into ads in one spring and booked $49,616 in work.</p><div class="rule"></div><p style="color:#fff;font-weight:600;margin:0">I’ve built the sales systems behind online brands and local businesses doing $300,000+ a month.</p></div>
@@ -348,13 +353,13 @@ def growth(sac=False):
 '''
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{said()}</div></section>
 '''
-    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son. I do the work myself, and nobody else touches your account, from the first call to the hundredth job.")
     h += qa(GROW_QA)
     h += quick([
-        ("Do you do Google Ads management?", ("Yes. Google Ads management for service businesses in Sacramento and Roseville, sometimes called PPC. You pay Google directly." if sac else "Yes. Google Ads management for local service businesses in Roseville and the Sacramento area, sometimes called PPC. You pay Google directly.")),
+        ("Do you do Google Ads management?", ("Yes. Google Ads management for service businesses in Sacramento and Roseville, sometimes called PPC. You pay Google directly." if sac else "Yes. Google Ads management for local service businesses in Roseville, the Sacramento area and north to Redding, sometimes called PPC. You pay Google directly.")),
         ("Do you run Facebook and Instagram ads?", "Yes. Facebook ads and Instagram ads (Meta ads) work well for before and after work. I handle the Facebook ads management and build the landing page they go to."),
         ("Do you do marketing for contractors?", "Yes. I do contractor marketing for local trades: landscaping marketing, tree service marketing, concrete, fencing and other home service marketing."),
-        ("Is this a marketing company or one person?", "You get me. One Roseville local who works as your marketing and Google Ads consultant, and sits down with you to go through the numbers."),
+        ("Is this a marketing company or one person?", "One person. I run your ads and build your page myself, and nobody else touches your account. Every month we sit down and go through the numbers together."),
         ("Can you help in the slow winter months?", "Yes. We book winter work in the fall, while you’re still busy, and stop paying for shared leads."),
     ], "Google Ads and marketing questions.")
     h += close("One person. Every step.", "Book a free call. I look you up first.")
@@ -443,7 +448,7 @@ def coach():
     h += check()
     h += f'''<section class="sec" aria-labelledby="proof-h"><div class="wrap"><h2 id="proof-h">What it’s like to work with me. Their words.</h2>{said(arc=True)}</div></section>
 '''
-    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son. I do the work myself, and nobody else touches your account, from the first call to the hundredth job.")
     h += qa(COACH_QA)
     h += quick([
         ("Are you a small business coach?", "Yes. I’m a small business coach for owner-run companies that already have customers and want more of them."),
@@ -510,7 +515,7 @@ def home():
 <p class="result-line">$4.08 came back for every $1 one client spent on ads. In one spring, $12,149 went in and $49,616 came out.</p>
 </div></section>
 '''
-    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son, and you deal with me from the first call to the hundredth job.")
+    h += who(" I started out selling face to face and sold $1 million in two years. Then I took it online, and the numbers moved fast. Online brands and local businesses grew their revenue, and their owners finally had systems they didn’t have to babysit. I still take sales calls every week, so I know what a customer says right before they walk. I live in Roseville with my wife and son. I do the work myself, and nobody else touches your account, from the first call to the hundredth job.")
     h += qa(HOME_QA)
     h += close("Let’s get you more customers.", "Book a free call. I look you up first.")
     h += footer("Websites, ads and business coaching for owner-run businesses in Roseville, Rocklin, Granite Bay, Lincoln, Auburn, Folsom and El Dorado Hills. Glad to meet in person. Outside the area, we meet on Zoom.",
