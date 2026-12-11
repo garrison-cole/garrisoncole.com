@@ -144,7 +144,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <label style="display: flex; flex-direction: column; gap: 6px;">How did you find us?
 <select><option>Instagram</option><option>Google</option><option>Venue referral</option><option>Planner referral</option><option>Friend or past couple</option><option>The Knot or WeddingWire</option><option>Other</option></select></label>
 </div>
-<button type="button" class="btn" onClick="{{submit}}" style="align-self: flex-start; border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; padding: 19px 32px; border-radius: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; min-height: 42px;">Send my inquiry</button>
+<button type="button" class="btn" onClick="{{submit}}" style="align-self: flex-start; border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; padding: 19px 32px; border-radius: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; min-height: 42px;">{{sendLabel}}</button>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.7; color: #7A0E3B;">That didn't go through. Please try once more, or email La Raye at <a href="mailto:theblondebouquet@gmail.com">theblondebouquet@gmail.com</a>.</p></sc-if>
 </form>
 </sc-if>
 
@@ -214,7 +215,76 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { form: null, sent: false };
+    this.state = { form: null, sent: false, sending: false, failed: false };
+  }
+  // ===== Inquiry email =====
+  // Paste the Web3Forms access key made for La Raye's inbox here. Empty = preview: nothing is sent.
+  inquiryKey() { return ''; }
+  collect(form) {
+    const txt = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+    const field = {};
+    form.querySelectorAll('label').forEach((lb) => {
+      if (lb.classList.contains('chip')) return;
+      const c = lb.querySelector('input,select,textarea'); if (!c) return;
+      const name = txt(lb.cloneNode(true).childNodes[0]).replace(/\s*\*$/, '');
+      field[name] = (c.value || '').trim();
+    });
+    const picks = {};
+    form.querySelectorAll('fieldset').forEach((fs) => {
+      const lg = txt(fs.querySelector('legend'));
+      picks[lg] = [...fs.querySelectorAll('label.chip')].filter((l) => l.querySelector('input').checked).map(txt);
+    });
+    let est = null; try { est = JSON.parse(localStorage.getItem('tbb-estimate') || 'null'); } catch (e) {}
+    const name = field['Your name'] || '';
+    const partner = field["Partner's name"] || '';
+    const couple = partner ? name + ' & ' + partner : name;
+    const dateRaw = field['Wedding date'] || '';
+    let dateNice = dateRaw, year = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateRaw)) {
+      const d = new Date(dateRaw + 'T12:00:00');
+      year = dateRaw.slice(0, 4);
+      dateNice = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+    const nums = est && est.total ? (String(est.total).match(/\$[\d,]+/g) || []).map((x) => +x.replace(/[$,]/g, '')) : [];
+    const under = nums.length > 0 && Math.max.apply(null, nums) < 10000;
+    const list = (a) => (a && a.length ? a.join(', ') : 'Not chosen');
+    const subject = 'New wedding inquiry' + (year ? ' for ' + year : '') + (couple ? ' · ' + couple : '');
+    // Rows land in the email in exactly this order.
+    const rows = {
+      'ESTIMATE': est && est.total ? est.total + (under ? ' (under your $10,000 minimum)' : '') : 'No estimate attached',
+      'Couple': couple,
+      'Phone': field['Phone'] || '',
+      'Email': field['Email'] || '',
+      'Wedding date': dateNice + (picks['Is your date confirmed?'] && picks['Is your date confirmed?'].length ? ' (' + picks['Is your date confirmed?'][0] + ')' : ''),
+      'Venue and city': field['Venue and city'] || '',
+      'Floral investment': field['Floral investment'] || '',
+      'Type of event': field['Type of event'] || '',
+      'Guest count': field['Guest count'] || '',
+      'What they are picturing': list(picks['What are you picturing?']),
+      'Their look': list(picks['Your aesthetic']),
+      'Estimate details': est && est.total ? est.lines.join('\n') + (est.notes ? '\n' + est.notes : '') : 'None',
+      'In their words': field['Tell us about your day'] || 'Nothing added',
+      'Inspiration link': field['Pinterest or inspiration link'] || 'None',
+      'Planner or coordinator': field['Planner or coordinator'] || 'None',
+      'Found you through': field['How did you find us?'] || ''
+    };
+    return { subject, rows, email: field['Email'] || '', couple };
+  }
+  send(e) {
+    const form = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('form') : null;
+    if (!form) { this.setState({ sent: true }); return; }
+    if (form.reportValidity && !form.reportValidity()) return;
+    if (this.state.sending) return;
+    const d = this.collect(form);
+    window.__tbbInquiry = d; // for checking the email in a preview
+    const key = this.inquiryKey();
+    if (!key) { this.setState({ sent: true, failed: false }); return; }
+    this.setState({ sending: true, failed: false });
+    const body = Object.assign({ access_key: key, subject: d.subject, from_name: 'The Blonde Bouquet website', replyto: d.email, botcheck: '' }, d.rows);
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then((r) => r.json())
+      .then((j) => { if (j && j.success) this.setState({ sent: true, sending: false }); else throw new Error('not sent'); })
+      .catch(() => this.setState({ sending: false, failed: true }));
   }
   renderVals() {
     const accent = this.props.accent ?? '#A3134F';
@@ -233,12 +303,16 @@ class Component extends DCLogic {
       estLines: est ? est.lines.join('\n') + '\n' + est.notes : '',
       wedCard: card(form === 'wedding'),
       pickWedding: () => this.setState({ form: 'wedding' }),
-      submit: () => this.setState({ sent: true }),
+      submit: (e) => this.send(e),
+      sendLabel: this.state.sending ? 'Sending...' : 'Send my inquiry',
+      failed: this.state.failed,
       reset: () => this.setState({ sent: false })
     };
   }
 }
 
 DCLite.mount(Component, {"accent": "#A3134F", "startWith": "wedding"});</script>
+<script>/* v4.1: a look picked on the home page arrives already ticked under Your aesthetic */
+(function(){var m={ivory:'Ivory and timeless',soft:'Soft and romantic',bright:'Bright and colorful',bold:'Bold and dramatic',wild:'Wild and garden-gathered'};var k;try{k=new URLSearchParams(location.search).get('look');}catch(e){}if(!k||!m[k])return;var ls=document.querySelectorAll('label.chip');for(var i=0;i<ls.length;i++){if(ls[i].textContent.trim()===m[k]){var c=ls[i].querySelector('input');if(c)c.checked=true;}}})();</script>
 </body>
 </html>
