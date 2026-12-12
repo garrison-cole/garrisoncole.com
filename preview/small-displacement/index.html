@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Small Displacement | Small engine repair, 2-stroke and 4-stroke</title>
+<meta name="description" content="Starts on the first pull. Maarten Bon fixes and rebuilds small 2-stroke and 4-stroke engines: lawnmowers, weed whackers, chainsaws, blowers, generators, pumps and wood splitters.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F1012">
+<meta property="og:title" content="Small Displacement | Homepage preview">
+<meta property="og:description" content="Starts on the first pull. Small engine repair by Maarten Bon.">
+<meta property="og:image" content="https://garrisoncole.com/preview/small-displacement/assets/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23F26A21%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230F1012%27%3ESD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --night:#0F1012; --coal:#17181B; --slate:#202227; --orange:#F26A21; --orange2:#C9500F;
+  --glow:#FFB27A; --paper:#F2ECE1; --sand:#F5F1EA; --ink:#141414; --muted:#8E9097; --line:rgba(255,255,255,.1);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif; --sans:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#EDEDED;font-family:var(--sans);font-size:17px;line-height:1.6;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:800;margin:0;line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+h1{font-size:clamp(3.4rem,8.4vw,7.4rem)}
+h2{font-size:clamp(2.5rem,5.6vw,4.8rem)}
+h3{font-size:1.75rem;line-height:1}
+p{margin:0}
+em{font-style:normal;color:var(--orange)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.label{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:12px;font:700 1rem/1 var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-or{background:var(--orange);color:#111;box-shadow:0 12px 34px rgba(242,106,33,.35)}
+.btn-or:hover{background:#FF7A30}
+.btn-line{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.pbar{background:#000;color:#A7A9AE;font-size:.78rem;text-align:center;padding:8px 14px}
+.pbar b{color:#fff}
+
+/* header */
+.head{position:absolute;left:0;right:0;top:0;z-index:20}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.mark{width:46px;height:46px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.55rem;line-height:1;color:#111;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.brand span{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:.02em}
+.brand small{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#B9BBC0;margin-top:6px}
+.nav{display:flex;align-items:center;gap:28px;font-size:.92rem;font-weight:600}
+.nav a{text-decoration:none;color:#E6E6E6}
+.nav a:hover{color:#fff}
+.nav .btn{min-height:46px;padding:0 18px;font-size:.92rem}
+
+/* hero */
+.hero{position:relative;min-height:max(700px,100svh);display:flex;align-items:flex-end;overflow:hidden;background:#111}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.25) 55%,rgba(10,10,12,.94) 100%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,0) 72%);pointer-events:none}
+.hero .hc{position:relative;z-index:2;width:100%;padding:190px 24px 60px}
+.hero .label{color:#fff;display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.hero .label i{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(242,106,33,.25);display:block}
+.hero h1{max-width:12ch;font-size:clamp(3.4rem,7vw,6.6rem);color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.35)}
+.hero .lede{max-width:36rem;font-size:1.16rem;color:rgba(255,255,255,.9);margin:24px 0 32px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.proof{margin-top:48px;display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.2);font-size:.9rem;font-weight:600;color:#E4E4E4}
+.proof span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--orange);margin-right:10px;transform:translateY(-1px)}
+.pause{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;font:600 .78rem var(--sans);padding:8px 14px;cursor:pointer}
+
+/* seasons */
+.year{padding:120px 0 110px;background:var(--night)}
+.year .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}
+.year h2{max-width:13ch;color:#fff}
+.year .top p{max-width:26rem;color:var(--muted)}
+.dial{position:relative;height:4px;border-radius:4px;background:linear-gradient(90deg,#9BCB5B 0%,#F2C14E 30%,#F26A21 62%,#6E8FB8 100%);margin-bottom:22px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;color:#5E6066;margin:-12px 0 22px}
+.months span{text-align:left}
+.months span.on{color:#fff}
+.seasons{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
+.season{position:relative;border-radius:var(--r);overflow:hidden;min-height:470px;background:#222}
+.season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.season:hover img{transform:scale(1.05)}
+.season::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.12) 55%,rgba(0,0,0,.88) 100%)}
+.season .t{position:absolute;top:20px;left:22px;z-index:2;font-family:var(--mono);font-weight:700;font-size:.95rem;color:#fff;letter-spacing:.08em}
+.season .cap{position:absolute;left:22px;right:22px;bottom:22px;z-index:2}
+.season h3{color:#fff}
+.season p{font-size:.93rem;color:rgba(255,255,255,.82);margin-top:8px}
+@media(max-width:980px){.seasons{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 -24px;padding-left:24px;padding-right:24px}.season{scroll-snap-align:start;min-height:420px}.months{display:none}}
+
+/* machines */
+.svc{background:var(--sand);color:var(--ink);padding:120px 0}
+.svc .label{color:var(--orange2)}
+.svc .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:46px}
+.svc h2{max-width:14ch;margin-top:12px}
+.svc h2 em{color:var(--orange2)}
+.svc .top p{max-width:28rem;color:#5D5A55}
+.sgrid{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){.sgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.sgrid{grid-template-columns:repeat(3,1fr)}}
+.s{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid rgba(0,0,0,.08);display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.s:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(0,0,0,.12)}
+.s .m{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.s .m img,.s .m video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s .b{padding:24px 24px 26px}
+.s .n{font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--orange2);letter-spacing:.14em}
+.s .n b{color:#9A958D;font-weight:700;margin-left:8px}
+.s h3{margin:8px 0 8px}
+.s p{color:#5D5A55;font-size:.96rem}
+
+/* repair tag */
+.tagsec{background:var(--coal);padding:120px 0;position:relative;overflow:hidden}
+.tagsec::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 85% 10%,rgba(242,106,33,.16),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(255,178,122,.06),transparent 60%)}
+.tagsec .wrap{position:relative;display:grid;gap:56px}
+@media(min-width:1000px){.tagsec .wrap{grid-template-columns:1fr 1fr;align-items:start}}
+.tagsec h2{color:#fff;margin:14px 0 18px}
+.tagsec .sub{color:#A9ABB1;max-width:31rem}
+.q{margin-top:30px}
+.q .t{display:block;font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A9ADB4;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{appearance:none;font:600 .95rem var(--sans);color:#E8E8E8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:11px 16px;cursor:pointer;transition:all .18s ease}
+.chip:hover{border-color:rgba(255,255,255,.45)}
+.chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#111}
+
+.hang{position:relative;padding-top:46px}
+@media(min-width:1000px){.hang{position:sticky;top:20px}}
+.string{position:absolute;left:62px;top:0;width:2px;height:66px;background:linear-gradient(#6B6255,#B9AE9C);transform-origin:top;transform:rotate(-8deg)}
+.tag{position:relative;background:var(--paper);color:#1A1A1A;padding:34px 32px 30px;box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotate(-1.4deg);transform-origin:62px 0;clip-path:polygon(0 38px,38px 0,100% 0,100% 100%,0 100%);border-radius:0 10px 10px 10px;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.tag.bump{animation:swing .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes swing{0%{transform:rotate(-1.4deg)}30%{transform:rotate(1.6deg)}60%{transform:rotate(-2.2deg)}100%{transform:rotate(-1.4deg)}}
+.tag::before{content:"";position:absolute;left:52px;top:14px;width:20px;height:20px;border-radius:50%;background:var(--coal);box-shadow:0 0 0 5px #C9BFAF,inset 0 2px 3px rgba(0,0,0,.4)}
+.tag .th{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B655C;border-bottom:1px dashed #BDB4A5;padding:18px 0 14px 70px}
+.tag h3{font-size:2.4rem;margin:20px 0 14px}
+.tag dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:.98rem}
+.tag dt{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A8377;padding-top:3px}
+.tag dd{margin:0;font-weight:600;border-bottom:1px solid #DDD4C5;padding-bottom:8px}
+.stamp{position:absolute;right:22px;top:92px;border:3px solid var(--orange2);color:var(--orange2);font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.12em;padding:8px 12px;border-radius:6px;transform:rotate(8deg);opacity:.9;text-align:center;line-height:1.25;background:rgba(242,236,225,.6)}
+.fields{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:24px}
+.fields input{width:100%;font:500 1rem var(--sans);padding:14px 14px;border-radius:8px;border:1px solid #CFC6B6;background:#FBF8F2;color:#1A1A1A}
+.tag .btn{width:100%;margin-top:12px}
+.fine{font-size:.82rem;color:#7A7468;margin-top:10px;text-align:center;min-height:1.3em}
+.fine a{color:#5D5A55;font-weight:700}
+
+/* band */
+.band{position:relative;min-height:620px;display:flex;align-items:center;overflow:hidden;background:#0b0c0e}
+.band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.45) 55%,rgba(8,8,10,.1) 100%)}
+.band .wrap{position:relative;z-index:2;width:100%}
+.band h2{max-width:12ch;color:#fff}
+.band p{max-width:28rem;color:#C5C7CC;margin-top:18px}
+
+/* why */
+.why{background:var(--night);padding:110px 0}
+.why .grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:700px){.why .grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1040px){.why .grid{grid-template-columns:repeat(4,1fr)}}
+.w{border:1px solid var(--line);border-radius:var(--r);padding:30px 26px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));min-height:220px}
+.w .k{font-family:var(--display);font-size:2.4rem;font-weight:800;line-height:1;color:#fff;text-transform:uppercase}
+.w .k span{color:var(--orange)}
+.w h3{color:#fff;font-size:1.5rem;margin:18px 0 8px}
+.w p{color:var(--muted);font-size:.95rem}
+
+/* his words */
+.words{background:var(--sand);color:var(--ink);padding:0;overflow:hidden}
+.words .wrap{display:grid;gap:0;align-items:stretch;max-width:none;padding:0}
+@media(min-width:900px){.words .wrap{grid-template-columns:1fr 1fr}}
+.words .ph{position:relative;min-height:380px}
+.words .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.words .tx{padding:90px 7vw;display:flex;flex-direction:column;justify-content:center}
+.words .qm{font-family:var(--display);font-size:9rem;line-height:.6;color:var(--orange);height:56px}
+.words blockquote{margin:0;font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2.4rem,4.6vw,4rem);line-height:.98}
+.words cite{display:block;font-style:normal;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A7468;margin:22px 0 30px}
+.words .btn{align-self:flex-start}
+
+/* final */
+.final{position:relative;padding:140px 0;text-align:center;overflow:hidden;background:#000}
+.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.2),rgba(0,0,0,.85))}
+.final .wrap{position:relative;z-index:2}
+.final h2{color:#fff;max-width:14ch;margin:0 auto}
+.final p{color:#C5C7CC;margin:20px auto 34px;max-width:30rem}
+.final .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+
+footer{background:#000;color:#8C8F96;font-size:.86rem;padding:34px 0 110px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 30px}
+footer b{color:#fff}
+@media(min-width:760px){footer{padding-bottom:34px}}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:10px;padding:8px;background:rgba(15,16,18,.94);border:1px solid rgba(255,255,255,.12);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.mbar a{flex:1;min-height:48px;font-size:.95rem;padding:0 10px}
+@media(min-width:760px){.mbar{display:none}}
+@media(max-width:940px){.nav .lk{display:none}}
+@media(max-width:560px){
+  .nav .btn{display:none}.brand b{font-size:1.4rem}.head .wrap{padding-top:14px}
+  .hero::before{background:rgba(0,0,0,.25)}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.45) 35%,rgba(0,0,0,.55) 60%,rgba(10,10,12,.95) 100%)}
+  .hero .hc{padding-bottom:110px}.proof{gap:8px 18px;font-size:.84rem}
+  .tag{padding:30px 22px 44px;transform:none}.tag .th{padding-left:60px}.string{left:52px}.tag::before{left:44px}
+  .stamp{top:96px;right:14px;font-size:.7rem}
+  .tag .th span:first-child{display:none}.tag .th{justify-content:flex-end}
+  footer .wrap span{line-height:1.7}
+  .fields{grid-template-columns:1fr}
+  .band{min-height:520px}.band::after{background:linear-gradient(180deg,rgba(8,8,10,.78),rgba(8,8,10,.6))}
+  .words .tx{padding:70px 24px}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.season img,.s,.btn,.tag{transition:none;animation:none}}
+</style>
+</head>
+<body>
+
+<div class="pbar"><b>Preview</b> for Small Displacement, made by Garrison Cole in Roseville. Photos and video are stand-ins.</div>
+
+<main id="top">
+<section class="hero" aria-label="Starts on the first pull">
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Small Displacement home"><div class="mark" aria-hidden="true">SD</div><span><b>Small Displacement</b><small>2 &amp; 4 stroke repair</small></span></a>
+      <nav class="nav" aria-label="Main">
+        <a class="lk" href="#machines">What he fixes</a>
+        <a class="lk" href="#tag">Repair tag</a>
+        <a class="lk" href="tel:+17074328811">707-432-8811</a>
+        <a class="btn btn-or" href="#tag">Start a repair tag</a>
+      </nav>
+    </div>
+  </header>
+  <img class="poster" src="assets/hero.jpg" alt="" aria-hidden="true">
+  <video data-v src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <div class="wrap hc">
+    <div class="label"><i></i>Small engine repair</div>
+    <h1>Starts on the <em>first pull.</em></h1>
+    <p class="lede">It's the first warm Saturday, the grass is past your ankles, and the mower won't turn over. Maarten Bon fixes and rebuilds 2&#8209;stroke and 4&#8209;stroke engines, from weed whackers to wood splitters. Call or text and tell him what it's doing.</p>
+    <div class="cta">
+      <a class="btn btn-or" href="#tag">Start a repair tag</a>
+      <a class="btn btn-line" href="tel:+17074328811"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>707-432-8811</a>
+    </div>
+    <div class="proof">
+      <span>2-stroke and 4-stroke engines</span>
+      <span>Repairs and full rebuilds</span>
+      <span>Mowers to wood splitters</span>
+      <span>Call or text Maarten</span>
+    </div>
+  </div>
+  <button class="pause" type="button" data-pause>Pause video</button>
+</section>
+
+<section class="year" aria-label="Every season, something has to start">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="reveal">Every season, something <em>has to start.</em></h2>
+      <p class="reveal">Small engines run on a calendar. When one quits, it's usually the week you needed it most.</p>
+    </div>
+    <div class="dial" aria-hidden="true"></div>
+    <div class="months" aria-hidden="true"><span>Jan</span><span>Feb</span><span class="on">Mar</span><span>Apr</span><span>May</span><span>Jun</span><span class="on">Jul</span><span>Aug</span><span>Sep</span><span class="on">Oct</span><span>Nov</span><span class="on">Dec</span></div>
+    <div class="seasons">
+      <article class="season reveal"><img src="assets/spring-photo.jpg" alt="A push mower cutting a green lawn at golden hour"><div class="t">MARCH</div><div class="cap"><h3>The first mow</h3><p>The grass is up and the mower sat in the shed all winter.</p></div></article>
+      <article class="season reveal"><img src="assets/summer-photo.jpg" alt="A string trimmer cutting grass with clippings flying"><div class="t">JULY</div><div class="cap"><h3>Edges and weeds</h3><p>The weed whacker that bogs down halfway around the yard.</p></div></article>
+      <article class="season reveal"><img src="assets/fall-photo.jpg" alt="A worker clearing autumn leaves with a leaf blower"><div class="t">OCTOBER</div><div class="cap"><h3>Leaf season</h3><p>The blower that starts, sputters and quits on you.</p></div></article>
+      <article class="season reveal"><img src="assets/winter-photo.jpg" alt="A gas chainsaw cutting a log for firewood"><div class="t">DECEMBER</div><div class="cap"><h3>Firewood</h3><p>The saw that has to cut before the next cold night.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="svc" id="machines" aria-label="What Maarten works on">
+  <div class="wrap">
+    <div class="top">
+      <div><div class="label">What Maarten works on</div><h2 class="reveal">If it has a small engine, <em>call Maarten.</em></h2></div>
+      <p class="reveal">Weed whackers, chainsaws, generators, pumps, blowers, lawnmowers and wood splitters. Two-stroke or four-stroke, he works on both.</p>
+    </div>
+    <div class="sgrid">
+      <article class="s reveal"><div class="m"><img src="assets/mower-photo.jpg" alt="Gloved hands working on a push mower engine"></div><div class="b"><div class="n">01<b>4-STROKE</b></div><h3>Lawnmowers</h3><p>Push mowers that won't start, surge or quit when the grass gets thick.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/trimmer-photo.jpg" alt="A man trimming grass with a string trimmer" style="object-position:50% 60%"></div><div class="b"><div class="n">02<b>2-STROKE</b></div><h3>Weed whackers and blowers</h3><p>Handheld tools that bog down, won't idle or flood every time you pull.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/chainsaw.jpg" alt="" aria-hidden="true"><video data-v data-lazy src="assets/chainsaw.mp4" poster="assets/chainsaw.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="b"><div class="n">03<b>2-STROKE</b></div><h3>Chainsaws</h3><p>Saws that won't fire, won't stay running or lost their power in the cut.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/generator-photo.jpg" alt="A man working on a portable generator" style="object-position:40% 50%"></div><div class="b"><div class="n">04<b>4-STROKE</b></div><h3>Generators and pumps</h3><p>The machines that have to start every time the power goes out or the water needs moving.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/rebuild.jpg" alt="" aria-hidden="true"><video data-v data-lazy src="assets/rebuild.mp4" poster="assets/rebuild.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="b"><div class="n">05<b>2 + 4 STROKE</b></div><h3>Tune-ups and rebuilds</h3><p>From a tune-up to a full teardown, on any machine here, pumps included.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/splitter-photo.jpg" alt="A stack of freshly split firewood"></div><div class="b"><div class="n">06<b>4-STROKE</b></div><h3>Wood splitters</h3><p>Splitters that sit all year and won't turn over when the wood pile is waiting.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="tagsec" id="tag" aria-label="Start a repair tag">
+  <div class="wrap">
+    <div>
+      <div class="label">Repair tag</div>
+      <h2>Tell Maarten what <em>it's doing.</em></h2>
+      <p class="sub">Tap through it. The tag fills in as you go, so Maarten knows what he's looking at before he picks up the phone.</p>
+
+      <div class="q"><span class="t" id="q1">The machine</span>
+        <div class="chips" role="group" aria-labelledby="q1" data-q="machine">
+          <button class="chip" type="button" data-v="Lawnmower" data-e="4-stroke" aria-pressed="true">Lawnmower</button>
+          <button class="chip" type="button" data-v="Weed whacker" data-e="2-stroke">Weed whacker</button>
+          <button class="chip" type="button" data-v="Chainsaw" data-e="2-stroke">Chainsaw</button>
+          <button class="chip" type="button" data-v="Leaf blower" data-e="2-stroke">Leaf blower</button>
+          <button class="chip" type="button" data-v="Generator" data-e="4-stroke">Generator</button>
+          <button class="chip" type="button" data-v="Water pump" data-e="4-stroke">Pump</button>
+          <button class="chip" type="button" data-v="Wood splitter" data-e="4-stroke">Wood splitter</button>
+          <button class="chip" type="button" data-v="Something else" data-e="Not sure">Something else</button>
+        </div></div>
+
+      <div class="q"><span class="t" id="q2">What it's doing</span>
+        <div class="chips" role="group" aria-labelledby="q2" data-q="trouble">
+          <button class="chip" type="button" data-v="Won't start" aria-pressed="true">Won't start</button>
+          <button class="chip" type="button" data-v="Starts, then dies">Starts, then dies</button>
+          <button class="chip" type="button" data-v="Runs rough">Runs rough</button>
+          <button class="chip" type="button" data-v="No power under load">No power</button>
+          <button class="chip" type="button" data-v="Leaking fuel or oil">Leaking</button>
+          <button class="chip" type="button" data-v="Due for a tune-up">Tune-up</button>
+          <button class="chip" type="button" data-v="Needs a rebuild">Rebuild</button>
+        </div></div>
+
+      <div class="q"><span class="t" id="q3">Last time it ran</span>
+        <div class="chips" role="group" aria-labelledby="q3" data-q="last">
+          <button class="chip" type="button" data-v="Last week">Last week</button>
+          <button class="chip" type="button" data-v="Last season" aria-pressed="true">Last season</button>
+          <button class="chip" type="button" data-v="Over a year ago">Over a year</button>
+          <button class="chip" type="button" data-v="Can't remember">Can't remember</button>
+        </div></div>
+    </div>
+
+    <div class="hang">
+      <div class="string" aria-hidden="true"></div>
+      <form class="tag" data-form novalidate>
+        <div class="th"><span>Small Displacement</span><span data-no>Tag SD-0418</span></div>
+        <div class="stamp" aria-hidden="true">REPAIR<br>TAG</div>
+        <h3>Repair tag</h3>
+        <dl>
+          <dt>Machine</dt><dd data-machine></dd>
+          <dt>Engine</dt><dd data-engine></dd>
+          <dt>Trouble</dt><dd data-trouble></dd>
+          <dt>Last ran</dt><dd data-last></dd>
+          <dt>Hands on it</dt><dd>Maarten Bon</dd>
+        </dl>
+        <div class="fields">
+          <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <input type="tel" name="phone" placeholder="Phone" autocomplete="tel" aria-label="Phone">
+          <input type="text" name="city" placeholder="Town" style="grid-column:1/-1" aria-label="Town">
+        </div>
+        <button class="btn btn-or" type="submit">Send the tag to Maarten</button>
+        <p class="fine" data-fine>Rather talk? Call or text <a href="tel:+17074328811">707-432-8811</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Before you buy a new one">
+  <img src="assets/band.jpg" alt="" aria-hidden="true">
+  <video data-v data-lazy src="assets/band.mp4" poster="assets/band.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="wrap">
+    <h2 class="reveal">Before you buy a new one, <em>call Maarten.</em></h2>
+    <p class="reveal">Plenty of machines headed for the curb have years of work left in them.</p>
+  </div>
+</section>
+
+<section class="why" aria-label="Why Maarten">
+  <div class="wrap">
+    <div class="grid">
+      <div class="w reveal"><div class="k">2<span>+</span>4</div><h3>Both kinds of engine</h3><p>Two-stroke handheld tools and four-stroke mowers, generators and splitters.</p></div>
+      <div class="w reveal"><div class="k">1<span>×</span></div><h3>The guy doing the work</h3><p>You talk to Maarten, and Maarten works on your machine.</p></div>
+      <div class="w reveal"><div class="k">Rebuild</div><h3>All the way down</h3><p>From a tune-up to taking the whole engine apart and putting it back together.</p></div>
+      <div class="w reveal"><div class="k">Text<span>.</span></div><h3>Straight to his phone</h3><p>Call or text 707-432-8811 and you reach Maarten himself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="words" aria-label="In his words">
+  <div class="wrap">
+    <div class="ph"><img src="assets/bench-photo.jpg" alt="Hands rebuilding a carburetor on a workbench" style="object-position:35% 75%"></div>
+    <div class="tx">
+      <div class="qm" aria-hidden="true">&ldquo;</div>
+      <blockquote class="reveal">I can rebuild or build anything with my <em style="color:var(--orange2)">hands.</em></blockquote>
+      <cite>Maarten Bon, owner</cite>
+      <a class="btn btn-or" href="tel:+17074328811">Call Maarten</a>
+    </div>
+  </div>
+</section>
+
+<section class="final" aria-label="Get started">
+  <img src="assets/final.jpg" alt="" aria-hidden="true">
+  <div class="wrap">
+    <h2>Get it running <em>before spring.</em></h2>
+    <p>Start a repair tag today, or call or text Maarten at 707-432-8811.</p>
+    <div class="cta">
+      <a class="btn btn-or" href="#tag">Start a repair tag</a>
+      <a class="btn btn-line" href="tel:+17074328811">Call 707-432-8811</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Small Displacement</b> · Small engine repair · <span style="white-space:nowrap">707&#8209;432&#8209;8811</span> · maarten@smalldisplacement.com</span>
+    <span>Homepage preview by Garrison Cole, Roseville · <span style="white-space:nowrap">760&#8209;644&#8209;4559</span></span>
+  </div>
+</footer>
+
+<div class="mbar" aria-label="Quick contact">
+  <a class="btn btn-line" href="tel:+17074328811">Call</a>
+  <a class="btn btn-line" href="sms:+17074328811">Text</a>
+  <a class="btn btn-or" href="#tag">Repair tag</a>
+</div>
+
+<script>
+(function(){
+  var reduce=false; try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  var paused=reduce, vids=[].slice.call(document.querySelectorAll('video[data-v]')), btn=document.querySelector('[data-pause]');
+  function sync(v){ if(paused||v.__vis===false){ try{v.pause();}catch(e){} } else { if(v.preload==='none'){v.preload='auto';} var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+  function label(){ if(btn) btn.textContent=paused?'Play video':'Pause video'; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;sync(e.target);});},{rootMargin:'120px'});
+    vids.forEach(function(v){io.observe(v);});
+    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+  } else { vids.forEach(sync); document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
+  if(btn){ btn.addEventListener('click',function(){paused=!paused;label();vids.forEach(sync);}); }
+  label(); if(paused) vids.forEach(function(v){try{v.pause();}catch(e){}});
+
+  // repair tag
+  var tag=document.querySelector('[data-form]');
+  document.querySelector('[data-no]').textContent='Tag SD-'+(400+Math.floor(Math.random()*500));
+  function pick(q){ var b=document.querySelector('[data-q="'+q+'"] [aria-pressed="true"]'); return b; }
+  function render(){
+    var m=pick('machine'), t=pick('trouble'), l=pick('last');
+    document.querySelector('[data-machine]').textContent = m?m.dataset.v:'Pick one';
+    document.querySelector('[data-engine]').textContent = m?m.dataset.e:'Not sure';
+    document.querySelector('[data-trouble]').textContent = t?t.dataset.v:'Pick one';
+    document.querySelector('[data-last]').textContent = l?l.dataset.v:'Not sure';
+  }
+  document.querySelectorAll('[data-q]').forEach(function(g){
+    g.querySelectorAll('.chip').forEach(function(b){
+      if(!b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed','false');
+      b.addEventListener('click',function(){
+        g.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+        b.setAttribute('aria-pressed','true');
+        render();
+        if(!reduce){ tag.classList.remove('bump'); void tag.offsetWidth; tag.classList.add('bump'); }
+      });
+    });
+  });
+  render();
+  tag.addEventListener('submit',function(e){e.preventDefault(); document.querySelector('[data-fine]').textContent='This is a preview, so nothing was sent. Once the site is live, this goes straight to Maarten.';});
+})();
+</script>
+</body>
+</html>

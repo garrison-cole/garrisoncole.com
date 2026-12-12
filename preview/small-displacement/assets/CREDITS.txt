@@ -1,0 +1,19 @@
+Stand-in media for the Small Displacement homepage preview (Dec 12 2026).
+All from Pexels under the Pexels License (free for commercial use, no attribution required): https://www.pexels.com/license/
+Replace with Maarten's own shop and repair photos before launch.
+
+hero.mp4 / hero.jpg      Pexels videos 7568439 (hands on engine parts at a workbench), 6167680 (chainsaw cut), 12215822 (push mower at golden hour)
+chainsaw.mp4 / .jpg      Pexels video 6248361
+band.mp4 / band.jpg      Pexels video 14514417 (toolbox and sockets)
+spring-photo.jpg         Frame from Pexels video 12215822
+summer-photo.jpg         Pexels photo 11400230
+fall-photo.jpg           Pexels photo 20805905
+winter-photo.jpg         Pexels photo 13779228
+mower-photo.jpg          Pexels photo 5163423
+trimmer-photo.jpg        Pexels photo 33123333
+generator-photo.jpg      Pexels photo 18816918
+rebuild.mp4 / .jpg       Pexels video 7568440 (hands on an engine part at a workbench)
+splitter-photo.jpg       Pexels photo 2242425
+bench-photo.jpg          Pexels photo 11890980
+final.jpg                Pexels photo 29785581
+Video pages: https://www.pexels.com/video/<id>/   Photo pages: https://www.pexels.com/photo/<id>/
