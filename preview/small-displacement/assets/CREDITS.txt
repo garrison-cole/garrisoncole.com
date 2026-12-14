@@ -11,10 +11,6 @@ his-bench.jpg            20261211_105523.jpg (workbench by the window)
 Stand-ins from Pexels under the Pexels License (free for commercial use, no attribution required): https://www.pexels.com/license/
 hero.mp4 / hero.jpg      Pexels videos 7568439 (hands on engine parts at a workbench), 6167680 (chainsaw cut), 12215822 (push mower at golden hour)
 band.mp4 / band.jpg      Pexels video 14514417 (toolbox and sockets)
-spring-photo.jpg         Frame from Pexels video 12215822
-summer-photo.jpg         Pexels photo 11400230
-fall-photo.jpg           Pexels photo 20805905
-winter-photo.jpg         Pexels photo 13779228
 mower-photo.jpg          Pexels photo 5163423
 splitter-photo.jpg       Pexels photo 2242425
 final.jpg                Pexels photo 29785581
