@@ -52,6 +52,7 @@ em{font-style:normal;color:var(--orange)}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
 .mark{width:46px;height:46px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:1.55rem;line-height:1;color:#111;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.brand .logo{width:56px;height:60px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .brand span{display:flex;flex-direction:column;line-height:1}
 .brand b{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:.02em}
 .brand small{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#B9BBC0;margin-top:6px}
@@ -118,6 +119,10 @@ em{font-style:normal;color:var(--orange)}
 .s .n b{color:#9A958D;font-weight:700;margin-left:8px}
 .s h3{margin:8px 0 8px}
 .s p{color:#5D5A55;font-size:.96rem}
+.brands{margin-top:56px;padding-top:30px;border-top:1px solid rgba(0,0,0,.12)}
+.brands .label{display:block;margin-bottom:14px}
+.brands p{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25;color:var(--ink)}
+.brands i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--orange2);margin:0 12px;transform:translateY(-4px)}
 
 /* repair tag */
 .tagsec{background:var(--coal);padding:120px 0;position:relative;overflow:hidden}
@@ -229,13 +234,13 @@ footer b{color:#fff}
 </head>
 <body>
 
-<div class="pbar"><b>Preview</b> for Small Bore, made by Garrison Cole in Roseville. Photos and video are stand-ins.</div>
+<div class="pbar"><b>Preview</b> for Small Bore, made by Garrison Cole in Roseville. Shop photos and logo are his. Lawn and season photos and video are stand-ins.</div>
 
 <main id="top">
 <section class="hero" aria-label="Starts on the first pull">
   <header class="head">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Small Bore home"><div class="mark" aria-hidden="true">SB</div><span><b>Small Bore</b><small>2 &amp; 4 stroke repair</small></span></a>
+      <a class="brand" href="#top" aria-label="Small Bore home"><img class="logo" src="assets/his-logo.jpg" alt="" aria-hidden="true" width="56" height="60"><span><b>Small Bore</b><small>2 &amp; 4 stroke repair</small></span></a>
       <nav class="nav" aria-label="Main">
         <a class="lk" href="#machines">What he fixes</a>
         <a class="lk" href="#tag">Repair tag</a>
@@ -289,11 +294,15 @@ footer b{color:#fff}
     </div>
     <div class="sgrid">
       <article class="s reveal"><div class="m"><img src="assets/mower-photo.jpg" alt="Gloved hands working on a push mower engine"></div><div class="b"><div class="n">01<b>4-STROKE</b></div><h3>Lawnmowers</h3><p>Push mowers that won't start, surge or quit when the grass gets thick.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/trimmer-photo.jpg" alt="A man trimming grass with a string trimmer" style="object-position:50% 60%"></div><div class="b"><div class="n">02<b>2-STROKE</b></div><h3>Weed whackers and blowers</h3><p>Handheld tools that bog down, won't idle or flood every time you pull.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/chainsaw.jpg" alt="" aria-hidden="true"><video data-v data-lazy src="assets/chainsaw.mp4" poster="assets/chainsaw.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="b"><div class="n">03<b>2-STROKE</b></div><h3>Chainsaws</h3><p>Saws that won't fire, won't stay running or lost their power in the cut.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/generator-photo.jpg" alt="A man working on a portable generator" style="object-position:40% 50%"></div><div class="b"><div class="n">04<b>4-STROKE</b></div><h3>Generators and pumps</h3><p>The machines that have to start every time the power goes out or the water needs moving.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/rebuild.jpg" alt="" aria-hidden="true"><video data-v data-lazy src="assets/rebuild.mp4" poster="assets/rebuild.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div><div class="b"><div class="n">05<b>2 + 4 STROKE</b></div><h3>Tune-ups and rebuilds</h3><p>From a tune-up to a full teardown, on any machine here, pumps included.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-trimmers.jpg" alt="String trimmers hanging on the wall of Maarten's shop"></div><div class="b"><div class="n">02<b>2-STROKE</b></div><h3>Weed whackers and blowers</h3><p>Handheld tools that bog down, won't idle or flood every time you pull.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-chainsaws.jpg" alt="Two chainsaws on Maarten's workbench"></div><div class="b"><div class="n">03<b>2-STROKE</b></div><h3>Chainsaws</h3><p>Saws that won't fire, won't stay running or lost their power in the cut.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-generators.jpg" alt="Two Honda-powered water pumps in Maarten's shop"></div><div class="b"><div class="n">04<b>4-STROKE</b></div><h3>Generators and pumps</h3><p>The machines that have to start every time the power goes out or the water needs moving.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-rebuild.jpg" alt="A chainsaw opened up on the bench with the spark plug and carburetor showing"></div><div class="b"><div class="n">05<b>2 + 4 STROKE</b></div><h3>Tune-ups and rebuilds</h3><p>From a tune-up to a full teardown, on any machine here, pumps included.</p></div></article>
       <article class="s reveal"><div class="m"><img src="assets/splitter-photo.jpg" alt="A stack of freshly split firewood"></div><div class="b"><div class="n">06<b>4-STROKE</b></div><h3>Wood splitters</h3><p>Splitters that sit all year and won't turn over when the wood pile is waiting.</p></div></article>
+    </div>
+    <div class="brands reveal">
+      <span class="label">Brands he works on</span>
+      <p>Husqvarna <i></i> Stihl <i></i> Honda <i></i> Yamaha <i></i> Echo <i></i> Kawasaki <i></i> Wacker Neuson <i></i> Briggs &amp; Stratton <i></i> Kohler <i></i> Generac</p>
     </div>
   </div>
 </section>
@@ -392,7 +401,7 @@ footer b{color:#fff}
 
 <section class="words" aria-label="In his words">
   <div class="wrap">
-    <div class="ph"><img src="assets/bench-photo.jpg" alt="Hands rebuilding a carburetor on a workbench" style="object-position:35% 75%"></div>
+    <div class="ph"><img src="assets/his-bench.jpg" alt="Maarten's workbench by the shop window, with a chainsaw on the bench" style="object-position:30% 60%"></div>
     <div class="tx">
       <div class="qm" aria-hidden="true">&ldquo;</div>
       <blockquote class="reveal">I can rebuild or build anything with my <em style="color:var(--orange2)">hands.</em></blockquote>
@@ -415,7 +424,7 @@ footer b{color:#fff}
       <div class="i"><span class="label">Call or text</span><a href="tel:+17074328811">707-432-8811</a></div>
       <div class="i"><span class="label">Email</span><a href="mailto:maarten@smalldisplacement.com">maarten@<wbr>smalldisplacement.com</a></div>
       <div class="i"><span class="label">Hours</span><p>Mon to Fri, 8am to 5pm<br>Sat, 9am to 1pm</p></div>
-      <div class="i"><span class="label">Pickup and delivery</span><p>Free within 25 miles<br>in Napa County</p></div>
+      <div class="i"><span class="label">Pickup and delivery</span><p>Free within 25 miles<br>in Napa County. Shop in Napa.</p></div>
     </div>
   </div>
 </section>
