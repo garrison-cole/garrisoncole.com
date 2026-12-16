@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Small Bore | Small engine repair, Napa County</title>
-<meta name="description" content="Starts on the first pull. Maarten Bon fixes and rebuilds small 2-stroke and 4-stroke engines, with free pickup and delivery in Napa County. Call or text 707-432-8811.">
+<meta name="description" content="Starts on the first pull. Small Bore services, repairs and rebuilds 2-stroke and 4-stroke small engines, with free pickup and delivery in Napa County. Call or text 707-432-8811.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F1012">
 <meta property="og:title" content="Small Bore | Homepage preview">
@@ -49,9 +49,11 @@ em{font-style:normal;color:var(--orange)}
 
 /* header */
 .head{position:absolute;left:0;right:0;top:0;z-index:20}
-.head .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:88px}
+.head .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding-top:22px}
+.head .nav{min-height:var(--logo);align-items:flex-start;padding-top:8px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.brand .logo{width:56px;height:60px;border-radius:10px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+:root{--logo:clamp(150px,15vw,214px)}
+.brand .logo{height:var(--logo);width:auto;aspect-ratio:337/360;object-fit:cover;clip-path:polygon(50% 1.5%,97.5% 26%,97.5% 74%,50% 98.5%,2.5% 74%,2.5% 26%);filter:drop-shadow(0 10px 28px rgba(0,0,0,.5))}
 .brand span{display:flex;flex-direction:column;line-height:1}
 .brand b{font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;letter-spacing:.02em}
 .brand small{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:#B9BBC0;margin-top:6px}
@@ -70,7 +72,7 @@ em{font-style:normal;color:var(--orange)}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.25) 55%,rgba(10,10,12,.94) 100%)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,0) 72%);pointer-events:none}
-.hero .hc{position:relative;z-index:2;width:100%;padding:190px 24px 60px}
+.hero .hc{position:relative;z-index:2;width:100%;padding:calc(var(--logo) + 70px) 24px 60px}
 .hero .label{color:#fff;display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
 .hero .label i{width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 5px rgba(242,106,33,.25);display:block}
 .hero h1{max-width:12ch;font-size:clamp(3.4rem,7vw,6.6rem);color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.35)}
@@ -111,7 +113,7 @@ em{font-style:normal;color:var(--orange)}
 .band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.88) 0%,rgba(8,8,10,.45) 55%,rgba(8,8,10,.1) 100%)}
 .band .wrap{position:relative;z-index:2;width:100%}
-.band h2{max-width:12ch;color:#fff}
+.band h2{max-width:13ch;color:#fff}
 .band p{max-width:28rem;color:#C5C7CC;margin-top:18px}
 
 /* about */
@@ -166,7 +168,8 @@ footer b{color:#fff}
 @media(min-width:760px){.mbar{display:none}}
 @media(max-width:940px){.nav .lk{display:none}}
 @media(max-width:560px){
-  .nav .btn{display:none}.brand b{font-size:1.4rem}.head .wrap{padding-top:14px}
+  :root{--logo:118px}
+  .nav .btn{display:none}.head .wrap{padding-top:14px}
   .hero::before{background:rgba(0,0,0,.25)}
   .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.45) 35%,rgba(0,0,0,.55) 60%,rgba(10,10,12,.95) 100%)}
   .hero .hc{padding-bottom:110px}.proof{gap:8px 18px;font-size:.84rem}
@@ -187,7 +190,7 @@ footer b{color:#fff}
 <section class="hero" aria-label="Starts on the first pull">
   <header class="head">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="Small Bore home"><img class="logo" src="assets/his-logo.jpg" alt="" aria-hidden="true" width="56" height="60"><span><b>Small Bore</b><small>2 &amp; 4 stroke repair</small></span></a>
+      <a class="brand" href="#top" aria-label="Small Bore home"><img class="logo" src="assets/his-logo.jpg" alt="Small Bore, small engine repair and service" width="337" height="360"></a>
       <nav class="nav" aria-label="Main">
         <a class="lk" href="#machines">What he fixes</a>
         <a class="lk" href="#about">About Maarten</a>
@@ -202,37 +205,38 @@ footer b{color:#fff}
     <div class="label"><i></i>Small engine repair in Napa County</div>
     <h1>Starts on the <em>first pull.</em></h1>
     <p class="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span>Free pickup and delivery <span style="white-space:nowrap">in Napa County</span></span></p>
-    <p class="lede">You've pulled the cord ten times and it still won't start. Maarten Bon is your local small engine guy. He'll come get it and bring it back running. Call and tell him what it's doing.</p>
+    <p class="lede">You've pulled the cord ten times and it still won't start. Small Bore is Maarten Bon's small engine shop in Napa. He'll come get it and bring it back running. Call and tell him what it's doing.</p>
     <div class="cta">
       <a class="btn btn-or" href="tel:+17074328811"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call 707-432-8811</a>
       <a class="btn btn-line" href="#contact">Send him a note</a>
     </div>
     <div class="proof">
       <span>2-stroke and 4-stroke engines</span>
-      <span>Repairs and full rebuilds</span>
+      <span>Service, repairs and full rebuilds</span>
+      <span>Most service done in 2 to 5 business days</span>
       <span>Open Mon to Sat</span>
     </div>
   </div>
   <button class="pause" type="button" data-pause>Pause video</button>
 </section>
 
-<section class="svc" id="machines" aria-label="What Maarten works on">
+<section class="svc" id="machines" aria-label="What Small Bore works on">
   <div class="wrap">
     <div class="top">
-      <div><div class="label">What Maarten works on</div><h2 class="reveal">If it has a small engine, <em>call Maarten.</em></h2></div>
-      <p class="reveal">Weed whackers, chainsaws, generators, pumps, blowers, lawnmowers and wood splitters. Two-stroke or four-stroke, he works on both.</p>
+      <div><div class="label">What Small Bore works on</div><h2 class="reveal">If it has a small engine, <em>call Small Bore.</em></h2></div>
+      <p class="reveal">Weed whackers, chainsaws, generators, pumps, pressure washers, blowers, push and riding mowers, and wood splitters. Two-stroke or four-stroke, Maarten works on both.</p>
     </div>
     <div class="sgrid">
       <article class="s reveal"><div class="m"><img src="assets/his-chainsaws.jpg" alt="Two chainsaws on Maarten's workbench"></div><div class="b"><div class="n">01<b>2-STROKE</b></div><h3>Chainsaws</h3><p>Saws that won't idle, or bog down in the cut.</p></div></article>
       <article class="s reveal"><div class="m"><img src="assets/his-trimmers.jpg" alt="String trimmers hanging on the wall of Maarten's shop"></div><div class="b"><div class="n">02<b>2-STROKE</b></div><h3>Weed whackers and blowers</h3><p>Trimmers and blowers that only run on choke, or bog down when you give them gas.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/his-generators.jpg" alt="Two Honda-powered water pumps in Maarten's shop"></div><div class="b"><div class="n">03<b>4-STROKE</b></div><h3>Generators and pumps</h3><p>When PG&amp;E shuts the power off, your generator has to start. If it's sat with old gas since the last shutoff, call before you need it. Water pumps too.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/mower-photo.jpg" alt="Gloved hands working on a push mower engine"></div><div class="b"><div class="n">04<b>4-STROKE</b></div><h3>Lawnmowers</h3><p>Mowers that won't start after sitting all winter, or surge and die in thick grass.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-generators.jpg" alt="Two Honda-powered water pumps in Maarten's shop"></div><div class="b"><div class="n">03<b>4-STROKE</b></div><h3>Generators and pumps</h3><p>When PG&amp;E shuts the power off, your generator has to start. Portable units get repaired, and whole-house standby generators get their annual maintenance. Pumps and pressure washers too.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/mower-photo.jpg" alt="Gloved hands working on a push mower engine"></div><div class="b"><div class="n">04<b>4-STROKE</b></div><h3>Lawnmowers</h3><p>Push and riding mowers that won't start after sitting all winter, or surge and die in thick grass. Blades sharpened too.</p></div></article>
       <article class="s reveal"><div class="m"><img src="assets/splitter-photo.jpg" alt="A stack of freshly split firewood"></div><div class="b"><div class="n">05<b>4-STROKE</b></div><h3>Wood splitters</h3><p>Splitters that sit most of the year and won't fire when the wood pile is waiting.</p></div></article>
-      <article class="s reveal"><div class="m"><img src="assets/his-rebuild.jpg" alt="A chainsaw opened up on the bench with the spark plug and carburetor showing"></div><div class="b"><div class="n">06<b>2 + 4 STROKE</b></div><h3>Tune-ups and rebuilds</h3><p>From a fresh plug and filters to a carburetor rebuild or a full engine teardown.</p></div></article>
+      <article class="s reveal"><div class="m"><img src="assets/his-rebuild.jpg" alt="A chainsaw opened up on the bench with the spark plug and carburetor showing"></div><div class="b"><div class="n">06<b>2 + 4 STROKE</b></div><h3>Service and rebuilds</h3><p>Regular service on any of your equipment, from a fresh plug and filters to a carburetor rebuild or a full engine teardown.</p></div></article>
     </div>
     <div class="brands reveal">
       <span class="label">Brands he works on</span>
-      <p>Husqvarna <i></i> Stihl <i></i> Honda <i></i> Yamaha <i></i> Echo <i></i> Kawasaki <i></i> Wacker Neuson <i></i> Briggs &amp; Stratton <i></i> Kohler <i></i> Generac</p>
+      <p>Husqvarna <i></i> Stihl <i></i> Honda <i></i> Yamaha <i></i> Echo <i></i> Kawasaki <i></i> Wacker Neuson <i></i> <span style="white-space:nowrap">Briggs &amp; Stratton</span> <i></i> Kohler <i></i> Generac <i></i> Toro <i></i> Cub Cadet <i></i> John Deere</p>
     </div>
   </div>
 </section>
@@ -241,8 +245,8 @@ footer b{color:#fff}
   <img src="assets/band.jpg" alt="" aria-hidden="true">
   <video data-v data-lazy src="assets/band.mp4" poster="assets/band.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="wrap">
-    <h2 class="reveal">Before you buy a new one, <em>call Maarten.</em></h2>
-    <p class="reveal">Most of the time, a machine that won't start has old gas gumming up the carburetor. That's a repair, and the machine usually has years left in it.</p>
+    <h2 class="reveal">Before you buy a new one, <em>call <span style="white-space:nowrap">Small Bore.</span></em></h2>
+    <p class="reveal">Most of the time, a machine that won't start has old gas gumming up the carburetor. That's a repair, and the machine usually has years left in it. Maarten finds the real cause first and gives you an estimate before he tears into it.</p>
   </div>
 </section>
 
@@ -252,7 +256,7 @@ footer b{color:#fff}
     <div class="tx">
       <div class="label">Who you're calling</div>
       <h2 class="reveal">Meet <em>Maarten.</em></h2>
-      <p class="bio">Forty years as a general contractor, and decades keeping his own saws, mowers and generators running. Now he does it for his neighbors in Napa County.</p>
+      <p class="bio">Forty years as a general contractor, and decades maintaining and repairing his own saws, mowers and generators. Now he does it for his neighbors in Napa County.</p>
       <p class="more">You talk to Maarten, and Maarten works on your machine.</p>
       <a class="btn btn-or" href="tel:+17074328811"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call 707-432-8811</a>
     </div>
@@ -263,17 +267,17 @@ footer b{color:#fff}
   <img src="assets/final.jpg" alt="" aria-hidden="true">
   <div class="wrap">
     <h2>Get it <em>running again.</em></h2>
-    <p>Call or text Maarten at 707-432-8811. Tell him what it's doing and how long it's been sitting. Pickup and delivery are free within 25 miles in Napa County.</p>
+    <p>Call or text Small Bore at 707-432-8811. Tell Maarten what it's doing and how long it's been sitting. Pickup and delivery are free within 25 miles in Napa County.</p>
     <div class="cta">
       <a class="btn btn-or" href="tel:+17074328811"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call 707-432-8811</a>
-      <a class="btn btn-line" href="sms:+17074328811">Text Maarten</a>
+      <a class="btn btn-line" href="sms:+17074328811">Text Small Bore</a>
     </div>
     <div class="contact">
       <div class="info">
         <div class="i"><span class="label">Call or text</span><a href="tel:+17074328811">707-432-8811</a></div>
         <div class="i"><span class="label">Email</span><a href="mailto:maarten@smalldisplacement.com">maarten@<wbr>smalldisplacement.com</a></div>
         <div class="i"><span class="label">Hours</span><p>Mon to Fri, 8am to 5pm<br>Sat, 9am to 1pm</p></div>
-        <div class="i"><span class="label">Free pickup and delivery</span><p>Napa, American Canyon, Yountville and St. Helena, within 25 miles. He comes to you.</p></div>
+        <div class="i"><span class="label">Free pickup and delivery</span><p>Napa, American Canyon, Yountville, St. Helena and Calistoga. He comes to you.</p></div>
       </div>
       <form class="note" data-form novalidate>
         <span class="label">Or send him a note</span>
@@ -296,7 +300,7 @@ footer b{color:#fff}
 </footer>
 
 <div class="mbar" aria-label="Quick contact">
-  <a class="btn btn-or" href="tel:+17074328811">Call Maarten</a>
+  <a class="btn btn-or" href="tel:+17074328811">Call Small Bore</a>
   <a class="btn btn-line" href="sms:+17074328811">Text</a>
 </div>
 
