@@ -50,7 +50,8 @@ function smsHref(co, page) {
 
 /* What they searched decides the small line over the headline. */
 const PLACES = ["el dorado hills", "granite bay", "rancho cordova", "citrus heights", "elk grove", "grass valley", "yuba city", "sacramento", "roseville", "rocklin", "folsom", "lincoln", "auburn", "vacaville", "lodi", "davis", "placerville",
-  "south lake tahoe", "nevada city", "truckee", "napa", "chico", "oroville", "redding"];
+  "south lake tahoe", "nevada city", "truckee", "napa", "chico", "oroville", "redding",
+  "san luis obispo", "santa cruz", "santa rosa", "bakersfield", "monterey", "modesto", "fresno", "sonoma"];
 function kwPlace(kw) {
   const k = String(kw == null ? "" : kw).toLowerCase();
   const hit = PLACES.find((p) => k.includes(p));
@@ -186,6 +187,7 @@ function selfTest() {
     ["kwPlace", kwPlace("website design el dorado hills") === "El Dorado Hills" && kwPlace("website design elk grove") === "Elk Grove" && kwPlace("web design rancho cordova") === "Rancho Cordova" && kwPlace("web designer near me") === ""],
     ["kwPlace ring towns", kwPlace("web design vacaville") === "Vacaville" && kwPlace("web design yuba city") === "Yuba City" && kwPlace("web design grass valley") === "Grass Valley" && kwPlace("web design davis ca") === "Davis" && kwPlace("web design placerville") === "Placerville" && kwPlace("web design lodi") === "Lodi" && kwTopic("website design vacaville", true) === "Website design in Vacaville"],
     ["kwPlace far towns", kwPlace("web design truckee") === "Truckee" && kwPlace("website design napa") === "Napa" && kwPlace("web design redding") === "Redding" && kwPlace("web design south lake tahoe") === "South Lake Tahoe" && kwTopic("website design redding", true) === "Website design in Redding" && kwTopic("web design napa", true) === "Web design in Napa"],
+    ["kwPlace test towns", kwPlace("web design santa cruz") === "Santa Cruz" && kwPlace("website design fresno") === "Fresno" && kwPlace("web design san luis obispo") === "San Luis Obispo" && kwPlace("web designer santa rosa") === "Santa Rosa" && kwPlace("web design bakersfield") === "Bakersfield" && kwPlace("web design monterey") === "Monterey" && kwPlace("web design sonoma") === "Sonoma" && kwPlace("website design modesto") === "Modesto" && kwTopic("web design santa cruz", true) === "Web design in Santa Cruz" && nearLine("I’m Garrison, a Roseville local.", "website design fresno") === "I’m Garrison, a Roseville local who works with Fresno owners."],
     ["nearLine", nearLine("I’m Garrison, a Roseville local.", "web design redding") === "I’m Garrison, a Roseville local who works with Redding owners." && nearLine("I’m Garrison, a Roseville local.", "web design rocklin") === "I’m Garrison, a Roseville local." && nearLine("I’m Garrison, a Roseville local.", "web designer near me") === "I’m Garrison, a Roseville local." && nearLine("I’m Garrison, a Roseville local.", "google ads management sacramento") === "I’m Garrison, a Roseville local who works with Sacramento owners."],
     ["kwTopic web", kwTopic("website design sacramento", true) === "Website design in Sacramento" && kwTopic("", true) === "Website design in Roseville" && kwTopic("contractor website design", true) === "Contractor website design"],
     ["kwTopic web design", kwTopic("web design sacramento", true) === "Web design in Sacramento" && kwTopic("web designer near me", true) === "Web design in Roseville"],
