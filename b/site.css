@@ -61,6 +61,10 @@ button,input{font:inherit;color:inherit}
 .hdr-nav a,.hdr-text{display:none;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .hdr-nav a:hover,.hdr-text:hover{text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:5px}
 @media (min-width:860px){.hdr-nav{display:flex}.hdr-nav a,.hdr-text{display:inline-flex}}
+/* Dec 16 2026: jump menu on the website pages. A slim row on phones, inside the header from 860px. */
+.hdr-jump{display:flex;justify-content:center;gap:28px;border-top:1px solid var(--line)}
+.hdr-jump a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-stretch:125%;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+@media (min-width:860px){.hdr-jump{display:none}}
 
 /* Hero band */
 .hero{background:var(--brand);color:var(--white);padding:clamp(36px,6vw,76px) 0 clamp(40px,6vw,80px)}
@@ -188,6 +192,9 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 .site .shot{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:2px solid var(--ink);background:var(--surface)}
 .site .body{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px}
 .site h3{margin:0;font-size:18px;font-weight:700}
+.site-q{flex-basis:100%;margin:0;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1.45}
+.site-q q{display:block;quotes:"\201C" "\201D";color:var(--ink);font-weight:600}
+.site-q small{display:block;margin-top:4px;font-size:13px}
 .risk{display:grid;margin-top:22px;border-radius:var(--radius);overflow:hidden;background:var(--brand);color:var(--white)}
 @media (min-width:640px){.risk{grid-template-columns:1fr 1fr}}
 .risk div{padding:20px 22px}

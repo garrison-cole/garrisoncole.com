@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261216a"                        # cache tag for b/site.css and b/lp2.js
+V = "20261216b"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -79,6 +79,26 @@ def said(items=None, arc=False):
     return f'<dl class="said"{S("data-storm-arc") if arc else ""}>{rows}</dl><p class="said-note">Word for word, from reviews and calls with people I’ve worked with.</p>'
 
 # ---------- Shared parts ----------
+# Business details for Google, in the page code (Dec 16 2026). Visitors never see it.
+AREA_HOME = ["Roseville", "Rocklin", "Granite Bay", "Lincoln", "Auburn", "Folsom", "El Dorado Hills", "Sacramento"]
+AREA_SAC = ["Sacramento", "Elk Grove", "Rancho Cordova", "Folsom", "Roseville", "Rocklin"]
+SERVICES = {"websites": ["Website design", "Website redesign"],
+            "growth": ["Google Ads management", "Facebook and Instagram ads", "Landing pages"],
+            "coach": ["Business coaching for local service businesses"]}
+HOURS_LINE = "Texts answered 7am to 7pm, every day"
+def biz_ld(page, town, desc):
+    services = SERVICES.get(page) or [x for v in SERVICES.values() for x in v]
+    d = {"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Garrison Cole",
+         "url": "https://garrisoncole.com/", "image": "https://garrisoncole.com/garrison.jpg",
+         "telephone": "+1-760-644-4559", "email": "garrison@garrisoncole.com", "description": desc,
+         "address": {"@type": "PostalAddress", "addressLocality": "Roseville", "addressRegion": "CA", "addressCountry": "US"},
+         "areaServed": [{"@type": "City", "name": t + ", CA"} for t in (AREA_SAC if town == "Sacramento" else AREA_HOME)],
+         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
+             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "07:00", "closes": "19:00"}],
+         "founder": {"@type": "Person", "name": "Garrison Cole"},
+         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": x}} for x in services]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>'
+
 def head(title, desc, canon, page, lp, town="", topic=""):
     attrs = ' data-page="%s" data-lp="%s"' % (page, lp)
     storm = storm_on(lp)
@@ -94,8 +114,9 @@ def head(title, desc, canon, page, lp, town="", topic=""):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="{url}">
+{biz_ld(page, town, desc)}
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}">
@@ -143,10 +164,13 @@ def logo():
         return f'<img src="{LOGO_HEADER}" alt="Garrison Cole" width="566" height="96">'
     return 'GARRISON&nbsp;<span>COLE</span>'
 
-def header(nav=False, home_href=None):
+def header(nav=False, home_href=None, jump=None):
     mark = f'<a class="mark" href="{home_href}">{logo()}</a>' if home_href else f'<span class="mark">{logo()}</span>'
     navs = (f'<nav class="hdr-nav" aria-label="Pages"><a href="{P}websites">Websites</a><a href="{P}growth">Ads</a><a href="{P}business-coach">Coaching</a></nav>' if nav else "")
-    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="#book">Book a call</a></div></div></header>
+    jl = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in (jump or []))
+    if jl: navs = f'<nav class="hdr-nav" aria-label="On this page">{jl}</nav>'
+    jrow = f'<nav class="hdr-jump" aria-label="On this page">{jl}</nav>' if jl else ""
+    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="#book">Book a call</a></div></div>{jrow}</header>
 <main id="start">
 '''
 
@@ -160,7 +184,7 @@ def book(h, body, kicker="", arc=True):
 '''
 
 def who(text):
-    return f'''<section class="sec" aria-labelledby="who-h"><div class="wrap who">
+    return f'''<section class="sec" id="who" aria-labelledby="who-h"><div class="wrap who">
 <img src="/garrison.webp" alt="Garrison Cole" width="140" height="140" loading="lazy" decoding="async">
 <div><h2 id="who-h" class="vh">Who you get</h2><p><b>You get me.</b>{e(text)}</p></div>
 </div></section>
@@ -175,7 +199,7 @@ def qa(rows, sec_class="sec sec-s"):
 
 def quick(rows, h="Quick answers."):
     items = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in rows)
-    return f'''<section class="sec quick" aria-labelledby="quick-h"><div class="wrap"><h2 id="quick-h">{e(h)}</h2>{items}</div></section>
+    return f'''<section class="sec quick" id="questions" aria-labelledby="quick-h"><div class="wrap"><h2 id="quick-h">{e(h)}</h2>{items}</div></section>
 '''
 
 def close(line, button, sub="You deal with me, start to finish."):
@@ -188,7 +212,7 @@ def footer(area, links):
     ls = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in links)
     return f'''<footer class="foot"><div class="wrap">
 <p>{e(area)}</p>
-<nav aria-label="Footer"><span style="display:inline-flex;align-items:center;min-height:44px">Garrison Cole · Roseville, CA</span><a data-sms href="sms:+17606444559">Text 760-644-4559</a><a href="mailto:garrison@garrisoncole.com">garrison@garrisoncole.com</a>{ls}<a href="/privacy.html">Privacy</a></nav>
+<nav aria-label="Footer"><span style="display:inline-flex;align-items:center;min-height:44px">Garrison Cole · Roseville, CA</span><span style="display:inline-flex;align-items:center;min-height:44px">{HOURS_LINE}</span><a data-sms href="sms:+17606444559">Text 760-644-4559</a><a href="mailto:garrison@garrisoncole.com">garrison@garrisoncole.com</a>{ls}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </div></footer>
 <div class="stick"><a class="btn btn-line" data-sms href="sms:+17606444559" aria-label="Text Garrison at 760-644-4559">Text</a><a class="btn" href="#book">Book a free call</a></div>
 <noscript><p style="padding:24px">Garrison Cole, Roseville, CA. Text <a href="sms:+17606444559">760-644-4559</a> or <a href="https://cal.com/garrison-cole/call">pick a time for a free call</a>.</p></noscript>
@@ -254,6 +278,11 @@ WEB_QA = [
     ("How much of my time does it take?", "One 30-minute call, then a few texts while I build. I write the words."),
     ("Who do I call when something needs changing?", "Me. Same number, same person."),
 ]
+def site_said(r, line):
+    """One line from the owner's own review, word for word, under their site."""
+    assert line in r["text"], "not word for word: " + line
+    return f'<p class="site-q"><q>{e(line)}</q><small>{e(r["name"])}, review on Thumbtack.</small></p>'
+
 def websites(sac=False):
     town = "Sacramento" if sac else "Roseville"
     first = "I’m Garrison. I’m local, just up 80 in Roseville." if sac else "I’m Garrison, a Roseville local."
@@ -266,7 +295,7 @@ def websites(sac=False):
     desc = ("Website design for owner-run businesses in Sacramento, Folsom and Placer County. I build your site first. You pay only if you want it live." if sac
             else "Website design for owner-run businesses in Roseville, Rocklin, Folsom and the Sacramento area, north to Redding. I build your site first. You pay only if you want it live.")
     h = head(title, desc, "websites-sacramento" if sac else "websites", "websites", "websites-sacramento" if sac else "websites", "Sacramento" if sac else "")
-    h += header()
+    h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")])
     h += f'''<section class="hero"><div class="wrap">
 <div>
 <h1><span class="eyebrow" data-topic>Website design in {town}</span>See your new website before you pay for it.</h1>
@@ -279,12 +308,12 @@ def websites(sac=False):
 </div></section>
 '''
     h += book("Pick a time. I start on your site after we talk.", e(cal_body))
-    h += f'''<section class="sec sec-s" aria-labelledby="sites-h"><div class="wrap">
+    h += f'''<section class="sec sec-s" id="sites" aria-labelledby="sites-h"><div class="wrap">
 <h2 id="sites-h">Open a site I built.</h2>
 <p class="sub">Website design for contractors, trades and other owner-run local businesses. Every site is built to get you the call or the quote request, even while you’re on a job.</p>
 <div class="sites">
-<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button></div></article>
-<article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button></div></article>
+<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
+<article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
 </div>
 <div class="risk"><div><span>Until you’ve seen yours</span><b class="g">$0</b></div><div><span>When you say go</span><b>You pay, and it goes live.</b></div></div>
 <p style="margin:22px 0 0"><a class="btn" href="#book">Book a call. I build yours first.</a></p>
@@ -300,6 +329,7 @@ def websites(sac=False):
     h += quick(town_q + [
         ("Do you build websites for contractors?", "Yes. I do contractor website design for trades like concrete, fencing, tree service, landscaping and painting. I build for florists, home organizers and coaches too."),
         ("Do you do a website redesign if I already have a site?", "Yes. Most of my work is a website redesign. You compare the two side by side, and nothing changes until you say go."),
+        ("Do you build on WordPress?", "No. I build every site by hand, so it loads fast and there are no plugins to update or break. If your site is on WordPress now, I rebuild it and you compare the two side by side."),
         ("How long does website design take?", "About 10 days from your go to live."),
         ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect on the call."),
     ], "Website design questions.")
