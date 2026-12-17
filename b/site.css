@@ -329,6 +329,19 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 .tt{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-weight:700;text-decoration:underline;text-decoration-color:var(--sky);text-decoration-thickness:2px;text-underline-offset:5px}
 .result-line{margin:18px 0 0;font-weight:600}
 
+/* Dec 16 2026: the website offer, said plainly. The button names the action, these carry the offer. */
+.offer{margin:16px 0 0;max-width:30em;color:var(--white);font-weight:700;font-size:clamp(17px,16px + .3vw,19px);line-height:1.35}
+.offer b{color:var(--gold);font-weight:800;font-stretch:125%}
+.nb{white-space:nowrap}
+.offer-band{padding:clamp(22px,3.5vw,36px) 0 0}
+.offer-band .risk{margin-top:0}
+.offer-band+.sec{padding-top:clamp(30px,4.5vw,56px)}
+.btn-2{flex-direction:column;gap:3px;line-height:1.1}
+.btn-2 span{white-space:nowrap}
+.stick .btn-2{padding:0 10px}
+@media (max-width:349px){.stick .btn-2{font-size:12px;letter-spacing:.05em}.stick .btn-2 small{font-size:11px}}
+.btn-2 small{font-stretch:100%;font-weight:700;font-size:12px;letter-spacing:.01em;text-transform:none}
+
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

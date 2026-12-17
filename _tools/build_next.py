@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261216b"                        # cache tag for b/site.css and b/lp2.js
+V = "20261216c"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -208,13 +208,15 @@ def close(line, button, sub="You deal with me, start to finish."):
 </main>
 '''
 
-def footer(area, links):
+def footer(area, links, stick_note=""):
     ls = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in links)
+    stick_btn = (f'<a class="btn btn-2" href="#book"><span>Book a free call</span><small>{e(stick_note)}</small></a>' if stick_note
+                 else '<a class="btn" href="#book">Book a free call</a>')
     return f'''<footer class="foot"><div class="wrap">
 <p>{e(area)}</p>
 <nav aria-label="Footer"><span style="display:inline-flex;align-items:center;min-height:44px">Garrison Cole · Roseville, CA</span><span style="display:inline-flex;align-items:center;min-height:44px">{HOURS_LINE}</span><a data-sms href="sms:+17606444559">Text 760-644-4559</a><a href="mailto:garrison@garrisoncole.com">garrison@garrisoncole.com</a>{ls}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
 </div></footer>
-<div class="stick"><a class="btn btn-line" data-sms href="sms:+17606444559" aria-label="Text Garrison at 760-644-4559">Text</a><a class="btn" href="#book">Book a free call</a></div>
+<div class="stick"><a class="btn btn-line" data-sms href="sms:+17606444559" aria-label="Text Garrison at 760-644-4559">Text</a>{stick_btn}</div>
 <noscript><p style="padding:24px">Garrison Cole, Roseville, CA. Text <a href="sms:+17606444559">760-644-4559</a> or <a href="https://cal.com/garrison-cole/call">pick a time for a free call</a>.</p></noscript>
 '''
 
@@ -283,6 +285,7 @@ def site_said(r, line):
     assert line in r["text"], "not word for word: " + line
     return f'<p class="site-q"><q>{e(line)}</q><small>{e(r["name"])}, review on Thumbtack.</small></p>'
 
+RISK = '<div class="risk"><div><span>Until you like your finished site</span><b class="g">$0</b></div><div><span>When you say go</span><b>You pay, and it goes live.</b></div></div>'
 def websites(sac=False):
     town = "Sacramento" if sac else "Roseville"
     first = "I’m Garrison. I’m local, just up 80 in Roseville." if sac else "I’m Garrison, a Roseville local."
@@ -298,13 +301,18 @@ def websites(sac=False):
     h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")])
     h += f'''<section class="hero"><div class="wrap">
 <div>
-<h1><span class="eyebrow" data-topic>Website design in {town}</span>See your new website before you pay for it.</h1>
+<h1><span class="eyebrow" data-topic>Website design in {town}</span>I build your website first.<br>You pay when <span class="nb">you like it.</span></h1>
 <p class="pain">Customers look you up, then call the next guy?</p>
 <p class="lede">{near(first, sac)} I design your site and write every word on it. You click through the real thing on your phone before you decide. If you pass, you owe nothing. If you say go, it’s live in about 10 days.</p>
-<div class="hero-acts"><a class="btn" href="#book">Book a call. I build yours first.</a></div>
+<div class="hero-acts"><a class="btn" href="#book">Book a free call</a></div>
+<p class="offer"><b>$0</b> until you’ve clicked through your finished site.</p>
 <figure class="pull"><q>{e(pull)}</q><small>{e(LARAYE["name"])}, {e(LARAYE_ATTRIBUTION)} Review on Thumbtack.</small></figure>
 </div>
 <div>{phone_hero()}</div>
+</div></section>
+'''
+    h += f'''<section class="offer-band" aria-label="What it costs to see your site"><div class="wrap">
+{RISK}
 </div></section>
 '''
     h += book("Pick a time. I start on your site after we talk.", e(cal_body))
@@ -315,8 +323,7 @@ def websites(sac=False):
 <article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
 <article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
 </div>
-<div class="risk"><div><span>Until you’ve seen yours</span><b class="g">$0</b></div><div><span>When you say go</span><b>You pay, and it goes live.</b></div></div>
-<p style="margin:22px 0 0"><a class="btn" href="#book">Book a call. I build yours first.</a></p>
+<p style="margin:22px 0 0"><a class="btn" href="#book">Book a free call</a></p>
 </div></section>
 '''
     h += who(" I’ve spent eight years in sales and marketing, so your site gets built by someone who knows what a customer asks before they call. " + GROWTH_CLAIM + " I live in Roseville with my wife and our son. I build every site myself, and when you text, I’m the one who answers.")
@@ -333,9 +340,9 @@ def websites(sac=False):
         ("How long does website design take?", "About 10 days from your go to live."),
         ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect on the call."),
     ], "Website design questions.")
-    h += close("Your site, built first.", "Book a call. I build yours first.")
-    h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))])
-    h += viewer() + rev_templates("Book a call. I build yours first.") + end()
+    h += close("I build it. You pay when you like it.", "Book a free call")
+    h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))], stick_note="$0 until you like your site")
+    h += viewer() + rev_templates("Book a free call") + end()
     write("websites-sacramento" if sac else "websites", h)
 
 # ---------- 2. Ads + growth ----------
@@ -498,7 +505,7 @@ HOME_QA = [
     ("Can we meet in person?", "Yes, anywhere from Sacramento to Auburn. Zoom works too."),
 ]
 DOORS = [
-    ("My website looks old, or I don’t have one.", "I build it first. You see it before you pay.", P + "websites", "See websites"),
+    ("My website looks old, or I don’t have one.", "I build it first. You pay when you like it.", P + "websites", "See websites"),
     ("I need my phone to ring more.", "I run your ads and build the page behind them. You see every dollar.", P + "growth", "See ads"),
     ("I’ve paid for marketing and got nothing.", "I hear that most weeks. On a free call I’ll look at what you tried and tell you what I think went wrong.", "#book", "Book a free call"),
     ("I want help with the whole business.", "That’s coaching. We talk every week and I do the hard parts with you.", P + "business-coach", "See coaching"),
