@@ -302,7 +302,7 @@ def websites(sac=False):
     h += f'''<section class="hero"><div class="wrap">
 <div>
 <h1><span class="eyebrow" data-topic>Website design in {town}</span>I build your website first.<br>You pay when <span class="nb">you like it.</span></h1>
-<p class="pain">Customers look you up, then call the next guy?</p>
+<p class="pain">Customers look you up, then call your competitor?</p>
 <p class="lede">{near(first, sac)} I design your site and write every word on it. You click through the real thing on your phone before you decide. If you pass, you owe nothing. If you say go, it’s live in about 10 days.</p>
 <div class="hero-acts"><a class="btn" href="#book">Book a free call</a></div>
 <p class="offer"><b>$0</b> until you’ve clicked through your finished site.</p>
