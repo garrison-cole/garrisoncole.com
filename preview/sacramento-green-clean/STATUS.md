@@ -1,0 +1,26 @@
+# Sacramento Green Clean preview: STATUS
+
+Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Build Prompt (Dec 18 2026)"
+
+## Phase 0 (Dec 18 2026)
+- Repo garrison-cole/garrisoncole.com, branch main, head 9aee6b8 (Dec 16) at start. Confirmed.
+- Template preview/stacys-cleaning/ confirmed (index.html plus assets/).
+- reference/solara/ does not exist on Garrison's Mac. Built without Solara screenshots, as the doc allows.
+- Media sources reachable: Mixkit (direct), Unsplash images, Pexels images by direct file path. pexels.com pages blocked.
+
+## Phase 1
+- [x] Home
+- [x] /privacy/
+- [x] /thank-you/
+- [x] 404 (paths point at /preview/sacramento-green-clean/; switch to / at go-live. GitHub Pages only serves the root 404, so this page takes effect on Cloudflare Pages)
+- [x] Section 10 checks (see build log)
+- [x] Push to noindex preview
+- [ ] Gate A: waiting on Garrison
+
+## Open for Gate B
+- Email stays off until Jon confirms where requests go (Section 2 gives no default).
+- Thank-you page says "We'll call or text you back" (Section 2 keeps first names to the family section).
+- Family section built and hidden. FAQ shows only "Who does the cleaning?".
+- Form sends nothing in the preview. Wire it to Jon's inbox at go-live, with the request text, town and "how did you hear" fields.
+- Tracking hooks: data-track="call|text|request" on every button. Clarity and GA4 IDs not added yet.
+

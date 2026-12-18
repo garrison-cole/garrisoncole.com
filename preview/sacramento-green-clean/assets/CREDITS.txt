@@ -1,0 +1,19 @@
+Stand-in media for the Sacramento Green Clean homepage preview (Dec 18 2026).
+Replace with their own photos before launch.
+
+hero.mp4 / hero.jpg   New 9.6 s reel (bright living room, sunlit kitchen, then the evening table) cut from:
+                        Pexels video 2934978 (sunlit dining table) and Pexels video 7533207 (white living room),
+                        both taken from the licensed copies already in preview/stacys-cleaning/assets/hero.mp4
+                        Mixkit video 43033 "Interior view of a spacious modern kitchen", seconds 1 to 5
+final.jpg             Frame from the same reel (Pexels 7533207)
+band.mp4 / band.jpg   Mixkit video 34371 "Sunlight passing through the leaves of a tree"
+kitchen.jpg           Pexels photo 2635038 (copied from preview/stacys-cleaning/assets)
+bath.jpg              Pexels photo 7601170 (copied from preview/stacys-cleaning/assets)
+bedroom.jpg           Pexels photo 40080688 (copied from preview/stacys-cleaning/assets)
+living.jpg            Pexels photo 36777534 (copied from preview/stacys-cleaning/assets)
+
+Licenses
+Pexels License, free for commercial use: https://www.pexels.com/license/
+Mixkit Stock Video Free License: https://mixkit.co/license/#videoFree
+Edits: cropping, scaling, crossfades and a small brightness lift on the Mixkit kitchen clip. No generated or AI-made imagery.
+Known: a small appliance logo shows on the mixer in the kitchen shot.
