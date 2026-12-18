@@ -1,0 +1,141 @@
+/* Campus Commons Travel: shared styles for the inner pages, plus the phone menu used on every page */
+@font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-300.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/jost-500.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500 600;font-display:swap;src:url(fonts/cormorant-500-italic.woff2) format("woff2")}
+
+/* ---------- phone menu (all pages) ---------- */
+.cct-menu-btn{display:none;align-items:center;min-height:46px;padding:0 18px;border:1px solid rgba(255,255,255,.6);border-radius:0;background:transparent;color:#fff;font-family:"Jost",system-ui,sans-serif;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.cct-menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;padding:26px 7% 40px;background:#022d14;color:#fff;font-family:"Jost",system-ui,sans-serif;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.cct-menu.open{opacity:1;visibility:visible;transition:opacity .6s ease}
+.cct-menu-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cct-menu-top img{width:46px;height:auto}
+.cct-menu nav{display:flex;flex-direction:column;gap:6px;margin:auto 0}
+.cct-menu nav a{display:block;padding:8px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:500;line-height:1.1;color:#fff;text-decoration:none}
+.cct-menu nav a[aria-current="page"]{font-style:italic;font-weight:400}
+.cct-menu-foot{display:flex;flex-direction:column;gap:6px;font-size:16px}
+.cct-menu .cct-menu-foot a{color:#fff;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+@media (max-width:860px){.cct-menu-btn{display:inline-flex}}
+@media (max-width:700px){.home-plan{display:none !important}}
+@media (prefers-reduced-motion:reduce){.cct-menu,.cct-menu.open{transition:none}}
+
+/* ---------- inner pages ---------- */
+.cct{margin:0;font-family:"Jost",system-ui,sans-serif;font-size:17px;line-height:1.65;color:#1c2a21;background:#fff}
+.cct *{-webkit-tap-highlight-color:rgba(2,45,20,.15)}
+.cct img{max-width:100%}
+.cct a{color:#022d14}
+.cct a:focus-visible,.cct button:focus-visible,.cct input:focus-visible,.cct textarea:focus-visible,.cct select:focus-visible{outline:3px solid #f89702;outline-offset:3px}
+.cct p,.cct h1,.cct h2,.cct h3{text-wrap:balance}
+.cct h1,.cct h2,.cct h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;color:inherit}
+.cct h1 em,.cct h2 em,.cct h3 em{font-style:italic;font-weight:400}
+
+.cct-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;padding:26px 5%}
+.cct-brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.cct-brand .seal{width:58px;height:auto;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.cct-brand .wordmark{width:232px;height:auto;display:block}
+.cct-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 30px}
+.cct-nav a.nl{display:inline-flex;align-items:center;min-height:44px;font-size:15px;letter-spacing:.06em;text-decoration:none;color:#fff}
+.cct-nav a.nl[aria-current="page"]{text-decoration:underline;text-decoration-color:#f89702;text-decoration-thickness:1px;text-underline-offset:9px}
+.cct-btn-line{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border:1px solid #f89702;box-sizing:border-box;color:#fff !important;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+@media (max-width:860px){.cct-nav a.nl,.cct-nav .cct-btn-line{display:none}}
+@media (max-width:700px){.cct-brand{gap:12px}.cct-brand .seal{width:46px}.cct-brand .wordmark{width:176px}}
+
+.cct-intro{background:#022d14;color:#fff}
+.cct-intro-body{max-width:1320px;margin:0 auto;padding:72px 5% 104px;display:flex;flex-direction:column;gap:22px}
+.cct-label{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
+.cct-label.on-dark{color:#f89702}
+.cct-label.on-light{color:#022d14}
+.cct-label.on-light::before{content:"";display:inline-block;width:6px;height:6px;margin:0 14px 2px 0;background:#f89702;transform:rotate(45deg);vertical-align:middle}
+.cct-intro h1{font-size:clamp(52px,7.4vw,112px);line-height:.98;letter-spacing:-.01em;max-width:13ch}
+.cct-lead{margin:0;max-width:600px;font-size:20px;line-height:1.55;color:#e2e7de}
+
+.cct-rule{display:flex;align-items:center;justify-content:center;gap:14px;width:min(70vw,300px)}
+.cct-rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(248,151,2,0),#f89702)}
+.cct-rule span:last-child{background:linear-gradient(270deg,rgba(248,151,2,0),#f89702)}
+.cct-rule i{width:7px;height:7px;background:#f89702;transform:rotate(45deg);flex:none}
+
+.cct-link{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#022d14;text-decoration:underline;text-decoration-color:#f89702;text-decoration-thickness:1px;text-underline-offset:7px}
+.cct-link.light{color:#fff}
+.cct-btn{display:inline-flex;align-items:center;min-height:54px;padding:0 34px;border:0;border-radius:0;background:#022d14;color:#fff !important;font-family:inherit;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.cct-btn.light{background:#fff;color:#022d14 !important}
+
+.pad{padding:120px 5%}
+.wrap{max-width:1320px;margin:0 auto}
+.muted{color:#4b5a50}
+@media (max-width:700px){.pad{padding-top:76px;padding-bottom:76px}.cct-intro-body{padding:48px 6% 76px}}
+
+/* Journeys */
+.cct-journeys{display:flex;flex-direction:column;gap:8px;padding:8px 0 0}
+.cct-journey{position:relative;display:flex;align-items:flex-end;min-height:clamp(460px,58vw,760px);overflow:hidden;background:#022d14;color:#fff}
+.cct-journey img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s ease}
+.cct-journey:hover img{transform:scale(1.03)}
+.cct-journey::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(1,26,11,.92) 0%,rgba(1,26,11,.66) 34%,rgba(1,26,11,0) 70%)}
+.cct-journey-text{position:relative;z-index:1;width:100%;box-sizing:border-box;padding:160px 5% 64px;display:flex;flex-direction:column;gap:14px;max-width:880px}
+.cct-journey h2{font-size:clamp(40px,5vw,74px);line-height:1.02;text-shadow:0 2px 24px rgba(1,26,11,.45)}
+.cct-journey p.body{margin:0;max-width:560px;font-size:18px;line-height:1.6;color:#f3efe4}
+.cct-journey .days{color:#f7f0e1}
+@media (prefers-reduced-motion:reduce){.cct-journey img{transition:none}.cct-journey:hover img{transform:none}}
+
+.cct-close{text-align:center}
+.cct-close .inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px}
+.cct-close p.big{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.7vw,54px);line-height:1.16;color:#022d14}
+
+/* About */
+.cct-split{display:flex;flex-wrap:wrap;align-items:center;gap:48px 88px}
+.cct-split > .text{flex:1 1 420px;display:flex;flex-direction:column;gap:20px}
+.cct-split > img{flex:1 1 380px;min-width:0;width:100%;height:clamp(380px,40vw,600px);object-fit:cover}
+.cct-split h2{font-size:clamp(36px,4vw,58px);line-height:1.05;color:#022d14}
+.cct-facts{display:flex;flex-wrap:wrap;gap:28px 44px;padding-top:36px;margin-top:64px;border-top:1px solid #ddd2bb}
+.cct-facts div{flex:1 1 220px;display:flex;flex-direction:column;gap:4px}
+.cct-facts .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1;color:#022d14}
+.cct-facts .d{font-size:15px;color:#4b5a50}
+.cct-steps{display:flex;flex-wrap:wrap;gap:44px 44px;margin-top:52px}
+.cct-step{flex:1 1 250px;display:flex;flex-direction:column;gap:10px;padding-top:24px;border-top:1px solid #cfd5c8}
+.cct-step .num{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:#4b5a50}
+.cct-step h3{font-size:30px;line-height:1.1;color:#022d14}
+.cct-step p{margin:0;color:#4b5a50}
+
+/* Contact */
+.cct-contact{display:flex;flex-wrap:wrap;align-items:stretch;background:#022d14;color:#fff}
+.cct-contact .photo{position:relative;flex:1 1 420px;min-width:0;min-height:420px;overflow:hidden}
+.cct-contact .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cct-contact .side{flex:1.1 1 460px;box-sizing:border-box;padding:56px 5% 96px;display:flex;flex-direction:column;gap:30px}
+.cct-form{max-width:620px;display:flex;flex-direction:column;gap:18px;margin:0}
+.cct-form .row{display:flex;flex-wrap:wrap;gap:18px}
+.cct-form .f{display:flex;flex-direction:column;gap:6px}
+.cct-form .row .f{flex:1 1 200px}
+.cct-form label{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#e2e7de}
+.cct-form input,.cct-form textarea,.cct-form select{width:100%;box-sizing:border-box;min-height:52px;padding:12px 16px;border:1px solid #8ea392;border-radius:0;background:#fff;font:inherit;color:#022d14}
+.cct-form textarea{resize:vertical}
+.cct-reach{display:flex;flex-direction:column;gap:6px;padding-top:26px;border-top:1px solid #1f4a30;font-size:16px;color:#e2e7de}
+.cct-reach a{color:#fff;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.cct-thanks{max-width:560px;display:flex;flex-direction:column;gap:12px}
+.cct-thanks p.t{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:36px;line-height:1.1}
+
+/* Quote (Accolades) */
+.cct-quote{max-width:980px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:24px}
+.cct-quote blockquote{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,3.6vw,50px);line-height:1.2;color:#022d14}
+.cct-quote cite{font-style:normal;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#4b5a50}
+
+/* Prose (privacy, journal posts) */
+.cct-prose{max-width:680px;margin:0 auto}
+.cct-prose h2{font-size:34px;line-height:1.15;color:#022d14;margin:48px 0 12px}
+.cct-prose p{margin:0 0 18px;color:#33433a}
+
+/* Footer */
+.cct-foot{padding:64px 5% 40px;background:#022d14;color:#fff;border-top:1px solid #1f4a30}
+.cct-foot .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:36px 60px}
+.cct-foot .who{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
+.cct-foot .who .seal{width:64px;height:auto;display:block}
+.cct-foot .who .wm{width:260px;max-width:100%;height:auto;display:block}
+.cct-foot .who p{margin:0;max-width:320px;font-weight:300;color:#e2e7de}
+.cct-foot nav{flex:0 1 180px;display:flex;flex-direction:column}
+.cct-foot nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none;color:#fff}
+.cct-foot .reach{flex:0 1 260px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.cct-foot .reach .h{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#f89702}
+.cct-foot .reach a{color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.cct-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:44px;padding-top:22px;border-top:1px solid #1f4a30;font-size:13px;color:#bccabf}
+.cct-foot .base a{color:#bccabf}

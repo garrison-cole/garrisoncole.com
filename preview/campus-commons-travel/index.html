@@ -15,6 +15,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="site.css">
 <link rel="preload" href="fonts/cormorant-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -69,22 +70,32 @@ html{scroll-behavior:auto}
 </style>
 </head>
 <body>
+<div class="cct-menu" id="cct-menu" aria-hidden="true" inert>
+<div class="cct-menu-top"><img src="assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
+<nav aria-label="Menu">
+<a href="./" aria-current="page">Home</a>
+<a href="journeys/">Journeys</a>
+<a href="about/">About</a>
+<a href="contact/">Contact</a>
+</nav>
+<div class="cct-menu-foot"><a href="tel:+19162221625">(916) 222-1625</a><a href="mailto:rob@campuscommonstravel.com">rob@campuscommonstravel.com</a></div>
+</div>
 <div id="top" style="font-family: 'Jost', system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: #1c2a21; background: #FFFFFF">
 
 <section style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; min-height: clamp(640px, 60vw, 860px); overflow: hidden; background: #022d14; color: #FFFFFF">
-<picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"><source media="(max-width: 700px)" srcset="assets/hero-phone.jpg"><img src="assets/hero.jpg" alt="The Tower Bridge in Sacramento lit gold at dusk, with downtown behind it" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></picture>
+<picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"><source media="(max-width: 700px)" srcset="assets/hero-phone.jpg"><img src="assets/hero.jpg" alt="The California State Capitol in Sacramento at sunrise" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></picture>
 <video data-reel="hero" data-desk="assets/hero.mp4" data-phone="assets/hero-phone.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div class="hero-scrim" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(1, 26, 11, 0.72) 0%, rgba(1, 26, 11, 0.18) 24%, rgba(1, 26, 11, 0.18) 40%, rgba(1, 26, 11, 0.74) 70%, rgba(1, 26, 11, 0.92) 100%)"></div>
 
 <header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 26px 5%">
 <a href="#top" class="brand" aria-label="Campus Commons Travel, Extraordinary Travel Planning, back to top"><img class="seal" src="assets/seal.svg" alt="" width="58" height="58"><img class="wordmark" src="assets/wordmark-ivory.svg" alt="" width="232" height="39"></a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px">
-<a class="nav-link" href="#destinations" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Destinations</a>
-<a class="nav-link" href="#ways" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Ways to travel</a>
-<a class="nav-link" href="#about" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">About</a>
-<a class="nav-link" href="#journal" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Journal</a>
+<a class="nav-link" href="journeys/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Journeys</a>
+<a class="nav-link" href="about/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">About</a>
+<a class="nav-link" href="contact/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Contact</a>
 <a class="nav-link" href="tel:+19162221625" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">(916) 222-1625</a>
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid #f89702; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Plan a journey</a>
+<a href="#contact" class="home-plan" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid #f89702; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Plan a journey</a>
+<button type="button" class="cct-menu-btn" aria-expanded="false" aria-controls="cct-menu">Menu</button>
 </nav>
 </header>
 
@@ -261,7 +272,7 @@ html{scroll-behavior:auto}
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(32px, 3.2vw, 44px); line-height: 1.08; color: #022d14">Postcards from the <em style="font-style: italic; font-weight: 400">road</em></h2>
 <p style="margin: 0; color: #4b5a50">Trip ideas and places worth knowing about, sent a few times a year.</p>
 </div>
-<form style="flex: 1 1 380px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0">
+<form data-signup style="flex: 1 1 380px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0">
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px">
 <label for="news-email" style="font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #1c2a21">Email address</label>
 <input id="news-email" type="email" autocomplete="email" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 12px 16px; border: 1px solid #7f8f84; border-radius: 0; background: #FFFFFF; font: inherit; color: #022d14">
@@ -320,11 +331,9 @@ html{scroll-behavior:auto}
 <p style="margin: 0; max-width: 320px; font-weight: 300; color: #e2e7de">Custom travel, planned in person in Sacramento.</p>
 </div>
 <nav aria-label="Footer" style="flex: 0 1 180px; display: flex; flex-direction: column">
-<a href="#destinations" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Destinations</a>
-<a href="#ways" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Ways to travel</a>
-<a href="#about" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">About</a>
-<a href="#journal" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Journal</a>
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Contact</a>
+<a href="journeys/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Journeys</a>
+<a href="about/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">About</a>
+<a href="contact/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Contact</a>
 </nav>
 <div style="flex: 0 1 260px; display: flex; flex-direction: column; gap: 8px; font-size: 15px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #f89702">Get in touch</span>
@@ -335,6 +344,7 @@ html{scroll-behavior:auto}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; padding-top: 22px; border-top: 1px solid #1f4a30; font-size: 13px; color: #bccabf">
 <span>&copy; 2027 Campus Commons Travel</span>
+<a href="privacy/" style="color: #bccabf">Privacy</a>
 
 </div>
 </div>
@@ -379,5 +389,6 @@ label();
 if (paused) vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
 })();
 </script>
+<script src="site.js" defer></script>
 </body>
 </html>
