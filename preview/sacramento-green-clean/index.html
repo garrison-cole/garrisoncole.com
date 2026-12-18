@@ -71,9 +71,9 @@ em{font-style:italic}
 
 /* hero */
 .hero{position:relative;min-height:max(680px,100svh);color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:#24302A}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(12,32,23,.62) 0%,rgba(12,32,23,.3) 42%,rgba(12,32,23,0) 68%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,32,23,.38) 0%,rgba(12,32,23,0) 30%,rgba(12,32,23,.12) 55%,rgba(12,32,23,.8) 100%)}
+.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 72%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,24,21,.6) 0%,rgba(18,24,21,.32) 40%,rgba(18,24,21,0) 64%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,21,.32) 0%,rgba(18,24,21,0) 24%,rgba(18,24,21,0) 52%,rgba(18,24,21,.62) 100%)}
 .hero .hc{position:relative;z-index:2;width:100%;padding-bottom:56px;padding-top:170px}
 .hero .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
 .hero .kicker i{width:34px;height:1px;background:var(--sun);display:block;flex:none}
@@ -85,7 +85,6 @@ em{font-style:italic}
 .proof{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.24);font-size:.92rem;font-weight:600;color:rgba(255,255,255,.94)}
 .proof span{display:inline-flex;align-items:center;gap:8px}
 .proof .stars{color:var(--sun);letter-spacing:2px}
-.pause{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:999px;font:600 .78rem var(--sans);padding:8px 14px;cursor:pointer}
 
 /* how it works */
 .how{padding:120px 0 110px}
@@ -140,9 +139,7 @@ em{font-style:italic}
 .note{background:var(--paper);color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
 @media(min-width:980px){.note{position:sticky;top:30px}}
 .note .tag{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
-.note .tag i{width:8px;height:8px;border-radius:50%;background:var(--leaf);display:block;box-shadow:0 0 0 4px rgba(62,142,90,.2)}
 .note .msg{font-family:var(--serif);font-size:1.7rem;line-height:1.25;margin:16px 0 22px;min-height:4.6em}
-.note .msg mark{background:linear-gradient(transparent 62%,rgba(242,184,75,.55) 62%);color:inherit;padding:0 2px}
 .fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .fields label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700;color:var(--forest)}
 .fields input,.fields select{width:100%;font:500 1rem var(--sans);padding:13px 15px;border-radius:14px;border:1px solid rgba(31,77,58,.28);background:#fff;color:var(--ink)}
@@ -156,6 +153,7 @@ em{font-style:italic}
 .band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,38,27,.86) 0%,rgba(15,38,27,.6) 46%,rgba(15,38,27,.12) 80%)}
 .band .wrap{position:relative;z-index:2;width:100%}
+.pause{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:999px;font:600 .78rem var(--sans);padding:8px 14px;cursor:pointer}
 .band h2{max-width:15ch}
 .band h2 em{color:var(--sun)}
 .band p{margin-top:18px;max-width:30rem;color:rgba(255,255,255,.9);font-size:1.08rem}
@@ -222,15 +220,14 @@ footer .refer{margin-top:0;color:#fff}
   .head .wrap{min-height:72px;padding-top:12px}
   .brand b{font-size:1.2rem}.brand small{letter-spacing:.18em}.brand .mk{width:36px;height:36px}
   .nav .pill span{display:none}.nav .pill{padding:11px}
-  .hero::before{background:rgba(12,32,23,.3)}
-  .hero::after{background:linear-gradient(180deg,rgba(12,32,23,.72) 0%,rgba(12,32,23,.48) 35%,rgba(12,32,23,.6) 60%,rgba(12,32,23,.92) 100%)}
+  .hero::before{background:rgba(18,24,21,.22)}
+  .hero::after{background:linear-gradient(180deg,rgba(18,24,21,.6) 0%,rgba(18,24,21,.38) 35%,rgba(18,24,21,.5) 60%,rgba(18,24,21,.84) 100%)}
   .hero .hc{padding-bottom:136px;padding-top:130px}
   .hero .lede{font-size:1.06rem}
   .proof{gap:8px 18px;font-size:.86rem;margin-top:28px}
   .tile{min-height:300px}.note{padding:24px}.note .msg{font-size:1.4rem;min-height:0}.fields{grid-template-columns:1fr}
   .band{min-height:480px}
   .band::after{background:linear-gradient(180deg,rgba(15,38,27,.82) 0%,rgba(15,38,27,.72) 100%)}
-  .pause{bottom:auto;top:84px;right:16px}
 }
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -260,7 +257,6 @@ footer .refer{margin-top:0;color:#fff}
   </div>
 </header>
   <img class="poster" src="assets/hero.jpg" alt="" aria-hidden="true">
-  <video data-v src="assets/hero.mp4" poster="assets/hero.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
   <div class="wrap hc">
     <div class="kicker"><i></i>House cleaning in Roseville, Rocklin, Folsom and Sacramento</div>
     <h1>Come home to a <em>clean house.</em></h1>
@@ -277,7 +273,6 @@ footer .refer{margin-top:0;color:#fff}
       <span>Earth-friendly cleaning</span>
     </div>
   </div>
-  <button class="pause" type="button" data-pause>Pause video</button>
 </section>
 
 <section class="how" id="how" aria-label="How it works">
@@ -364,7 +359,7 @@ footer .refer{margin-top:0;color:#fff}
     </div>
 
     <form class="note" data-form novalidate action="../thank-you/" method="get">
-      <div class="tag"><i></i>Your request</div>
+      <div class="tag">Your request</div>
       <p class="msg" data-msg aria-live="polite"></p>
       <input type="hidden" name="request" data-req>
       <div class="fields">
@@ -389,6 +384,7 @@ footer .refer{margin-top:0;color:#fff}
 <section class="band" aria-label="Earth-friendly cleaning">
   <img src="assets/band.jpg" alt="" aria-hidden="true">
   <video data-v data-lazy src="assets/band.mp4" poster="assets/band.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <button class="pause" type="button" data-pause>Pause video</button>
   <div class="wrap">
     <h2 class="reveal">A clean house and products you can <em>feel good about.</em></h2>
     <p class="reveal">The cleaning professionals we refer use environmentally safe products. Your house comes back fresh, and you know what was used in it.</p>
@@ -488,9 +484,9 @@ footer .refer{margin-top:0;color:#fff}
   function list(a){ return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]; }
   function render(){
     var size=val('size')[0]||'a 3 bedroom', bath=val('bath')[0]||'2 bath', freq=val('freq')[0]||'every two weeks', ex=val('extra');
-    var s='Hi, I’d like a cleaning for <mark>'+size+', '+bath+' home</mark>, <mark>'+freq+'</mark>';
-    if(ex.length) s+=', plus <mark>'+list(ex)+'</mark>';
-    msg.innerHTML=s+'.';
+    var s='Hi, I’d like a cleaning for '+size+', '+bath+' home, '+freq;
+    if(ex.length) s+=', plus '+list(ex);
+    msg.textContent=s+'.';
     req.value=msg.textContent;
   }
   document.querySelectorAll('[data-q]').forEach(function(g){
