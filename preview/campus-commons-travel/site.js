@@ -4,13 +4,22 @@
   var menu = document.getElementById('cct-menu');
   if (btn && menu) {
     var closeBtn = menu.querySelector('[data-close]');
+    var held = [];
+    var hold = function (on) {
+      if (on) {
+        held = Array.prototype.filter.call(document.body.children, function (el) { return el !== menu && !el.hasAttribute('inert'); });
+        held.forEach(function (el) { el.setAttribute('inert', ''); });
+      } else { held.forEach(function (el) { el.removeAttribute('inert'); }); held = []; }
+    };
     var open = function () {
       menu.classList.add('open'); menu.removeAttribute('inert'); menu.setAttribute('aria-hidden', 'false');
+      hold(true);
       btn.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden';
       var first = menu.querySelector('nav a'); if (first) setTimeout(function () { first.focus(); }, 50);
     };
     var close = function () {
       menu.classList.remove('open'); menu.setAttribute('inert', ''); menu.setAttribute('aria-hidden', 'true');
+      hold(false);
       btn.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = '';
       btn.focus();
     };

@@ -17,7 +17,7 @@
 .cct-menu nav a{display:block;padding:8px 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:500;line-height:1.1;color:#fff;text-decoration:none}
 .cct-menu nav a[aria-current="page"]{font-style:italic;font-weight:400}
 .cct-menu-foot{display:flex;flex-direction:column;gap:6px;font-size:16px}
-.cct-menu .cct-menu-foot a{color:#fff;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.cct-menu .cct-menu-foot a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:860px){.cct-menu-btn{display:inline-flex}}
 @media (max-width:700px){.home-plan{display:none !important}}
 @media (prefers-reduced-motion:reduce){.cct-menu,.cct-menu.open{transition:none}}
@@ -77,6 +77,7 @@
 .cct-journey h2{font-size:clamp(40px,5vw,74px);line-height:1.02;text-shadow:0 2px 24px rgba(1,26,11,.45)}
 .cct-journey p.body{margin:0;max-width:560px;font-size:18px;line-height:1.6;color:#f3efe4}
 .cct-journey .days{color:#f7f0e1}
+@media (max-width:900px){.cct-journey{min-height:620px}.cct-journey::after{background:none}.cct-journey-text{padding-top:170px;background:linear-gradient(0deg,rgba(1,26,11,.9) 0%,rgba(1,26,11,.82) calc(100% - 170px),rgba(1,26,11,0) 100%)}}
 @media (prefers-reduced-motion:reduce){.cct-journey img{transition:none}.cct-journey:hover img{transform:none}}
 
 .cct-close{text-align:center}
@@ -139,3 +140,10 @@
 .cct-foot .reach a{color:#fff;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
 .cct-foot .base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px;margin-top:44px;padding-top:22px;border-top:1px solid #1f4a30;font-size:13px;color:#bccabf}
 .cct-foot .base a{color:#bccabf}
+
+/* Phone tap targets: 44px tall */
+@media (max-width:860px){
+.cct-reach a,.cct-foot .reach a,.foot-tap{min-height:44px !important}
+.cct-foot .reach,.foot-reach{gap:0 !important}
+.cct-foot .base a,.foot-privacy{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:-12px -8px}
+}

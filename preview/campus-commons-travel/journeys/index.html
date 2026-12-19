@@ -17,10 +17,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/cormorant-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cormorant-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body class="cct">
-<div class="cct-menu" id="cct-menu" aria-hidden="true" inert>
+<div class="cct-menu" id="cct-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
 <div class="cct-menu-top"><img src="../assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">
 <a href="../">Home</a>
@@ -52,7 +53,7 @@
 </section>
 <section class="cct-journeys" aria-label="Sample journeys">
 <article class="cct-journey">
-<img src="../assets/reef.jpg" alt="The Great Barrier Reef seen from the water" loading="eager" decoding="async">
+<img src="../assets/reef.jpg" alt="The Great Barrier Reef seen from the water" srcset="../assets/reef-800.jpg 800w, ../assets/reef.jpg 1195w" sizes="100vw" fetchpriority="high" loading="eager" decoding="async">
 <div class="cct-journey-text">
 <p class="cct-label on-dark">Australia and New Zealand <span class="days">&middot; 14 days</span></p>
 <h2>Down Under <em>Highlights</em></h2>
@@ -65,7 +66,7 @@
 <div class="cct-journey-text">
 <p class="cct-label on-dark">Australia <span class="days">&middot; 12 days</span></p>
 <h2>Australia <em>Primer</em></h2>
-<p class="body">A first look at Australia for travelers who want to see it properly. Warm water, empty beaches and a pace that leaves room for an afternoon off.</p>
+<p class="body">A first look at Australia for travelers who want to see it properly. Warm water and empty beaches, at a pace that leaves room for an afternoon off.</p>
 <a class="cct-link light" href="../contact/" style="align-self:flex-start">Plan something like this</a>
 </div>
 </article>
@@ -74,7 +75,7 @@
 <div class="cct-journey-text">
 <p class="cct-label on-dark">New Zealand <span class="days">&middot; 9 days</span></p>
 <h2>New Zealand <em>Primer</em></h2>
-<p class="body">Fiordland by boat, with a lodge on the lake to come home to. A short trip that still feels a world away from home.</p>
+<p class="body">New Zealand's fiords and mountains in nine days. A short trip that still feels a world away from home.</p>
 <a class="cct-link light" href="../contact/" style="align-self:flex-start">Plan something like this</a>
 </div>
 </article>

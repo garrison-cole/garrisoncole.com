@@ -17,10 +17,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preload" href="../fonts/cormorant-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/cormorant-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body class="cct">
-<div class="cct-menu" id="cct-menu" aria-hidden="true" inert>
+<div class="cct-menu" id="cct-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
 <div class="cct-menu-top"><img src="../assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">
 <a href="../">Home</a>
@@ -44,7 +45,7 @@
 <main>
 <!-- Preview: the form sends nothing. At launch it goes through Web3Forms to rob@campuscommonstravel.com. Open question for Rob: add a budget range field? -->
 <section class="cct-contact">
-<div class="photo"><img src="../assets/beach.jpg" alt="A quiet tropical beach at low tide" loading="eager" decoding="async" style="object-position:center 70%"></div>
+<div class="photo"><img src="../assets/beach.jpg" srcset="../assets/beach-800.jpg 800w, ../assets/beach.jpg 1195w" sizes="(max-width: 900px) 100vw, 48vw" alt="A quiet tropical beach at low tide" fetchpriority="high" loading="eager" decoding="async" style="object-position:center 70%"></div>
 <div class="side">
 <div style="display:flex;flex-direction:column;gap:14px">
 <p class="cct-label on-dark">Plan a journey</p>
