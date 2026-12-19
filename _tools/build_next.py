@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261219c"                        # cache tag for b/site.css and b/lp2.js
+V = "20261219d"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -183,7 +183,7 @@ def start_block():
     def opts(name, labels, kind="radio"):
         return "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{e(l)}"><span>{e(l)}</span></label>' for l in labels)
     return f'''<section class="sec" id="start-site" aria-labelledby="start-h"><div class="wrap book-grid start-grid">
-<div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="sub">I text you back the same day. You pay nothing until you like your finished site.</p></div>
+<div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="sub">I text you back the same day. You pay nothing until you like your finished site.</p><figure class="pull pull-l"><q>It’s definitely the nicest working ‘coming soon’ page I’ve had on a website.</q><small>Local business owner.</small></figure></div>
 <div class="start">
 <form id="start-form" action="https://formspree.io/f/mrppnbab" method="post" aria-labelledby="start-h">
 <div class="start-fields">
@@ -361,7 +361,7 @@ def websites(sac=False):
 <div class="sites sites-3">
 <article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
 <article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
-<article class="site"><img class="shot"{S("data-storm-dim")} src="/work-engine-800.webp" srcset="/work-engine-800.webp 800w, /work-engine-1600.webp 1600w" sizes="(min-width: 1000px) 350px, (min-width: 760px) 540px, 92vw" width="800" height="500" alt="The small engine repair site" loading="lazy" decoding="async"><div class="body"><h3>Small engine repair, Napa.</h3><button class="btn btn-ink btn-sm" type="button" data-site="engine" data-src="/preview/small-displacement/" data-label="Small engine repair, Napa">Open the site</button><p class="site-q"><span class="site-fact">Live four days after our first call.</span></p></div></article>
+<article class="site"><img class="shot"{S("data-storm-dim")} src="/work-engine-800.webp" srcset="/work-engine-800.webp 800w, /work-engine-1600.webp 1600w" sizes="(min-width: 1000px) 350px, (min-width: 760px) 540px, 92vw" width="800" height="500" alt="The small engine repair site" loading="lazy" decoding="async"><div class="body"><h3>Small engine repair, Napa.</h3><button class="btn btn-ink btn-sm" type="button" data-site="engine" data-src="/preview/small-displacement/" data-label="Small engine repair, Napa">Open the site</button><p class="site-q"><q>You pretty much nailed it.</q><small>Local business owner. Live four days after our first call.</small></p></div></article>
 </div>
 <p style="margin:22px 0 0"><a class="btn" href="{START_HREF}">{START_LABEL}</a></p>
 </div></section>
