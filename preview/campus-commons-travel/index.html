@@ -83,8 +83,8 @@ html{scroll-behavior:auto}
 <div id="top" style="font-family: 'Jost', system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: #1c2a21; background: #FFFFFF">
 
 <section style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; min-height: clamp(640px, 60vw, 860px); overflow: hidden; background: #022d14; color: #FFFFFF">
-<picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"><source media="(max-width: 700px)" srcset="assets/hero-phone.jpg"><img src="assets/hero.jpg" alt="The California State Capitol in Sacramento at sunrise" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></picture>
-<video data-reel="hero" data-desk="assets/hero.mp4" data-phone="assets/hero-phone.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"><source media="(max-width: 700px)" srcset="assets/reel-phone.jpg"><img src="assets/reel.jpg" alt="Sunset over still water and snowy peaks in Antarctica" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></picture>
+<video data-reel="hero" data-desk="assets/reel.mp4" data-phone="assets/reel-phone.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
 <div class="hero-scrim" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(1, 26, 11, 0.72) 0%, rgba(1, 26, 11, 0.18) 24%, rgba(1, 26, 11, 0.18) 40%, rgba(1, 26, 11, 0.74) 70%, rgba(1, 26, 11, 0.92) 100%)"></div>
 
 <header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 26px 5%">
@@ -355,7 +355,7 @@ html{scroll-behavior:auto}
 (function () {
 var hero = document.querySelector('video[data-reel="hero"]');
 var small = false; try { small = window.matchMedia('(max-width: 700px)').matches; } catch (e) {}
-if (hero) hero.poster = small ? 'assets/hero-phone.jpg' : 'assets/hero.jpg';
+if (hero) hero.poster = small ? 'assets/reel-phone.jpg' : 'assets/reel.jpg';
 function startHero() {
 if (!hero || hero.getAttribute('src')) return;
 hero.preload = 'auto'; hero.src = small ? hero.getAttribute('data-phone') : hero.getAttribute('data-desk');
