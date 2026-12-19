@@ -339,8 +339,8 @@ function phoneDigits(s) {
 }
 function initStart() {
   const form = $("#start-form"); if (!form) return;
-  const f = form.elements, btn = $("button[type=submit]", form), out = $("#start-out");
-  let began = false, busy = false;
+  const more = $("#more-form"), f = form.elements, btn = $("button[type=submit]", form), out = $("#start-out");
+  let began = false, busy = false, lead = null;
   form.addEventListener("focusin", () => { if (!began) { began = true; track("form_start"); } });
   f.phone.addEventListener("input", () => f.phone.setCustomValidity(""));
   form.addEventListener("submit", (ev) => {
@@ -353,22 +353,42 @@ function initStart() {
     out.hidden = true;
     postLead(Object.assign({
       _subject: "Start my site: " + business + " (short form, " + LP_TAG + " page)",
-      first, business, phone, wants: "Sent the short form under the calendar. Text them back.", page: LP_TAG
+      first, business, phone, wants: "Sent the form. Text them back.", page: LP_TAG
     }, store.get("gc-utm") || {})).then((r) => {
       if (!r.ok) throw new Error("form " + r.status);
       track("form_sent");
       if (!store.get("gc-form-sent")) { store.set("gc-form-sent", 1); leadConversion(); }
-      const done = document.createElement("p"), note = document.createElement("small");
-      done.className = "start-done"; done.setAttribute("role", "status"); done.tabIndex = -1;
-      done.textContent = "Got it" + (first ? ", " + first : "") + ". Watch for a text from " + LP.PHONE_SHOWN + ".";
-      note.textContent = "I answer texts 7am to 7pm, every day.";
-      done.appendChild(note);
-      $$(".start-say, .start-fields, .start-foot, #start-out", form).forEach((el) => el.remove());
-      form.removeAttribute("aria-labelledby");
-      form.appendChild(done); done.focus({ preventScroll: true });
+      lead = { first, business, phone };
+      busy = false;
+      /* The lead is in. The questions that follow are a bonus, so they show only now. */
+      $("#start-first").textContent = first ? ", " + first : "";
+      form.hidden = true; more.hidden = false;
+      $("#start-done").focus({ preventScroll: true });
     }).catch(() => {
       busy = false; btn.disabled = false; btn.textContent = "Start my site";
       out.hidden = false; track("form_failed");
+    });
+  });
+  if (!more) return;
+  const m = more.elements, mbtn = $("button[type=submit]", more), mout = $("#more-out"), thanks = $("#more-done");
+  const picked = (name) => { const c = $("input[name=" + name + "]:checked", more); return c ? c.value : ""; };
+  const finish = () => { more.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true }); };
+  more.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (busy || !lead) return;
+    const a = { more_of: picked("more_of"), jobs: cleanName(m.jobs.value, 120), photos: picked("photos"), town: cleanName(m.town.value, 60) };
+    if (!a.more_of && !a.jobs && !a.photos && !a.town) return finish();
+    busy = true; mbtn.disabled = true; mbtn.textContent = "Sending";
+    mout.hidden = true;
+    postLead(Object.assign({
+      _subject: "More from " + lead.business + " (answers to the four questions)",
+      first: lead.first, business: lead.business, phone: lead.phone, page: LP_TAG
+    }, a)).then((r) => {
+      if (!r.ok) throw new Error("form " + r.status);
+      busy = false; track("form_more_sent"); finish();
+    }).catch(() => {
+      busy = false; mbtn.disabled = false; mbtn.textContent = "Send these too";
+      mout.hidden = false; track("form_failed");
     });
   });
 }
@@ -525,19 +545,24 @@ function initDoors() {
   let queued = false;
   const check = () => {
     queued = false;
-    const b = $("#book"); if (!b) return;
-    const r = b.getBoundingClientRect(), h = window.innerHeight || 0;
-    DOC.classList.toggle("at-book", r.top < h * 0.6 && r.bottom > h * 0.4);
+    const h = window.innerHeight || 0;
+    /* The bar also steps aside for the form, so it never sits on a box someone is typing in. */
+    const on = ["#start-site", "#book"].some((id) => {
+      const b = $(id); if (!b) return false;
+      const r = b.getBoundingClientRect();
+      return r.top < h * 0.6 && r.bottom > h * 0.4;
+    });
+    DOC.classList.toggle("at-book", on);
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener("scroll", ask, { passive: true });
   window.addEventListener("resize", ask);
   ask();
   document.addEventListener("click", (e) => {
-    const a = e.target.closest && e.target.closest("a[href^='sms:'], a[href^='#book'], a[href$='#book']");
+    const a = e.target.closest && e.target.closest("a[href^='sms:'], a[href^='#book'], a[href$='#book'], a[href^='#start-site']");
     if (!a) return;
     if (a.href.indexOf("sms:") === 0) { track("text_tap"); textConversion(); return; }
-    track("book_click");
+    track(a.getAttribute("href").indexOf("#start-site") === 0 ? "start_click" : "book_click");
   });
   if (new URLSearchParams(location.search).has("test")) console.log("lp2 self-test " + (selfTest() ? "passed" : "FAILED"));
 })();

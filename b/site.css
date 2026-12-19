@@ -342,25 +342,32 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:349px){.stick .btn-2{font-size:12px;letter-spacing:.05em}.stick .btn-2 small{font-size:11px}}
 .btn-2 small{font-stretch:100%;font-weight:700;font-size:12px;letter-spacing:.01em;text-transform:none}
 
-/* The short form under the calendar, Dec 19 2026. Websites pages only. */
-.start{margin-top:28px;padding:clamp(20px,3vw,30px);border:2px solid var(--ink);border-radius:var(--radius);background:var(--surface)}
-.start h3{margin:0 0 4px;font-weight:800;font-size:clamp(21px,17px + 1vw,27px);line-height:1.15;letter-spacing:-.01em}
-.start-say p{margin:0 0 20px;color:var(--muted)}
+/* The form on the websites pages, Dec 19 2026. It is the main ask there, with the calendar under it. */
+.start{padding:clamp(20px,3vw,30px);border:2px solid var(--ink);border-radius:var(--radius);background:var(--surface)}
+.start h3{margin:22px 0 4px;font-weight:800;font-size:clamp(19px,16px + .8vw,23px);line-height:1.2;letter-spacing:-.01em}
 .start-fields{display:grid;gap:14px}
-@media (min-width:820px){.start-fields{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}}
 .start label{display:block}
-.start label span{display:block;margin:0 0 6px;font-weight:700;font-size:14px}
+.start label:not(.opt)>span,.start legend{display:block;margin:0 0 6px;padding:0;font-weight:700;font-size:14px}
 .start input[type=text],.start input[type=tel]{display:block;width:100%;height:52px;padding:0 14px;border:1.5px solid #7B838B;border-radius:var(--radius);background:var(--white);font-size:17px}
 .start input:focus-visible{outline:3px solid var(--sky);outline-offset:1px;border-color:var(--ink)}
 .start .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.start fieldset{margin:16px 0 0;padding:0;border:0;min-width:0}
+#more-form>label{margin-top:16px}
 .start-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:18px}
 .start-foot .btn{min-width:200px}
 .start-foot .btn[disabled]{opacity:.6;cursor:default}
 .start-note{margin:0;color:var(--muted);font-size:15px}
 .start-out{margin:14px 0 0;font-weight:600}
 .start-done{margin:0;font-weight:700;font-size:clamp(19px,16px + 1vw,24px);line-height:1.25}
+.start-done:focus{outline:0}
 .start-done small{display:block;margin-top:6px;color:var(--muted);font-weight:400;font-size:16px}
 @media (max-width:520px){.start-foot .btn{width:100%}}
+/* The calendar is the second choice on these pages, so it sits closer and speaks a little quieter. */
+#start-site+#book{padding-top:0}
+#start-site+#book h2{font-size:clamp(22px,16px + 1.4vw,30px)}
+@media (min-width:1000px){.sites-3{grid-template-columns:1fr 1fr 1fr}}
+.sites-3 .body{align-content:start}
+.site-fact{display:block;color:var(--ink);font-weight:600}
 
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}

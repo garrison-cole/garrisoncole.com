@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261219a"                        # cache tag for b/site.css and b/lp2.js
+V = "20261219b"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -164,20 +164,28 @@ def logo():
         return f'<img src="{LOGO_HEADER}" alt="Garrison Cole" width="566" height="96">'
     return 'GARRISON&nbsp;<span>COLE</span>'
 
-def header(nav=False, home_href=None, jump=None):
+def header(nav=False, home_href=None, jump=None, cta=("Book a call", "#book")):
     mark = f'<a class="mark" href="{home_href}">{logo()}</a>' if home_href else f'<span class="mark">{logo()}</span>'
     navs = (f'<nav class="hdr-nav" aria-label="Pages"><a href="{P}websites">Websites</a><a href="{P}growth">Ads</a><a href="{P}business-coach">Coaching</a></nav>' if nav else "")
     jl = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in (jump or []))
     if jl: navs = f'<nav class="hdr-nav" aria-label="On this page">{jl}</nav>'
     jrow = f'<nav class="hdr-jump" aria-label="On this page">{jl}</nav>' if jl else ""
-    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="#book">Book a call</a></div></div>{jrow}</header>
+    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="{cta[1]}">{e(cta[0])}</a></div></div>{jrow}</header>
 <main id="start">
 '''
 
-# The short form under the calendar (Dec 19 2026). Websites pages only. Three boxes, then Garrison texts back.
-# It posts to the same Formspree form the booked-call note uses. Without script it still sends, through the form's own action.
-START_FORM = '''<div class="wrap"><form class="start" id="start-form" action="https://formspree.io/f/mrppnbab" method="post" aria-labelledby="start-h">
-<div class="start-say"><h3 id="start-h">Rather not hop on a call?</h3><p>Send me your business and I’ll start your site.</p></div>
+# The form is the main ask on the websites pages (Dec 19 2026). Three boxes send the lead.
+# A second step with the questions Garrison asks on a first call then shows in the same card. It is optional.
+# It posts to the same Formspree form the booked-call note uses. Without script, step one still sends through the form's own action.
+START_HREF = "#start-site"
+START_LABEL = "Start my site"
+def start_block():
+    def opts(name, labels):
+        return "".join(f'<label class="opt"><input type="radio" name="{name}" value="{e(l)}"><span>{e(l)}</span></label>' for l in labels)
+    return f'''<section class="sec" id="start-site" aria-labelledby="start-h"><div class="wrap book-grid start-grid">
+<div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="sub">I text you back the same day. You pay nothing until you like your finished site.</p></div>
+<div class="start">
+<form id="start-form" action="https://formspree.io/f/mrppnbab" method="post" aria-labelledby="start-h">
 <div class="start-fields">
 <label><span>First name</span><input type="text" name="first" autocomplete="given-name" maxlength="30" required></label>
 <label><span>Business name or current website</span><input type="text" name="business" autocomplete="organization" maxlength="80" required></label>
@@ -185,17 +193,30 @@ START_FORM = '''<div class="wrap"><form class="start" id="start-form" action="ht
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Start my site (short form, websites page)">
 </div>
-<div class="start-foot"><button class="btn" type="submit">Start my site</button><p class="start-note">I text you back the same day, 7am to 7pm.</p></div>
+<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button><p class="start-note">I text you back the same day, 7am to 7pm.</p></div>
 <p class="start-out" id="start-out" role="alert" hidden>That didn’t send. <a href="sms:+17606444559" data-sms>Text me at 760-644-4559</a> and I’ll take it from there.</p>
-</form></div>
+</form>
+<form id="more-form" aria-labelledby="more-h" hidden>
+<p class="start-done" id="start-done" tabindex="-1">Got it<span id="start-first"></span>. Watch for a text from 760-644-4559.</p>
+<h3 id="more-h">Four quick ones so I can start sooner.</h3>
+<fieldset><legend>What should the site get you more of?</legend><div class="opts">{opts("more_of", ["Calls", "Quote requests", "Online bookings", "Bigger jobs"])}</div></fieldset>
+<label><span>Which jobs do you want more of?</span><input type="text" name="jobs" maxlength="120"></label>
+<fieldset><legend>Got photos of your real work?</legend><div class="opts">{opts("photos", ["Plenty", "A few", "Not yet"])}</div></fieldset>
+<label><span>What town are you in?</span><input type="text" name="town" autocomplete="address-level2" maxlength="60"></label>
+<div class="start-foot"><button class="btn" type="submit">Send these too</button><p class="start-note">Optional. I already have your number.</p></div>
+<p class="start-out" id="more-out" role="alert" hidden>That didn’t send. <a href="sms:+17606444559" data-sms>Text me at 760-644-4559</a> and I’ll take it from there.</p>
+</form>
+<p class="start-done" id="more-done" tabindex="-1" hidden>Thanks. That gives me a head start.<small>Watch for a text from 760-644-4559. I answer texts 7am to 7pm, every day.</small></p>
+</div>
+</div></section>
 '''
-def book(h, body, kicker="", arc=True, form=False):
+def book(h, body, kicker="", arc=True):
     CALARC = S("data-storm-arc") if arc else ""
     k = f'<span class="tag">{e(kicker)}</span>' if kicker else ""
     return f'''<section class="sec" id="book" aria-labelledby="book-h"><div class="wrap book-grid">
 <div>{k}<h2 id="book-h">{e(h)}</h2><p class="sub">{body}</p><p class="bring">If someone else helps you decide, bring them.</p></div>
 <div class="cal-box"{CALARC}><div id="cal-inline"></div><div class="cal-fallback"><p class="sub">The calendar didn’t load.</p><a class="btn" href="https://cal.com/garrison-cole/call">Pick a time on Cal.com</a></div></div>
-</div>{START_FORM if form else ""}</section>
+</div></section>
 '''
 
 def who(text):
@@ -217,16 +238,16 @@ def quick(rows, h="Quick answers."):
     return f'''<section class="sec quick" id="questions" aria-labelledby="quick-h"><div class="wrap"><h2 id="quick-h">{e(h)}</h2>{items}</div></section>
 '''
 
-def close(line, button, sub="You deal with me, start to finish."):
+def close(line, button, sub="You deal with me, start to finish.", href="#book", label="Book a call"):
     s = f"<p>{e(sub)}</p>" if sub else ""
-    return f'''<section class="close" aria-label="Book a call"><div class="wrap"><div class="close-l"><img class="close-mark" src="/b/mark-gc.png" alt="" width="379" height="200" loading="lazy" decoding="async"><div><h2>{e(line)}</h2>{s}</div></div><a class="btn" href="#book">{e(button)}</a></div></section>
+    return f'''<section class="close" aria-label="{label}"><div class="wrap"><div class="close-l"><img class="close-mark" src="/b/mark-gc.png" alt="" width="379" height="200" loading="lazy" decoding="async"><div><h2>{e(line)}</h2>{s}</div></div><a class="btn" href="{href}">{e(button)}</a></div></section>
 </main>
 '''
 
-def footer(area, links, stick_note=""):
+def footer(area, links, stick_note="", stick=("Book a free call", "#book")):
     ls = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in links)
-    stick_btn = (f'<a class="btn btn-2" href="#book"><span>Book a free call</span><small>{e(stick_note)}</small></a>' if stick_note
-                 else '<a class="btn" href="#book">Book a free call</a>')
+    stick_btn = (f'<a class="btn btn-2" href="{stick[1]}"><span>{e(stick[0])}</span><small>{e(stick_note)}</small></a>' if stick_note
+                 else f'<a class="btn" href="{stick[1]}">{e(stick[0])}</a>')
     return f'''<footer class="foot"><div class="wrap">
 <p>{e(area)}</p>
 <nav aria-label="Footer"><span style="display:inline-flex;align-items:center;min-height:44px">Garrison Cole · Roseville, CA</span><span style="display:inline-flex;align-items:center;min-height:44px">{HOURS_LINE}</span><a data-sms href="sms:+17606444559">Text 760-644-4559</a><a href="mailto:garrison@garrisoncole.com">garrison@garrisoncole.com</a>{ls}<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
@@ -242,10 +263,11 @@ def viewer():
 </div></dialog>
 '''
 
-def rev_templates(book_label):
-    btn = f'<a class="btn" href="#book" data-close>{e(book_label)}</a>'
+def rev_templates(book_label, href="#book", engine=False):
+    btn = f'<a class="btn" href="{href}" data-close>{e(book_label)}</a>'
     return (f'<template id="rev-florist">{rev_card(LARAYE, LARAYE_ATTRIBUTION)}{btn}</template>'
-            f'<template id="rev-coaching">{rev_card(AVERY, "coaching company owner.")}{btn}</template>\n')
+            f'<template id="rev-coaching">{rev_card(AVERY, "coaching company owner.")}{btn}</template>'
+            + (f'<template id="rev-engine">{btn}</template>' if engine else "") + "\n")
 
 def phone_hero():
     img = '<img src="/florist-phone-v2-680.webp" srcset="/florist-phone-v2-340.webp 340w, /florist-phone-v2-680.webp 680w" sizes="(min-width: 900px) 340px, 70vw" width="340" height="584" alt="A wedding florist’s website I built, on a phone" fetchpriority="high"'
@@ -313,13 +335,13 @@ def websites(sac=False):
     desc = ("Website design for owner-run businesses in Sacramento, Folsom and Placer County. I build your site first. You pay only if you want it live." if sac
             else "Website design for owner-run businesses in Roseville, Rocklin, Folsom and the Sacramento area, north to Redding. I build your site first. You pay only if you want it live.")
     h = head(title, desc, "websites-sacramento" if sac else "websites", "websites", "websites-sacramento" if sac else "websites", "Sacramento" if sac else "")
-    h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")])
+    h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")], cta=(START_LABEL, START_HREF))
     h += f'''<section class="hero"><div class="wrap">
 <div>
 <h1><span class="eyebrow" data-topic>Website design in {town}</span>I build your website first.<br>You pay when <span class="nb">you like it.</span></h1>
 <p class="pain">Customers look you up, then call your competitor?</p>
 <p class="lede">{near(first, sac)} I design your site and write every word on it. You click through the real thing on your phone before you decide. If you pass, you owe nothing. If you say go, it’s live in about 10 days.</p>
-<div class="hero-acts"><a class="btn" href="#book">Book a free call</a></div>
+<div class="hero-acts"><a class="btn" href="{START_HREF}">{START_LABEL}</a></div>
 <p class="offer"><b>$0</b> until you’ve clicked through your finished site.</p>
 <figure class="pull"><q>{e(pull)}</q><small>{e(LARAYE["name"])}, {e(LARAYE_ATTRIBUTION)} Review on Thumbtack.</small></figure>
 </div>
@@ -330,15 +352,17 @@ def websites(sac=False):
 {RISK}
 </div></section>
 '''
-    h += book("Pick a time. I start on your site after we talk.", e(cal_body), form=True)
+    h += start_block()
+    h += book("Complicated build? Let’s talk on Zoom instead.", e(cal_body))
     h += f'''<section class="sec sec-s" id="sites" aria-labelledby="sites-h"><div class="wrap">
 <h2 id="sites-h">Open a site I built.</h2>
 <p class="sub">Website design for contractors, trades and other owner-run local businesses. Every site is built to get you the call or the quote request, even while you’re on a job.</p>
-<div class="sites">
+<div class="sites sites-3">
 <article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
 <article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
+<article class="site"><img class="shot"{S("data-storm-dim")} src="/work-engine-800.webp" srcset="/work-engine-800.webp 800w, /work-engine-1600.webp 1600w" sizes="(min-width: 1000px) 350px, (min-width: 760px) 540px, 92vw" width="800" height="500" alt="The small engine repair site" loading="lazy" decoding="async"><div class="body"><h3>Small engine repair, Napa.</h3><button class="btn btn-ink btn-sm" type="button" data-site="engine" data-src="/preview/small-displacement/" data-label="Small engine repair, Napa">Open the site</button><p class="site-q"><span class="site-fact">Live four days after our first call.</span></p></div></article>
 </div>
-<p style="margin:22px 0 0"><a class="btn" href="#book">Book a free call</a></p>
+<p style="margin:22px 0 0"><a class="btn" href="{START_HREF}">{START_LABEL}</a></p>
 </div></section>
 '''
     h += who(" I’ve spent eight years in sales and marketing, so your site gets built by someone who knows what a customer asks before they call. " + GROWTH_CLAIM + " I live in Roseville with my wife and our son. I build every site myself, and when you text, I’m the one who answers.")
@@ -355,9 +379,9 @@ def websites(sac=False):
         ("How long does website design take?", "About 10 days from your go to live."),
         ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect on the call."),
     ], "Website design questions.")
-    h += close("I build it. You pay when you like it.", "Book a free call")
-    h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))], stick_note="$0 until you like your site")
-    h += viewer() + rev_templates("Book a free call") + end()
+    h += close("I build it. You pay when you like it.", START_LABEL, href=START_HREF, label=START_LABEL)
+    h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))], stick_note="$0 until you like your site", stick=(START_LABEL, START_HREF))
+    h += viewer() + rev_templates(START_LABEL, START_HREF, engine=True) + end()
     write("websites-sacramento" if sac else "websites", h)
 
 # ---------- 2. Ads + growth ----------
