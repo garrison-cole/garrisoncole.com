@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261216c"                        # cache tag for b/site.css and b/lp2.js
+V = "20261219a"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -174,13 +174,28 @@ def header(nav=False, home_href=None, jump=None):
 <main id="start">
 '''
 
-def book(h, body, kicker="", arc=True):
+# The short form under the calendar (Dec 19 2026). Websites pages only. Three boxes, then Garrison texts back.
+# It posts to the same Formspree form the booked-call note uses. Without script it still sends, through the form's own action.
+START_FORM = '''<div class="wrap"><form class="start" id="start-form" action="https://formspree.io/f/mrppnbab" method="post" aria-labelledby="start-h">
+<div class="start-say"><h3 id="start-h">Rather not hop on a call?</h3><p>Send me your business and I’ll start your site.</p></div>
+<div class="start-fields">
+<label><span>First name</span><input type="text" name="first" autocomplete="given-name" maxlength="30" required></label>
+<label><span>Business name or current website</span><input type="text" name="business" autocomplete="organization" maxlength="80" required></label>
+<label><span>Cell number</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="Start my site (short form, websites page)">
+</div>
+<div class="start-foot"><button class="btn" type="submit">Start my site</button><p class="start-note">I text you back the same day, 7am to 7pm.</p></div>
+<p class="start-out" id="start-out" role="alert" hidden>That didn’t send. <a href="sms:+17606444559" data-sms>Text me at 760-644-4559</a> and I’ll take it from there.</p>
+</form></div>
+'''
+def book(h, body, kicker="", arc=True, form=False):
     CALARC = S("data-storm-arc") if arc else ""
     k = f'<span class="tag">{e(kicker)}</span>' if kicker else ""
     return f'''<section class="sec" id="book" aria-labelledby="book-h"><div class="wrap book-grid">
 <div>{k}<h2 id="book-h">{e(h)}</h2><p class="sub">{body}</p><p class="bring">If someone else helps you decide, bring them.</p></div>
 <div class="cal-box"{CALARC}><div id="cal-inline"></div><div class="cal-fallback"><p class="sub">The calendar didn’t load.</p><a class="btn" href="https://cal.com/garrison-cole/call">Pick a time on Cal.com</a></div></div>
-</div></section>
+</div>{START_FORM if form else ""}</section>
 '''
 
 def who(text):
@@ -315,7 +330,7 @@ def websites(sac=False):
 {RISK}
 </div></section>
 '''
-    h += book("Pick a time. I start on your site after we talk.", e(cal_body))
+    h += book("Pick a time. I start on your site after we talk.", e(cal_body), form=True)
     h += f'''<section class="sec sec-s" id="sites" aria-labelledby="sites-h"><div class="wrap">
 <h2 id="sites-h">Open a site I built.</h2>
 <p class="sub">Website design for contractors, trades and other owner-run local businesses. Every site is built to get you the call or the quote request, even while you’re on a job.</p>

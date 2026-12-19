@@ -182,6 +182,7 @@ function selfTest() {
   const t = [
     ["cleanName strips tags", cleanName("  <b>Acme</b>   Fence ") === "bAcme/b Fence"],
     ["money", money(120000) === "$120,000"],
+    ["phoneDigits", phoneDigits("(916) 555-0134") === "9165550134" && phoneDigits("+1 916 555 0134") === "9165550134" && phoneDigits("555-0134").length === 7],
     ["smsHref encodes", smsHref("A&B Fence", "websites").includes("A%26B%20Fence")],
     ["smsHref says the page", decodeURIComponent(smsHref("", "growth")).includes("complimentary audit") && decodeURIComponent(smsHref("", "coach")).includes("business coaching") && decodeURIComponent(smsHref("", "home")).includes("a question")],
     ["kwPlace", kwPlace("website design el dorado hills") === "El Dorado Hills" && kwPlace("website design elk grove") === "Elk Grove" && kwPlace("web design rancho cordova") === "Rancho Cordova" && kwPlace("web designer near me") === ""],
@@ -331,6 +332,47 @@ function onBooked(data) {
   }, store.get("gc-utm") || {})).catch(() => {});
 }
 
+/* ---------- Websites: the short form under the calendar ---------- */
+/* Ten digits or it isn't a number he can text. A leading 1 comes off. */
+function phoneDigits(s) {
+  return String(s == null ? "" : s).replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+}
+function initStart() {
+  const form = $("#start-form"); if (!form) return;
+  const f = form.elements, btn = $("button[type=submit]", form), out = $("#start-out");
+  let began = false, busy = false;
+  form.addEventListener("focusin", () => { if (!began) { began = true; track("form_start"); } });
+  f.phone.addEventListener("input", () => f.phone.setCustomValidity(""));
+  form.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    if (busy || f._gotcha.value) return;
+    f.phone.setCustomValidity(phoneDigits(f.phone.value).length === 10 ? "" : "Add your 10-digit cell number so I can text you back.");
+    if (!form.reportValidity()) return;
+    const first = cleanName(f.first.value, 30), business = cleanName(f.business.value, 80), phone = phoneDigits(f.phone.value);
+    busy = true; btn.disabled = true; btn.textContent = "Sending";
+    out.hidden = true;
+    postLead(Object.assign({
+      _subject: "Start my site: " + business + " (short form, " + LP_TAG + " page)",
+      first, business, phone, wants: "Sent the short form under the calendar. Text them back.", page: LP_TAG
+    }, store.get("gc-utm") || {})).then((r) => {
+      if (!r.ok) throw new Error("form " + r.status);
+      track("form_sent");
+      if (!store.get("gc-form-sent")) { store.set("gc-form-sent", 1); leadConversion(); }
+      const done = document.createElement("p"), note = document.createElement("small");
+      done.className = "start-done"; done.setAttribute("role", "status"); done.tabIndex = -1;
+      done.textContent = "Got it" + (first ? ", " + first : "") + ". Watch for a text from " + LP.PHONE_SHOWN + ".";
+      note.textContent = "I answer texts 7am to 7pm, every day.";
+      done.appendChild(note);
+      $$(".start-say, .start-fields, .start-foot, #start-out", form).forEach((el) => el.remove());
+      form.removeAttribute("aria-labelledby");
+      form.appendChild(done); done.focus({ preventScroll: true });
+    }).catch(() => {
+      busy = false; btn.disabled = false; btn.textContent = "Start my site";
+      out.hidden = false; track("form_failed");
+    });
+  });
+}
+
 /* ---------- Websites and home: open a site I built ---------- */
 function initViewer() {
   const dlg = $("#viewer"); if (!dlg) return;
@@ -478,7 +520,7 @@ function initDoors() {
   const page = PAGE === "home" ? "other" : PAGE;
   $$("a[data-sms]").forEach((a) => { a.href = smsHref("", page); });
   startCalendar();
-  initViewer(); initBoard(); initCheck(); initMonth(); initDoors();
+  initStart(); initViewer(); initBoard(); initCheck(); initMonth(); initDoors();
   /* Phone bottom bar steps aside while the calendar is on screen. */
   let queued = false;
   const check = () => {
