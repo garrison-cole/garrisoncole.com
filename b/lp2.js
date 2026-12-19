@@ -372,20 +372,24 @@ function initStart() {
   if (!more) return;
   const m = more.elements, mbtn = $("button[type=submit]", more), mout = $("#more-out"), thanks = $("#more-done");
   const picked = (name) => { const c = $("input[name=" + name + "]:checked", more); return c ? c.value : ""; };
+  const all = (name) => $$("input[name=" + name + "]:checked", more).map((c) => c.value).join(", ");
+  const what = $("#mk-what");
+  more.addEventListener("change", (ev) => { if (ev.target.name === "marketing") what.hidden = picked("marketing") !== "Yes"; });
   const finish = () => { more.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true }); };
   more.addEventListener("submit", (ev) => {
     ev.preventDefault();
     if (busy || !lead) return;
-    const a = { more_of: picked("more_of"), jobs: cleanName(m.jobs.value, 120), photos: picked("photos"), town: cleanName(m.town.value, 60) };
-    if (!a.more_of && !a.jobs && !a.photos && !a.town) return finish();
+    const yes = picked("marketing") === "Yes";
+    const a = { vision: cleanName(m.vision.value, 600), marketing_help: picked("marketing"), marketing_what: yes ? all("marketing_what") : "", photos: picked("photos"), town: cleanName(m.town.value, 60) };
+    if (!a.vision && !a.marketing_help && !a.photos && !a.town) return finish();
     busy = true; mbtn.disabled = true; mbtn.textContent = "Sending";
     mout.hidden = true;
     postLead(Object.assign({
-      _subject: "More from " + lead.business + " (answers to the four questions)",
+      _subject: "More from " + lead.business + (yes ? " (wants marketing help)" : " (answers to the four questions)"),
       first: lead.first, business: lead.business, phone: lead.phone, page: LP_TAG
     }, a)).then((r) => {
       if (!r.ok) throw new Error("form " + r.status);
-      busy = false; track("form_more_sent"); finish();
+      busy = false; track("form_more_sent"); if (yes) track("form_wants_marketing"); finish();
     }).catch(() => {
       busy = false; mbtn.disabled = false; mbtn.textContent = "Send these too";
       mout.hidden = false; track("form_failed");

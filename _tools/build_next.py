@@ -18,7 +18,7 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261219b"                        # cache tag for b/site.css and b/lp2.js
+V = "20261219c"                        # cache tag for b/site.css and b/lp2.js
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -180,8 +180,8 @@ def header(nav=False, home_href=None, jump=None, cta=("Book a call", "#book")):
 START_HREF = "#start-site"
 START_LABEL = "Start my site"
 def start_block():
-    def opts(name, labels):
-        return "".join(f'<label class="opt"><input type="radio" name="{name}" value="{e(l)}"><span>{e(l)}</span></label>' for l in labels)
+    def opts(name, labels, kind="radio"):
+        return "".join(f'<label class="opt"><input type="{kind}" name="{name}" value="{e(l)}"><span>{e(l)}</span></label>' for l in labels)
     return f'''<section class="sec" id="start-site" aria-labelledby="start-h"><div class="wrap book-grid start-grid">
 <div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="sub">I text you back the same day. You pay nothing until you like your finished site.</p></div>
 <div class="start">
@@ -199,8 +199,9 @@ def start_block():
 <form id="more-form" aria-labelledby="more-h" hidden>
 <p class="start-done" id="start-done" tabindex="-1">Got it<span id="start-first"></span>. Watch for a text from 760-644-4559.</p>
 <h3 id="more-h">Four quick ones so I can start sooner.</h3>
-<fieldset><legend>What should the site get you more of?</legend><div class="opts">{opts("more_of", ["Calls", "Quote requests", "Online bookings", "Bigger jobs"])}</div></fieldset>
-<label><span>Which jobs do you want more of?</span><input type="text" name="jobs" maxlength="120"></label>
+<label><span>What do you picture for your site?</span><textarea name="vision" rows="3" maxlength="600" aria-describedby="vision-hint"></textarea><small id="vision-hint">Paste a site or two you like the look of.</small></label>
+<fieldset><legend>Are you also looking for marketing help?</legend><p class="start-hint">Like SEO, showing up in AI answers, or ads on Google, Meta and ChatGPT.</p><div class="opts">{opts("marketing", ["Yes", "No"])}</div></fieldset>
+<fieldset id="mk-what" hidden><legend>Which ones? Tap any that fit.</legend><div class="opts">{opts("marketing_what", ["Showing up higher on Google (SEO)", "Showing up in ChatGPT and AI answers", "Google ads", "Facebook and Instagram ads", "ChatGPT ads", "Not sure yet"], "checkbox")}</div></fieldset>
 <fieldset><legend>Got photos of your real work?</legend><div class="opts">{opts("photos", ["Plenty", "A few", "Not yet"])}</div></fieldset>
 <label><span>What town are you in?</span><input type="text" name="town" autocomplete="address-level2" maxlength="60"></label>
 <div class="start-foot"><button class="btn" type="submit">Send these too</button><p class="start-note">Optional. I already have your number.</p></div>
@@ -313,8 +314,8 @@ def write(name, text):
 
 # ---------- 1. Websites ----------
 WEB_QA = [
-    ("What does it cost?", "One flat price. You hear it on the call, before I start. If you want hosting and updates handled after launch, that’s a flat monthly."),
-    ("How much of my time does it take?", "One 30-minute call, then a few texts while I build. I write the words."),
+    ("What does it cost?", "One flat price. You hear it before I start, and you pay nothing until you like your finished site. If you want hosting and updates handled after launch, that’s a flat monthly."),
+    ("How much of my time does it take?", "A few texts while I build, and a short call if your build needs one. I write the words."),
     ("Who do I call when something needs changing?", "Me. Same number, same person."),
 ]
 def site_said(r, line):
@@ -377,7 +378,7 @@ def websites(sac=False):
         ("Do you do a website redesign if I already have a site?", "Yes. Most of my work is a website redesign. You compare the two side by side, and nothing changes until you say go."),
         ("Do you build on WordPress?", "No. I build every site by hand, so it loads fast and there are no plugins to update or break. If your site is on WordPress now, I rebuild it and you compare the two side by side."),
         ("How long does website design take?", "About 10 days from your go to live."),
-        ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect on the call."),
+        ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect before I start."),
     ], "Website design questions.")
     h += close("I build it. You pay when you like it.", START_LABEL, href=START_HREF, label=START_LABEL)
     h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))], stick_note="$0 until you like your site", stick=(START_LABEL, START_HREF))
