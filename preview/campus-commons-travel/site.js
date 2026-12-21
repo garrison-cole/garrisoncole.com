@@ -65,6 +65,10 @@
     var texts = $$(textSel).filter(function (el) { return !skip(el) && !el.closest('.tile') && !el.closest('.rv'); });
     var imgs = $$('.tile img, .cct-journey img, .cct-split img, .cct-fig img, section img[style*="height: 560px"], section img[style*="height: 480px"], .cct-contact .photo img, #contact img').filter(function (el) { return !skip(el); });
     var rules = $$('.rule, .cct-rule');
+    /* anything already on screen at load shows at once: hiding it would delay the first paint */
+    var fold = (window.innerHeight || 800) * 0.92;
+    var below = function (el) { return el.getBoundingClientRect().top > fold; };
+    texts = texts.filter(below); imgs = imgs.filter(below); rules = rules.filter(below);
     texts.forEach(function (el) {
       el.classList.add('rv');
       var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('rv'); });
