@@ -147,3 +147,163 @@
 .cct-foot .reach,.foot-reach{gap:0 !important}
 .cct-foot .base a,.foot-privacy{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;margin:-12px -8px}
 }
+
+/* =====================================================================
+   Luxury layer (Dec 20 2026): page transitions, reveals, hero slideshow,
+   seal curtain, journey route, concierge request, keepsake ticket
+   ===================================================================== */
+
+/* Soft cross-fade between pages (Chrome, Edge, Safari 18.2+) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:cct-vt-out .42s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:cct-vt-in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cct-vt-out{to{opacity:0}}
+@keyframes cct-vt-in{from{opacity:0}}
+::selection{background:#f89702;color:#022d14}
+
+/* Reveal on scroll (added by site.js only when motion is allowed) */
+html.js-rv .rv{opacity:0;transform:translateY(26px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+html.js-rv .rv.in{opacity:1;transform:none}
+html.js-rv img.uv{clip-path:inset(14% 0 0 0);transform:scale(1.1);transition:clip-path 1.7s cubic-bezier(.2,.7,.1,1),transform 2.4s cubic-bezier(.2,.7,.1,1),opacity 1.2s ease;opacity:.001}
+html.js-rv img.uv.in{clip-path:inset(0 0 0 0);transform:scale(1);opacity:1}
+html.js-rv .tile:hover img.uv.in,html.js-rv .cct-journey:hover img.uv.in{transform:scale(1.045);transition:transform 2.4s cubic-bezier(.2,.7,.1,1)}
+html.js-rv .rule span,html.js-rv .cct-rule span{transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.7,.2,1) .2s}
+html.js-rv .rule span:first-child,html.js-rv .cct-rule span:first-child{transform-origin:right}
+html.js-rv .rule span:last-child,html.js-rv .cct-rule span:last-child{transform-origin:left}
+html.js-rv .rule.in span,html.js-rv .cct-rule.in span{transform:scaleX(1)}
+
+/* Buttons and links: slow, quiet hovers */
+.cct-btn,.cct-btn-line,.route-cta,.cg-next{transition:background-color .5s ease,color .5s ease,border-color .5s ease,letter-spacing .6s ease}
+.cct-btn:hover{background:#011a0b}
+.cct-btn.light:hover{background:#f7f0e1}
+.cct-btn-line:hover,.home-plan:hover{background:rgba(248,151,2,.14)}
+.cct-link,.u,.route-cta{transition:text-underline-offset .5s ease,color .4s ease}
+.cct-link:hover,.u:hover{text-underline-offset:11px}
+
+/* Seal curtain: first visit to Home in a session, about 1.6 seconds */
+.cct-curtain{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 45%,#0b4423 0%,#022d14 55%,#011a0b 100%);pointer-events:none;animation:cct-curtain-out .9s cubic-bezier(.6,0,.2,1) 1.25s both}
+.cct-curtain img{width:120px;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));animation:cct-seal-in 1.1s cubic-bezier(.2,.7,.2,1) .1s both}
+@keyframes cct-seal-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+@keyframes cct-curtain-out{to{opacity:0;visibility:hidden}}
+html.no-curtain .cct-curtain{display:none}
+
+/* Hero slideshow (Home) */
+.hero-slides{position:absolute;inset:0;z-index:0;overflow:hidden;background:#022d14}
+.hero-slides .hs{position:absolute;inset:0;opacity:0;transition:opacity 1.9s cubic-bezier(.4,0,.2,1)}
+.hero-slides .hs.is-on{opacity:1}
+.hero-slides .hs.is-out{opacity:0}
+.hero-slides .hs.is-on.is-out{z-index:0}
+.hero-slides .hs.is-on:not(.is-out){z-index:1}
+.hero-slides picture,.hero-slides img{position:absolute;inset:0;width:100%;height:100%}
+.hero-slides img{object-fit:cover;transform:scale(1.02);will-change:transform}
+.hero-slides .hs.is-on img{animation:cct-drift 9s linear both}
+.hero-slides.still .hs img{animation-play-state:paused}
+@keyframes cct-drift{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.hero-slides .hs-seal{background:radial-gradient(90% 80% at 72% 42%,#0b4423 0%,#022d14 55%,#011a0b 100%)}
+.hero-slides .hs-seal img{position:static;inset:auto;width:auto;height:auto;transform:none;animation:none}
+.hs-seal-in{position:absolute;right:11%;top:22%;display:flex;flex-direction:column;align-items:center;gap:22px}
+.hs-seal-mark{width:150px !important;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.hs-seal-word{width:300px !important}
+.hero-slides .hs-seal.is-on .hs-seal-in{animation:cct-seal-in 1.6s cubic-bezier(.2,.7,.2,1) .4s both}
+@media (max-width:700px){.hs-seal-in{right:auto;left:50%;top:17%;transform:translateX(-50%);gap:14px}.hero-slides .hs-seal.is-on .hs-seal-in{animation:none}.hs-seal-mark{width:96px !important}.hs-seal-word{width:200px !important}}
+@media (prefers-reduced-motion:reduce){.hero-slides .hs{transition:none}.hero-slides .hs.is-on img{animation:none}.cct-curtain{display:none}}
+
+/* Your journey with Rob (Home) */
+.route{position:relative;background:#022d14;color:#fff;overflow:hidden}
+.route::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 85% 0%,rgba(248,151,2,.10),rgba(248,151,2,0) 70%);pointer-events:none}
+.route-in{position:relative;max-width:1320px;margin:0 auto;padding:120px 5% 110px;display:flex;flex-direction:column;gap:56px}
+.route-head{display:flex;flex-direction:column;gap:14px}
+.route-label{margin:0;font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#f89702}
+.route h2{margin:0;max-width:16ch;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(38px,4.4vw,64px);line-height:1.04}
+.route h2 em{font-style:italic;font-weight:400}
+.route-map{position:relative}
+.route-svg{display:block;width:100%;height:160px;overflow:visible}
+.route-track{fill:none;stroke:rgba(247,240,225,.22);stroke-width:1.4;stroke-dasharray:2 9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.route-draw{fill:none;stroke:#f89702;stroke-width:1.6}
+.route-plane{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;fill:#f7f0e1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4));transform-origin:50% 50%;will-change:transform}
+.route-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px}
+.route-stops li{position:relative;display:flex;flex-direction:column;gap:10px;padding-top:26px}
+.route-dot{position:absolute;width:11px;height:11px;left:calc(50% - 6px);background:#022d14;border:1px solid rgba(247,240,225,.55);transform:rotate(45deg);transition:background-color .8s ease,border-color .8s ease,box-shadow .8s ease}
+.route-stops li:nth-child(1) .route-dot{top:-56px}.route-stops li:nth-child(2) .route-dot{top:-116px}.route-stops li:nth-child(3) .route-dot{top:-56px}.route-stops li:nth-child(4) .route-dot{top:-116px}
+.route-stops li.lit .route-dot{background:#f89702;border-color:#f89702;box-shadow:0 0 0 7px rgba(248,151,2,.16)}
+.route-num{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;color:#f89702}
+.route-stops h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;line-height:1.1}
+.route-stops p{margin:0;color:#d8e0d6;font-size:16px;line-height:1.6}
+.route-foot{display:flex}
+.route-cta{display:inline-flex;align-items:center;min-height:54px;padding:0 34px;background:#fff;color:#022d14 !important;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.route-cta:hover{background:#f7f0e1}
+@media (max-width:900px){
+.route-in{padding:84px 7% 84px;gap:40px}
+.route-svg,.route-plane{display:none}
+.route-stops{grid-template-columns:1fr;gap:34px;padding-left:34px;position:relative}
+.route-stops::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:rgba(247,240,225,.22)}
+.route-stops::after{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:#f89702;transform-origin:top;transform:scaleY(var(--p,0))}
+.route-stops li{padding-top:0}
+.route-stops li .route-dot{top:6px !important;left:-34px;z-index:1}
+}
+
+/* Concierge journey request (Contact) */
+.cct-concierge{gap:26px}
+.cg-top{display:flex;align-items:center;gap:16px}
+.cg-count{margin:0;flex:none;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#f89702}
+.cg-path{position:relative;flex:1;height:22px}
+.cg-path::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(247,240,225,.3)}
+.cg-path i{position:absolute;left:0;top:50%;height:1px;width:calc(var(--p,0) * 100%);background:#f89702;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.cg-path svg{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:22px;height:22px;margin:-11px 0 0 -11px;fill:#f7f0e1;transform:rotate(90deg);transition:left .9s cubic-bezier(.2,.7,.2,1)}
+.cg-step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:16px}
+.cg-step legend{padding:0;margin:0 0 6px;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(32px,3.2vw,46px);font-weight:500;line-height:1.08;color:#fff}
+.cg-step .hint{margin:-6px 0 4px;color:#cdd6cb;font-size:16px}
+html.js .cg-step{display:none}
+html.js .cg-step.is-on{display:flex;animation:cg-in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cg-in{from{opacity:0;transform:translateX(24px)}}
+.cg-chips{display:flex;flex-wrap:wrap;gap:10px}
+.cg-chip{position:relative}
+.cg-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.cg-chip span,.cg-fill{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid rgba(247,240,225,.45);color:#fff;background:transparent;font:inherit;font-size:15px;letter-spacing:.02em;cursor:pointer;transition:background-color .4s ease,border-color .4s ease,color .4s ease}
+.cg-chip span:hover,.cg-fill:hover{border-color:#f89702}
+.cg-chip input:checked + span{background:#f7f0e1;border-color:#f7f0e1;color:#022d14}
+.cg-chip input:focus-visible + span{outline:3px solid #f89702;outline-offset:3px}
+.cg-nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.cg-back{min-height:44px;padding:0;border:0;background:none;color:#e2e7de;font:inherit;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(248,151,2,.7);text-underline-offset:7px}
+.cg-back[hidden]{display:none}
+html:not(.js) .cg-top,html:not(.js) .cg-back,html:not(.js) .cg-next{display:none}
+html.js .cg-send{display:none}
+html.js .cg-send.show{display:inline-flex}
+.cg-err{margin:0;color:#ffd49a;font-size:15px}
+
+/* Keepsake ticket */
+.cg-done{display:flex;flex-direction:column;gap:22px;max-width:620px;animation:cg-in .9s cubic-bezier(.2,.7,.2,1) both}
+.cg-ticket{display:flex;background:#f7f0e1;color:#022d14;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.cg-ticket .main{flex:1;min-width:0;padding:26px 26px 22px;display:flex;flex-direction:column;gap:18px}
+.cg-ticket .stub{flex:0 0 132px;padding:26px 18px;border-left:2px dashed rgba(2,45,20,.28);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;text-align:center}
+.cg-ticket .brand-row{display:flex;align-items:center;gap:12px}
+.cg-ticket .brand-row img{width:40px;height:40px}
+.cg-ticket .brand-row b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:500;line-height:1}
+.cg-ticket .brand-row small{display:block;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#a86400;margin-top:4px}
+.cg-ticket dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.cg-ticket dt{font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#5b6a5f}
+.cg-ticket dd{margin:2px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+.cg-ticket dd.wide{grid-column:1/-1}
+.cg-ticket .foot{display:flex;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(2,45,20,.15);font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#5b6a5f}
+.cg-ticket .stub .no{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1.1}
+.cg-ticket .stub .lbl{font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#5b6a5f}
+.cg-ticket .stub img{width:56px;height:56px;opacity:.9}
+@media (max-width:560px){.cg-ticket{flex-direction:column}.cg-ticket .stub{flex:none;flex-direction:row;border-left:0;border-top:2px dashed rgba(2,45,20,.28);padding:16px 22px}.cg-ticket dl{grid-template-columns:1fr}}
+
+/* About: Rob's photo caption and counting facts */
+.cct-fig{flex:1 1 380px;min-width:0;margin:0;display:flex;flex-direction:column;gap:12px}
+.cct-fig img{width:100%;height:clamp(380px,40vw,600px);object-fit:cover;display:block}
+.cct-fig figcaption{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;color:#4b5a50}
+@media (max-width:520px){.route-cta{padding:0 22px;letter-spacing:.12em;font-size:12px}}
+.cct-form .cg-step .hint{text-transform:none;letter-spacing:0;font-weight:400;font-size:16px;color:#cdd6cb}
+.cct-form label.cg-chip{text-transform:none;letter-spacing:.01em;font-weight:400;font-size:15px;color:#fff}
+@media (max-width:700px){
+.hs-seal-in{left:50%;top:44%;right:auto;transform:translate(-50%,-50%)}
+.hs-seal-mark{width:340px !important;opacity:.13;filter:none}
+.hs-seal-word{display:none}
+}
+@media (max-width:700px){
+.hs-seal-in{left:50%;top:44%;right:auto;transform:translate(-50%,-50%)}
+.hs-seal-mark{width:340px !important;opacity:.13;filter:none}
+.hs-seal-word{display:none}
+}

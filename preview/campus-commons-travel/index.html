@@ -15,9 +15,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{if(sessionStorage.getItem("cctIntro"))document.documentElement.classList.add("no-curtain");sessionStorage.setItem("cctIntro","1")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="preload" href="fonts/cormorant-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/v2/hero-antarctica-1600.jpg" media="(min-width: 701px)">
+<link rel="preload" as="image" href="assets/v2/hero-antarctica-ph-720.jpg" media="(max-width: 700px)">
 <style>
 @font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-300.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format("woff2")}
@@ -50,7 +53,8 @@ p,h1,h2,h3,.tile span{text-wrap:balance}
 .u{text-decoration:underline;text-decoration-color:#f89702;text-decoration-thickness:1px;text-underline-offset:7px}
 @media (max-width: 700px){
 .brand{gap:12px}.brand .seal{width:46px}.brand .wordmark{width:176px}
-.hero-scrim{background:linear-gradient(180deg,rgba(1,26,11,.74) 0%,rgba(1,26,11,.34) 20%,rgba(1,26,11,.5) 38%,rgba(1,26,11,.8) 60%,rgba(1,26,11,.94) 100%) !important}
+.hero-scrim{background:linear-gradient(180deg,rgba(1,26,11,.62) 0%,rgba(1,26,11,.08) 17%,rgba(1,26,11,.12) 36%,rgba(1,26,11,.72) 56%,rgba(1,26,11,.93) 100%) !important}
+#top > section:first-of-type{min-height:100svh !important;min-height:max(100svh,700px) !important}
 }
 .tile img,.tile video{transition:transform 1.2s ease}
 .tile:hover img,.tile:hover video{transform:scale(1.04)}
@@ -70,6 +74,7 @@ html{scroll-behavior:auto}
 </style>
 </head>
 <body>
+<div class="cct-curtain" aria-hidden="true"><img src="assets/seal.svg" alt="" width="120" height="120"></div>
 <div class="cct-menu" id="cct-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
 <div class="cct-menu-top"><img src="assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">
@@ -83,8 +88,13 @@ html{scroll-behavior:auto}
 <div id="top" style="font-family: 'Jost', system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: #1c2a21; background: #FFFFFF">
 
 <section style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; min-height: clamp(640px, 60vw, 860px); overflow: hidden; background: #022d14; color: #FFFFFF">
-<picture style="position: absolute; top: 0; left: 0; width: 100%; height: 100%"><source media="(max-width: 700px)" srcset="assets/reel-phone.jpg"><img src="assets/reel.jpg" alt="Sunset over still water and snowy peaks in Antarctica" fetchpriority="high" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></picture>
-<video data-reel="hero" data-desk="assets/reel.mp4" data-phone="assets/reel-phone.mp4" muted loop playsinline autoplay preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div class="hero-slides" aria-hidden="true">
+<div class="hs is-on"><picture><source media="(max-width: 700px)" srcset="assets/v2/hero-antarctica-ph-720.jpg"><img src="assets/v2/hero-antarctica-1600.jpg" alt="" fetchpriority="high" decoding="async"></picture></div>
+<div class="hs"><picture><source media="(max-width: 700px)" data-srcset="assets/v2/hero-island-ph-720.jpg"><img data-src="assets/v2/hero-island-1600.jpg" alt="" decoding="async"></picture></div>
+<div class="hs"><picture><source media="(max-width: 700px)" data-srcset="assets/v2/hero-balloons-ph-900.jpg"><img data-src="assets/v2/hero-balloons-1600.jpg" data-srcset="assets/v2/hero-balloons-1600.jpg 1600w, assets/v2/hero-balloons-2400.jpg 2400w" sizes="100vw" alt="" decoding="async"></picture></div>
+<div class="hs"><picture><source media="(max-width: 700px)" data-srcset="assets/v2/hero-nzprimer-ph-900.jpg"><img data-src="assets/v2/hero-nzprimer-1600.jpg" data-srcset="assets/v2/hero-nzprimer-1600.jpg 1600w, assets/v2/hero-nzprimer-2400.jpg 2400w" sizes="100vw" alt="" decoding="async"></picture></div>
+<div class="hs hs-seal"><div class="hs-seal-in"><img class="hs-seal-mark" src="assets/seal.svg" alt="" width="150" height="150"><img class="hs-seal-word" src="assets/wordmark-ivory.svg" alt="" width="300" height="50"></div></div>
+</div>
 <div class="hero-scrim" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(180deg, rgba(1, 26, 11, 0.72) 0%, rgba(1, 26, 11, 0.18) 24%, rgba(1, 26, 11, 0.18) 40%, rgba(1, 26, 11, 0.74) 70%, rgba(1, 26, 11, 0.92) 100%)"></div>
 
 <header style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 26px 5%">
@@ -109,7 +119,7 @@ html{scroll-behavior:auto}
 <a href="#destinations" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Explore destinations</a>
 </div>
 </div>
-<button type="button" id="reel-toggle" style="min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0; background: rgba(1, 26, 11, 0.55); color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">Pause video</button>
+<button type="button" id="reel-toggle" style="min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0; background: rgba(1, 26, 11, 0.55); color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">Pause</button>
 </div>
 </section>
 
@@ -134,7 +144,7 @@ html{scroll-behavior:auto}
 <div style="display: flex; flex-wrap: wrap; gap: 18px">
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/milford.jpg" alt="Milford Sound, New Zealand" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<img loading="lazy" decoding="async" src="assets/v2/tile-milford-700.jpg" srcset="assets/v2/tile-milford-700.jpg 700w, assets/v2/tile-milford-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="Mitre Peak reflected in the still water of Milford Sound, New Zealand" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">New Zealand</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">Milford Sound</span>
@@ -143,7 +153,7 @@ html{scroll-behavior:auto}
 </a>
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/reef.jpg" alt="The Great Barrier Reef seen from the water" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
+<img loading="lazy" decoding="async" src="assets/v2/tile-reef-700.jpg" srcset="assets/v2/tile-reef-700.jpg 700w, assets/v2/tile-reef-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="Heart Reef and the turquoise coral of the Great Barrier Reef from the air" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">Australia</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">The Great Barrier Reef</span>
@@ -152,8 +162,7 @@ html{scroll-behavior:auto}
 </a>
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/venice.jpg" alt="Water taxis on a canal lined with terracotta houses in Venice" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
-<video data-reel="venice" src="assets/venice.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img loading="lazy" decoding="async" src="assets/v2/tile-venice-700.jpg" srcset="assets/v2/tile-venice-700.jpg 700w, assets/v2/tile-venice-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="The Grand Canal in Venice at golden hour" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">Italy</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">Venice</span>
@@ -162,8 +171,7 @@ html{scroll-behavior:auto}
 </a>
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/fuji.jpg" alt="Mount Fuji above a riverside town" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
-<video data-reel="fuji" src="assets/fuji.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img loading="lazy" decoding="async" src="assets/v2/tile-fuji-700.jpg" srcset="assets/v2/tile-fuji-700.jpg 700w, assets/v2/tile-fuji-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="Mount Fuji glowing in the last light of the day" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">Japan</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">Mount Fuji</span>
@@ -172,8 +180,7 @@ html{scroll-behavior:auto}
 </a>
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/iceland.jpg" alt="A tall waterfall dropping over a mossy cliff in Iceland" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
-<video data-reel="iceland" src="assets/iceland.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img loading="lazy" decoding="async" src="assets/v2/tile-iceland-700.jpg" srcset="assets/v2/tile-iceland-700.jpg 700w, assets/v2/tile-iceland-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="Skógafoss waterfall pouring over a mossy cliff in Iceland" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">Iceland</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">The South Coast</span>
@@ -182,8 +189,7 @@ html{scroll-behavior:auto}
 </a>
 
 <a class="tile" href="#contact" style="position: relative; display: block; flex: 1 1 360px; height: 480px; overflow: hidden; text-decoration: none; color: #FFFFFF; background: #022d14">
-<img loading="lazy" decoding="async" src="assets/island.jpg" alt="A white sand island with thatched villas and a pier over turquoise water" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
-<video data-reel="island" src="assets/island.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img loading="lazy" decoding="async" src="assets/v2/tile-islands-700.jpg" srcset="assets/v2/tile-islands-700.jpg 700w, assets/v2/tile-islands-1200.jpg 1200w" sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 32vw" alt="A private villa over clear turquoise water" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
 <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 24px 26px; background: linear-gradient(0deg, rgba(1, 26, 11, 0.92) 0%, rgba(1, 26, 11, 0.74) 48%, rgba(1, 26, 11, 0) 100%); display: flex; flex-direction: column; gap: 6px">
 <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: #f89702">The South Pacific</span>
 <span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; font-weight: 500; line-height: 1.08">Private islands</span>
@@ -197,8 +203,7 @@ html{scroll-behavior:auto}
 </section>
 
 <section style="position: relative; display: flex; align-items: flex-end; min-height: clamp(480px, 44vw, 640px); overflow: hidden; background: #022d14; color: #FFFFFF">
-<img loading="lazy" decoding="async" src="assets/aurora.jpg" alt="The northern lights glowing over a mountain lake" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover">
-<video data-reel="aurora" src="assets/aurora.mp4" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<img loading="lazy" decoding="async" src="assets/v2/aurora-900.jpg" srcset="assets/v2/aurora-900.jpg 900w, assets/v2/aurora-1600.jpg 1600w, assets/v2/aurora-2400.jpg 2400w" sizes="100vw" alt="The northern lights reflected in a still Arctic lake" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%">
 <div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(1, 26, 11, 0.9) 0%, rgba(1, 26, 11, 0.62) 46%, rgba(1, 26, 11, 0.1) 100%)"></div>
 <div style="position: relative; width: 100%; box-sizing: border-box; padding: 180px 5% 72px; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #f7f0e1; text-shadow: 0 1px 12px rgba(1, 26, 11, 0.8)">Northern lights &middot; The Arctic Circle</p>
@@ -232,7 +237,7 @@ html{scroll-behavior:auto}
 
 <section class="pad" style="padding: 0 5% 120px">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 88px">
-<img loading="lazy" decoding="async" src="assets/lodge.jpg" alt="A lodge lounge with floor-to-ceiling windows over a lake and mountains" style="flex: 1.3 1 480px; min-width: 0; width: 100%; height: 560px; object-fit: cover">
+<img loading="lazy" decoding="async" src="assets/v2/stay-900.jpg" srcset="assets/v2/stay-900.jpg 900w, assets/v2/stay-1400.jpg 1400w" sizes="(max-width: 900px) 92vw, 52vw" alt="Tall windows open onto a balcony above a lake and mountains" style="flex: 1.3 1 480px; min-width: 0; width: 100%; height: 560px; object-fit: cover; object-position: center 55%">
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 18px">
 <p class="eyebrow" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #022d14">Where you'll stay</p>
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: clamp(34px, 3.5vw, 50px); line-height: 1.08; color: #022d14">Where you spend the night should be <em style="font-style: italic; font-weight: 400">part of the trip</em>.</h2>
@@ -265,6 +270,30 @@ html{scroll-behavior:auto}
 </div>
 </section>
 
+<!-- DRAFT COPY FOR ROB: the four steps match the draft on About ("How it works with Rob") until he rewrites them. -->
+<section class="route" aria-labelledby="route-h">
+<div class="route-in">
+<div class="route-head">
+<p class="route-label">Your journey with Rob</p>
+<h2 id="route-h">From the first hello to the flight <em>home</em></h2>
+</div>
+<div class="route-map">
+<svg class="route-svg" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+<path class="route-track" d="M 0 92 C 60 110 100 110 150 110 C 260 110 340 50 450 50 C 560 50 640 110 750 110 C 860 110 940 50 1050 50 C 1110 50 1160 58 1200 66"/>
+<path class="route-draw" d="M 0 92 C 60 110 100 110 150 110 C 260 110 340 50 450 50 C 560 50 640 110 750 110 C 860 110 940 50 1050 50 C 1110 50 1160 58 1200 66"/>
+</svg>
+<svg class="route-plane" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.5 15.6v-1.9l-8.6-5.3V3.4c0-.8-.6-1.4-1.4-1.4s-1.4.6-1.4 1.4v5L1.5 13.7v1.9l8.6-2.6v5.2l-2.2 1.6v1.5l3.6-1 3.6 1v-1.5l-2.2-1.6V13z"/></svg>
+<ol class="route-stops">
+<li><span class="route-dot" aria-hidden="true"></span><span class="route-num">One</span><h3>A conversation</h3><p>Sit down with Rob in Sacramento or talk by phone. Tell him where you've been dreaming of and how you like to travel.</p></li>
+<li><span class="route-dot" aria-hidden="true"></span><span class="route-num">Two</span><h3>A plan drawn up for you</h3><p>Rob designs the journey from a blank page and walks you through it until it feels right.</p></li>
+<li><span class="route-dot" aria-hidden="true"></span><span class="route-num">Three</span><h3>Everything arranged</h3><p>Every stay and every transfer is in place before you pack a bag.</p></li>
+<li><span class="route-dot" aria-hidden="true"></span><span class="route-num">Four</span><h3>Rob on call while you're away</h3><p>If plans change on the road, one call reaches the person who planned the trip.</p></li>
+</ol>
+</div>
+<div class="route-foot"><a class="route-cta" href="contact/">Start a conversation with Rob</a></div>
+</div>
+</section>
+
 <section id="journal" class="pad" style="padding: 84px 5%">
 <div style="max-width: 1320px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 60px">
 <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px">
@@ -285,7 +314,7 @@ html{scroll-behavior:auto}
 <section id="contact" style="background: #022d14; color: #FFFFFF">
 <div style="display: flex; flex-wrap: wrap; align-items: stretch">
 <div style="position: relative; flex: 1 1 420px; min-width: 0; min-height: 420px; overflow: hidden">
-<img loading="lazy" decoding="async" src="assets/beach.jpg" alt="A quiet tropical beach at low tide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 70%">
+<img loading="lazy" decoding="async" src="assets/v2/window-800.jpg" srcset="assets/v2/window-800.jpg 800w, assets/v2/window-1200.jpg 1200w" sizes="(max-width: 900px) 100vw, 46vw" alt="The sun setting over a sea of clouds, seen from an airplane window" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
 </div>
 <div style="flex: 1.1 1 460px; box-sizing: border-box; padding: 96px 5%; display: flex; flex-direction: column; gap: 30px">
 <div style="display: flex; flex-direction: column; gap: 14px">
@@ -352,43 +381,42 @@ html{scroll-behavior:auto}
 
 </div>
 <script>
+/* Hero: Rob's photos fade one into the next, then his seal, then it starts again. */
 (function () {
-var hero = document.querySelector('video[data-reel="hero"]');
-var small = false; try { small = window.matchMedia('(max-width: 700px)').matches; } catch (e) {}
-if (hero) hero.poster = small ? 'assets/reel-phone.jpg' : 'assets/reel.jpg';
-function startHero() {
-if (!hero || hero.getAttribute('src')) return;
-hero.preload = 'auto'; hero.src = small ? hero.getAttribute('data-phone') : hero.getAttribute('data-desk');
-if (hero.__vis !== false) sync(hero);
-}
-if (document.readyState === 'complete') setTimeout(startHero, 200); else window.addEventListener('load', function () { setTimeout(startHero, 200); });
-var vids = Array.prototype.slice.call(document.querySelectorAll('video[data-reel]'));
+var box = document.querySelector('.hero-slides');
+if (!box) return;
+var slides = Array.prototype.slice.call(box.querySelectorAll('.hs'));
 var btn = document.getElementById('reel-toggle');
-var reduce = false;
-try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-var paused = reduce;
-function sync(v) {
-try {
-if (paused || v.__vis === false) { v.pause(); }
-else if (v.getAttribute('src')) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-} catch (e) {}
-}
-function label() { if (btn) btn.textContent = paused ? 'Play video' : 'Pause video'; }
-var io = null;
-if (typeof IntersectionObserver === 'function') {
-io = new IntersectionObserver(function (entries) {
-entries.forEach(function (en) { en.target.__vis = en.isIntersecting; sync(en.target); });
-}, { threshold: 0.1 });
-}
-vids.forEach(function (v) {
-v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
-if (io) { v.__vis = false; io.observe(v); } else { v.__vis = true; sync(v); }
+var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var i = 0, timer = null, paused = reduce, visible = true, loaded = false;
+function load() {
+if (loaded) return; loaded = true;
+slides.forEach(function (sl) {
+Array.prototype.forEach.call(sl.querySelectorAll('[data-srcset]'), function (el) { el.setAttribute('srcset', el.getAttribute('data-srcset')); el.removeAttribute('data-srcset'); });
+Array.prototype.forEach.call(sl.querySelectorAll('img[data-src]'), function (el) { el.setAttribute('src', el.getAttribute('data-src')); el.removeAttribute('data-src'); });
 });
-if (btn) btn.addEventListener('click', function () { paused = !paused; label(); vids.forEach(sync); });
+}
+function hold(sl) { return sl.classList.contains('hs-seal') ? 4200 : 6200; }
+function next() {
+var cur = slides[i]; i = (i + 1) % slides.length; var nx = slides[i];
+nx.classList.remove('is-out'); void nx.offsetWidth;
+nx.classList.add('is-on'); cur.classList.add('is-out');
+setTimeout(function () { cur.classList.remove('is-on', 'is-out'); }, 2000);
+schedule();
+}
+function schedule() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, hold(slides[i])); }
+function label() { if (btn) { btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused ? 'true' : 'false'); } }
+function start() { load(); box.classList.toggle('still', paused); schedule(); }
+if (document.readyState === 'complete') setTimeout(start, 400); else window.addEventListener('load', function () { setTimeout(start, 400); });
+if (btn) btn.addEventListener('click', function () { paused = !paused; box.classList.toggle('still', paused); label(); if (!paused) load(); schedule(); });
+if (typeof IntersectionObserver === 'function') {
+new IntersectionObserver(function (en) { visible = en[0].isIntersecting; box.classList.toggle('still', paused || !visible); schedule(); }, { threshold: 0.05 }).observe(box);
+}
+document.addEventListener('visibilitychange', function () { visible = !document.hidden; schedule(); });
 label();
-if (paused) vids.forEach(function (v) { try { v.pause(); } catch (e) {} });
 })();
 </script>
+
 <script src="site.js" defer></script>
 </body>
 </html>
