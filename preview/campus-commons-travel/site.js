@@ -117,17 +117,6 @@
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); tick();
   }
 
-  /* About: count up the facts */
-  $$('.cct-facts .n, [data-count]').forEach(function (el) {
-    var m = el.textContent.match(/^(\d+)(.*)$/); if (!m || reduce || !hasIO) return;
-    var end = +m[1], rest = m[2]; el.textContent = '0' + rest;
-    var o = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return; o.disconnect();
-      var t0 = performance.now(), d = 1600;
-      (function step(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e) + rest; if (k < 1) requestAnimationFrame(step); })(t0);
-    }, { threshold: 0.6 }); o.observe(el);
-  });
-
   /* Concierge journey request (Contact). Preview: sends nothing. */
   var form = document.querySelector('form[data-concierge]');
   if (form) {
