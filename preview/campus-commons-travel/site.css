@@ -255,7 +255,7 @@ html.no-curtain .cct-curtain{display:none}
 .cg-step .hint{margin:-6px 0 4px;color:#cdd6cb;font-size:16px}
 html.js .cg-step{display:none}
 html.js .cg-step.is-on{display:flex;animation:cg-in .8s cubic-bezier(.2,.7,.2,1) both}
-@keyframes cg-in{from{opacity:0;transform:translateX(24px)}}
+@keyframes cg-in{from{opacity:0;transform:translateY(14px)}}
 .cg-chips{display:flex;flex-wrap:wrap;gap:10px}
 .cg-chip{position:relative}
 .cg-chip input{position:absolute;opacity:0;width:1px;height:1px}
