@@ -329,3 +329,11 @@ html.js .cg-send.show{display:inline-flex}
 .faq-item summary:focus-visible{outline:3px solid #f89702;outline-offset:4px}
 .faq-item p{margin:-8px 0 26px;max-width:620px;color:#4b5a50;animation:cg-in .6s cubic-bezier(.2,.7,.2,1) both}
 @media (max-width:700px){.faq-in{padding:84px 7%}}
+
+/* Search build (Dec 20): skip link and image ratios */
+.skip-link{position:absolute;left:14px;top:-80px;z-index:300;padding:12px 18px;background:#fff;color:#022d14 !important;font-family:"Jost",system-ui,sans-serif;font-size:14px;font-weight:500;letter-spacing:.08em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:top .3s ease}
+.skip-link:focus{top:14px}
+:where(img[width][height]){height:auto}
+.cct-byline{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 30px;font-size:14px;letter-spacing:.04em;color:#4b5a50}
+.cct-byline a{color:#022d14}
+.cct-answer{margin:0 0 28px !important;font-size:21px;line-height:1.55;color:#1c2a21 !important}

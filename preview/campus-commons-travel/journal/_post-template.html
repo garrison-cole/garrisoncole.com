@@ -19,12 +19,14 @@
 <link rel="preload" href="../fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/cormorant-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"POST QUESTION","description":"POST SUMMARY","image":"https://www.campuscommonstravel.com/assets/POST-PHOTO.jpg","datePublished":"YYYY-MM-DD","dateModified":"YYYY-MM-DD","author":{"@id":"https://www.campuscommonstravel.com/about/#rob"},"publisher":{"@id":"https://www.campuscommonstravel.com/#agency"},"mainEntityOfPage":"https://www.campuscommonstravel.com/journal/POST-SLUG/"}</script>
 </head>
 <body class="cct">
+<a class="skip-link" href="#content">Skip to content</a>
 <div class="cct-menu" id="cct-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
 <div class="cct-menu-top"><img src="../assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">
-<a href="../" aria-current="page">Home</a>
+<a href="../">Home</a>
 <a href="../journeys/">Journeys</a>
 <a href="../about/">About</a>
 <a href="../contact/">Contact</a>
@@ -42,17 +44,29 @@
 <button type="button" class="cct-menu-btn" aria-expanded="false" aria-controls="cct-menu">Menu</button>
 </nav>
 </header>
-<main>
-<!-- TEMPLATE: copy to journal/<post-slug>/index.html, fix the ../ paths to ../../, fill the parts in capitals. -->
+<main id="content">
+<!-- TEMPLATE: copy to journal/<post-slug>/index.html and change every ../ to ../../. Fill the parts in capitals.
+     Shape every post the same way (answer-first, Dec 20 search build):
+     1. The H1 is the question a traveler would type or ask an AI assistant.
+     2. The first paragraph answers it directly in one or two sentences.
+     3. Then Rob's own first-hand detail under plain H2 headings.
+     4. Keep the byline and the Updated date, and change the date whenever the post changes.
+     5. Facts only from Rob. No prices unless Rob approves them. -->
 <article>
 <div style="position:relative;min-height:clamp(420px,52vw,680px);background:#022d14">
-<img src="../assets/POST-PHOTO.jpg" alt="POST PHOTO DESCRIPTION" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+<img src="../assets/POST-PHOTO.jpg" alt="POST PHOTO DESCRIPTION" width="1600" height="900" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
 </div>
 <div class="pad">
 <div class="cct-prose">
 <p class="cct-label on-light">The journal</p>
-<h1 style="font-size:clamp(44px,5vw,72px);line-height:1.02;color:#022d14;margin:14px 0 28px">POST HEADLINE</h1>
-<p>POST TEXT</p>
+<h1 style="font-size:clamp(44px,5vw,72px);line-height:1.02;color:#022d14;margin:14px 0 18px">POST QUESTION, AS A TRAVELER WOULD ASK IT?</h1>
+<p class="cct-byline"><span>By <a href="../about/">Rob Hill</a>, travel agent in Sacramento</span><span>Updated <time datetime="YYYY-MM-DD">MONTH DAY, YEAR</time></span></p>
+<p class="cct-answer">THE DIRECT ANSWER IN ONE OR TWO SENTENCES.</p>
+<h2>FIRST PLAIN HEADING</h2>
+<p>ROB'S FIRST-HAND DETAIL.</p>
+<h2>SECOND PLAIN HEADING</h2>
+<p>ROB'S FIRST-HAND DETAIL.</p>
+<p>Questions about a trip like this? Call Rob at <a href="tel:+19162221625">(916) 222-1625</a> or <a href="../contact/">send a journey request</a>.</p>
 </div>
 </div>
 </article>
