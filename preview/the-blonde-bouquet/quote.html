@@ -32,6 +32,21 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 .f input[type=checkbox],.f input[type=radio]{width:16px;height:16px;min-height:0;padding:0;margin:0;accent-color:#A3134F;flex:none;border:0}
 .chip{display:inline-flex;align-items:center;gap:10px;padding:11px 16px;border:1px solid #D9C9AE;min-height:44px;box-sizing:border-box;background:#FFFDF9;font-size:14px !important;letter-spacing:0 !important;text-transform:none !important;font-weight:400 !important;color:#1F1B19 !important;cursor:pointer;transition:border-color .3s}
 .chip:hover{border-color:#A3134F}
+/* v4.2: estimate card */
+.v4-est{border:1px solid #D9C9AE;outline:1px solid #EFE4D2;outline-offset:-9px;background:#FFFDF9;padding:34px 34px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.v4-est-k{margin:0;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8A6A3A;font-weight:500}
+.v4-est-total{margin:4px 0 0;font-family:'Bodoni Moda', Didot, Georgia, serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.12;letter-spacing:.01em;color:#1F1B19}
+.v4-est-meta{margin:0;font-size:13px;line-height:1.6;color:#6A605A}
+.v4-est-act{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 28px;margin-top:10px}
+.v4-est-tog{background:none;border:0;border-bottom:1px solid #B8955A;border-radius:0;padding:0 0 6px;margin:0;font:inherit;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#1F1B19;cursor:pointer;min-height:32px;transition:color .3s,border-color .3s}
+@media (hover: hover){.v4-est-tog:hover{color:#A3134F;border-color:#A3134F}}
+.v4-est-list{width:100%;margin-top:18px;border-top:1px solid #E8DCC6;text-align:left}
+.v4-est-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:11px 0;border-bottom:1px solid #F1E8DA;font-size:14px;line-height:1.45;color:#4A413C}
+.v4-est-q{color:#8A6A3A;margin-left:6px;white-space:nowrap}
+.v4-est-p{white-space:nowrap;font-variant-numeric:tabular-nums;color:#1F1B19}
+.v4-est-sum{padding-top:6px}
+.v4-est-sum .v4-est-row{border-bottom:0;padding:7px 0;font-size:13px;color:#6A605A}
+@media (max-width: 640px){.v4-est{padding:28px 20px 22px}.v4-est-row{font-size:13px;gap:14px}}
 .opt{transition:border-color .3s}.opt:hover{border-color:#A3134F !important}
 @keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: no-preference){
@@ -66,8 +81,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <section style="max-width: 1240px; margin: 0 auto; padding: 88px 28px 58px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 64px; align-items: center;">
 <div style="display: flex; flex-direction: column; gap: 28px;">
 <p class="in1" style="margin: 0; font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: #6A605A; font-weight: 500;">Request a Quote</p>
-<h1 class="in2" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5.28vw, 78px); line-height: 0.98; letter-spacing: 0.04em; text-transform: uppercase;">Tell us about <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">your day</em></h1>
-<p class="in3" style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300; max-width: 520px;">La Raye reads every inquiry personally and replies within two business days. If your date is open, we'll set up a consultation to talk through what you're picturing. Prefer email? <a href="mailto:theblondebouquet@gmail.com">theblondebouquet@gmail.com</a></p>
+<h1 class="in2" style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5.28vw, 78px); line-height: 0.98; letter-spacing: 0.04em; text-transform: uppercase;">Start your <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">inquiry</em></h1>
+<p class="in3" style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300; max-width: 520px;">Share a few details about your wedding below. Prefer email? <a href="mailto:theblondebouquet@gmail.com">theblondebouquet@gmail.com</a></p>
 </div>
 <div class="in3" style="border: 1px solid #B8955A; border-radius: 400px 400px 0 0; padding: 12px;">
 <div class="zm" style="border-radius: 400px 400px 0 0;"><img src="assets/al-p058.jpg" alt="Couple sharing a kiss, the bride holding a bright pink and coral bouquet" style="width: 100%; height: 448px; object-fit: cover; display: block;"></div>
@@ -84,11 +99,22 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <form class="f" aria-label="Full wedding or event quote" style="background: #FFFFFF; outline: 1px solid #E2CFB0; outline-offset: -18px; padding: clamp(36px, 5vw, 64px); display: flex; flex-direction: column; gap: 27px;">
 <h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: 29px;">Your <em style="color: {{accent}};">wedding</em></h2>
 <sc-if value="{{hasEst}}" hint-placeholder-val="{{ false }}">
-<div style="border: 1px solid #C9A97A; background: #FFFDF9; padding: 24px 26px; display: flex; flex-direction: column; gap: 10px;">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #6A605A; font-weight: 500;">Your floral estimate is attached</p>
-<p style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 22px; line-height: 1.15;">{{estTotal}}</p>
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A413C; white-space: pre-line;">{{estLines}}</p>
-<a class="tl" href="services.html#estimator" style="align-self: flex-start;">Edit my estimate</a>
+<div class="v4-est">
+<p class="v4-est-k">Your floral estimate</p>
+<p class="v4-est-total">{{estRange}}</p>
+<p class="v4-est-meta">{{estMeta}}</p>
+<div class="v4-est-act">
+<button type="button" class="v4-est-tog" onClick="{{toggleItems}}" aria-expanded="{{showItems}}">{{itemsLabel}}</button>
+<a class="tl" href="services.html#estimator">Edit my estimate</a>
+</div>
+<sc-if value="{{showItems}}" hint-placeholder-val="{{ false }}">
+<div class="v4-est-list">
+<sc-for list="{{estItems}}" as="it" hint-placeholder-count="6"><div class="v4-est-row"><span>{{it.name}}<span class="v4-est-q">{{it.qty}}</span></span><span class="v4-est-p">{{it.price}}</span></div></sc-for>
+<div class="v4-est-sum">
+<sc-for list="{{estSums}}" as="it" hint-placeholder-count="2"><div class="v4-est-row"><span>{{it.name}}</span><span class="v4-est-p">{{it.price}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
 </div>
 </sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 28px 26px;">
@@ -103,7 +129,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <label style="display: flex; flex-direction: column; gap: 6px;">Guest count
 <select><option>Under 50</option><option>50 to 100</option><option>100 to 150</option><option>150 to 200</option><option>200 to 300</option><option>300+</option></select></label>
 <label style="display: flex; flex-direction: column; gap: 6px; grid-column: 1 / -1;">Floral investment *
-<select required=""><option value="">Choose a range</option><option>$8,000 to $12,000</option><option>$12,000 to $20,000</option><option>$20,000 to $30,000</option><option>$30,000 to $50,000</option><option>$50,000+</option><option>I used the estimator (add your number below)</option></select></label>
+<select required=""><option value="">Choose a range</option><option>$10,000 to $12,000</option><option>$12,000 to $20,000</option><option>$20,000 to $30,000</option><option>$30,000 to $50,000</option><option>$50,000+</option><option>I used the estimator (add your number below)</option></select></label>
 </div>
 <fieldset style="margin: 0; padding: 0; border: 0;">
 <legend style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; color: #4A413C; padding: 0; margin-bottom: 14px;">Is your date confirmed?</legend>
@@ -144,7 +170,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <label style="display: flex; flex-direction: column; gap: 6px;">How did you find us?
 <select><option>Instagram</option><option>Google</option><option>Venue referral</option><option>Planner referral</option><option>Friend or past couple</option><option>The Knot or WeddingWire</option><option>Other</option></select></label>
 </div>
-<button type="button" class="btn" onClick="{{submit}}" style="align-self: flex-start; border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; padding: 19px 32px; border-radius: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; min-height: 42px;">Send my inquiry</button>
+<button type="button" class="btn" onClick="{{submit}}" style="align-self: flex-start; border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; padding: 19px 32px; border-radius: 0; font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; min-height: 42px;">{{sendLabel}}</button>
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0; font-size: 14px; line-height: 1.7; color: #7A0E3B;">That didn't go through. Please try once more, or email La Raye at <a href="mailto:theblondebouquet@gmail.com">theblondebouquet@gmail.com</a>.</p></sc-if>
 </form>
 </sc-if>
 
@@ -155,7 +182,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div role="status" style="background: #FFFFFF; outline: 1px solid #E2CFB0; outline-offset: -18px; padding: clamp(40px, 5vw, 72px); display: flex; flex-direction: column; gap: 24px; align-items: center; text-align: center;">
 <img src="assets/tbb-logo-mark.svg" alt="" aria-hidden="true" style="width: auto; height: 79px; display: block;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">Thank you</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 42px); line-height: 1.08;">We have it. Expect a note within <em style="color: {{accent}};">two business days.</em></h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 42px); line-height: 1.08;">Thank you. Your inquiry is <em style="color: {{accent}};">on its way to La Raye.</em></h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A413C; font-weight: 300; max-width: 520px;">In the meantime, follow along on Instagram for recent weddings and what's blooming in the studio this week.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: center;">
 <a class="btn" href="portfolio.html" style="border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; text-decoration: none; padding: 17px 26px; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;">View the gallery</a>
@@ -167,15 +194,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 
 <aside style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 26px;">
-<div style="background: #FFF2C6; color: #1F1B19; padding: 44px 36px; outline: 1px solid rgba(184, 149, 90, 0.6); outline-offset: -12px; display: flex; flex-direction: column; gap: 22px;">
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: 22px;">What happens <em style="color: {{accent}};">next</em></h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; font-size: 14px; line-height: 1.7; font-weight: 300; color: #4A413C;">
-<li style="display: flex; gap: 16px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 16px; color: #A3134F; min-width: 22px;">i.</span><span>La Raye reads your inquiry and replies within two business days.</span></li>
-<li style="display: flex; gap: 16px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 16px; color: #A3134F; min-width: 22px;">ii.</span><span>If your date is open, we schedule your consultation.</span></li>
-<li style="display: flex; gap: 16px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 16px; color: #A3134F; min-width: 22px;">iii.</span><span>Your proposal arrives with sketches and line-item pricing.</span></li>
-</ol>
-</div>
-<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A413C; font-weight: 300;">We take a limited number of weddings each month so every couple has our full attention. Peak season dates (April through October) tend to reserve 9 to 14 months ahead.</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A413C; font-weight: 300;">We take a limited number of weddings each year. Peak season dates (April through October) tend to reserve 9 to 14 months ahead.</p>
 <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #4A413C; font-weight: 300;">Wondering about investment first? <a href="services.html#estimator">Try the estimator.</a></p>
 <div style="border: 1px solid #B8955A; border-radius: 50%; padding: 10px;"><img src="assets/al-p008.jpg" alt="La Raye laughing with a bright poppy and peony bouquet" style="width: 100%; height: 304px; object-fit: cover; object-position: center 30%; display: block; border-radius: 50%;"></div>
 </aside>
@@ -214,7 +233,76 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { form: null, sent: false };
+    this.state = { form: null, sent: false, sending: false, failed: false, showItems: false };
+  }
+  // ===== Inquiry email =====
+  // Paste the Web3Forms access key made for La Raye's inbox here. Empty = preview: nothing is sent.
+  inquiryKey() { return ''; } // Web3Forms form "Blonde Bouquet Inquiries", delivers to garrison@garrisoncole.com (swap for La Raye's key at go-live)
+  collect(form) {
+    const txt = (el) => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+    const field = {};
+    form.querySelectorAll('label').forEach((lb) => {
+      if (lb.classList.contains('chip')) return;
+      const c = lb.querySelector('input,select,textarea'); if (!c) return;
+      const name = txt(lb.cloneNode(true).childNodes[0]).replace(/\s*\*$/, '');
+      field[name] = (c.value || '').trim();
+    });
+    const picks = {};
+    form.querySelectorAll('fieldset').forEach((fs) => {
+      const lg = txt(fs.querySelector('legend'));
+      picks[lg] = [...fs.querySelectorAll('label.chip')].filter((l) => l.querySelector('input').checked).map(txt);
+    });
+    let est = null; try { est = JSON.parse(localStorage.getItem('tbb-estimate') || 'null'); } catch (e) {}
+    const name = field['Your name'] || '';
+    const partner = field["Partner's name"] || '';
+    const couple = partner ? name + ' & ' + partner : name;
+    const dateRaw = field['Wedding date'] || '';
+    let dateNice = dateRaw, year = '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateRaw)) {
+      const d = new Date(dateRaw + 'T12:00:00');
+      year = dateRaw.slice(0, 4);
+      dateNice = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+    const nums = est && est.total ? (String(est.total).match(/\$[\d,]+/g) || []).map((x) => +x.replace(/[$,]/g, '')) : [];
+    const under = nums.length > 0 && Math.max.apply(null, nums) < 10000;
+    const list = (a) => (a && a.length ? a.join(', ') : 'Not chosen');
+    const subject = 'New wedding inquiry' + (year ? ' for ' + year : '') + (couple ? ' · ' + couple : '');
+    // Rows land in the email in exactly this order.
+    const rows = {
+      'ESTIMATE': est && est.total ? est.total + (under ? ' (under your $10,000 minimum)' : '') : 'No estimate attached',
+      'Couple': couple,
+      'Phone': field['Phone'] || '',
+      'Email': field['Email'] || '',
+      'Wedding date': dateNice + (picks['Is your date confirmed?'] && picks['Is your date confirmed?'].length ? ' (' + picks['Is your date confirmed?'][0] + ')' : ''),
+      'Venue and city': field['Venue and city'] || '',
+      'Floral investment': field['Floral investment'] || '',
+      'Type of event': field['Type of event'] || '',
+      'Guest count': field['Guest count'] || '',
+      'What they are picturing': list(picks['What are you picturing?']),
+      'Their look': list(picks['Your aesthetic']),
+      'Estimate details': est && est.total ? est.lines.join('\n') + (est.notes ? '\n' + est.notes : '') : 'None',
+      'In their words': field['Tell us about your day'] || 'Nothing added',
+      'Inspiration link': field['Pinterest or inspiration link'] || 'None',
+      'Planner or coordinator': field['Planner or coordinator'] || 'None',
+      'Found you through': field['How did you find us?'] || ''
+    };
+    return { subject, rows, email: field['Email'] || '', couple };
+  }
+  send(e) {
+    const form = e && e.currentTarget && e.currentTarget.closest ? e.currentTarget.closest('form') : null;
+    if (!form) { this.setState({ sent: true }); return; }
+    if (form.reportValidity && !form.reportValidity()) return;
+    if (this.state.sending) return;
+    const d = this.collect(form);
+    window.__tbbInquiry = d; // for checking the email in a preview
+    const key = this.inquiryKey();
+    if (!key) { this.setState({ sent: true, failed: false }); return; }
+    this.setState({ sending: true, failed: false });
+    const body = Object.assign({ access_key: key, subject: d.subject, from_name: 'The Blonde Bouquet website', replyto: d.email, botcheck: '' }, d.rows);
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+      .then((r) => r.json())
+      .then((j) => { if (j && j.success) this.setState({ sent: true, sending: false }); else throw new Error('not sent'); })
+      .catch(() => this.setState({ sending: false, failed: true }));
   }
   renderVals() {
     const accent = this.props.accent ?? '#A3134F';
@@ -222,6 +310,19 @@ class Component extends DCLogic {
     const sent = this.state.sent;
     let est = null;
     try { est = JSON.parse(localStorage.getItem('tbb-estimate') || 'null'); } catch (e) {}
+    const estItems = [], estSums = [];
+    (est && est.lines ? est.lines : []).forEach((l) => {
+      const k = l.lastIndexOf(': ');
+      const name = k > 0 ? l.slice(0, k) : l, price = k > 0 ? l.slice(k + 2) : '';
+      const q = name.match(/^(.*?)\s*(\u00d7\s*\d+)$/);
+      estItems.push({ name: q ? q[1] : name, qty: q ? q[2] : '', price });
+    });
+    const estPlain = [];
+    (est && est.notes ? est.notes.split('\n') : []).forEach((l) => {
+      const k = l.lastIndexOf(': ');
+      if (k > 0 && /^(Flowers|Design and setup|Floral subtotal|Design & Setup Fee)/.test(l)) estSums.push({ name: l.slice(0, k), price: l.slice(k + 2) });
+      else if (l.trim()) estPlain.push(l.trim().replace(/\.$/, ''));
+    });
     const card = (on) => 'text-align:left;display:flex;flex-direction:column;gap:10px;padding:26px 26px;border-radius:0;cursor:pointer;font:inherit;color:#1F1B19;min-height:44px;background:' + (on ? '#FFFDF9' : 'transparent') + ';border:1px solid ' + (on ? accent : '#D9C9AE') + ';box-shadow:' + (on ? 'inset 0 0 0 1px ' + accent : 'none') + ';';
     return {
       accent,
@@ -230,15 +331,25 @@ class Component extends DCLogic {
       isWedding: form === 'wedding',
       hasEst: !!(est && est.total),
       estTotal: est ? est.total + ' estimated' : '',
+      estRange: est ? est.total : '',
+      estMeta: estItems.length + (estItems.length === 1 ? ' piece chosen' : ' pieces chosen') + (estPlain.length ? ' \u00b7 ' + estPlain.join(' \u00b7 ') : ''),
+      estItems, estSums,
+      showItems: this.state.showItems,
+      itemsLabel: this.state.showItems ? 'Hide the details' : 'See every piece',
+      toggleItems: () => this.setState({ showItems: !this.state.showItems }),
       estLines: est ? est.lines.join('\n') + '\n' + est.notes : '',
       wedCard: card(form === 'wedding'),
       pickWedding: () => this.setState({ form: 'wedding' }),
-      submit: () => this.setState({ sent: true }),
+      submit: (e) => this.send(e),
+      sendLabel: this.state.sending ? 'Sending...' : 'Send my inquiry',
+      failed: this.state.failed,
       reset: () => this.setState({ sent: false })
     };
   }
 }
 
 DCLite.mount(Component, {"accent": "#A3134F", "startWith": "wedding"});</script>
+<script>/* v4.1: a look picked on the home page arrives already ticked under Your aesthetic */
+(function(){var m={ivory:'Ivory and timeless',soft:'Soft and romantic',bright:'Bright and colorful',bold:'Bold and dramatic',wild:'Wild and garden-gathered'};var k;try{k=new URLSearchParams(location.search).get('look');}catch(e){}if(!k||!m[k])return;var ls=document.querySelectorAll('label.chip');for(var i=0;i<ls.length;i++){if(ls[i].textContent.trim()===m[k]){var c=ls[i].querySelector('input');if(c)c.checked=true;}}})();</script>
 </body>
 </html>

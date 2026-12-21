@@ -98,9 +98,10 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 .v4-swb.on .v4-blot>span:nth-child(3){transform:translateX(4px)}
 .v4-swb.on .v4-swl{color:#A3134F;border-bottom-color:#B8955A}
 .v4-swb:focus-visible{outline:1px solid #A3134F;outline-offset:2px}
-.v4-pg{grid-area:1 / 1;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:22px;transition:opacity .7s ease,visibility 0s linear .7s}
+.v4-pgw{width:100%;max-width:min(780px,calc((100vh - 250px) * 1.39));margin:0 auto}
+.v4-pg{grid-area:1 / 1;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;transition:opacity .7s ease,visibility 0s linear .7s}
 .v4-pg.on{transition:opacity .7s ease,visibility 0s}
-.v4-pf{border:1px solid #B8955A;padding:9px;box-sizing:border-box;min-width:0}
+.v4-pf{border:1px solid #B8955A;padding:7px;box-sizing:border-box;min-width:0}
 .v4-pf img{width:100%;height:100%;object-fit:cover;display:block}
 .v4-pf0{grid-row:1 / span 2;grid-column:1;border-radius:600px 600px 0 0}
 .v4-pf0 img{border-radius:600px 600px 0 0;min-height:100%}
@@ -108,8 +109,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 .v4-pf3{grid-column:2 / span 2;aspect-ratio:2 / 1}
 @media (max-width: 760px){
 .v4-sw{gap:0}.v4-swb{padding:8px 0 10px;gap:10px}.v4-blot{padding:4px 6px}.v4-blot>span{width:22px;height:22px;margin-left:-8px}.v4-swl{font-size:14px}
-.v4-pg{grid-template-columns:1fr 1fr;gap:12px}.v4-pf{padding:6px}
-.v4-pf0{grid-row:auto;grid-column:1 / span 2;aspect-ratio:1 / 1}.v4-pf3{grid-column:1 / span 2;aspect-ratio:16 / 10}
+.v4-pgw{max-width:none}.v4-pg{grid-template-columns:1fr 1fr;gap:10px}.v4-pf{padding:5px}
+.v4-pf0{grid-row:auto;grid-column:1 / span 2;aspect-ratio:3 / 2}.v4-pf0 img[src*="al-p093"]{object-position:50% 78% !important}.v4-pf1,.v4-pf2{aspect-ratio:1 / 1}.v4-pf3{grid-column:1 / span 2;aspect-ratio:12 / 5}
 }
 /* season calendar */
 .v4-mrow{display:flex;justify-content:space-between;gap:2px;border-bottom:1px solid #E2CFB0}
@@ -177,7 +178,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv" style="display: flex; flex-direction: column; gap: 28px;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">I &nbsp;·&nbsp; The Studio</p>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.36vw, 46px); line-height: 1.08;">We get to know you before we choose <em style="color: {{accent}};">a single stem.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Every couple works with La Raye from the first call to the last bud vase. We study your venue, your palette and the feeling you want guests to walk into, and then we design flowers that could only belong to your wedding. Lush whites for a vineyard ceremony. Saturated color for a garden party. Always with movement, texture and the kind of detail people photograph.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Every wedding is designed by La Raye. We study your venue, your palette and the feeling you want guests to walk into, and then we start sketching. Lush whites for a vineyard ceremony. Saturated color for a garden party. Always with movement, texture and the kind of detail people photograph.</p>
 <a class="tl" href="services.html" style="align-self: flex-start;">Our approach</a>
 </div>
 </section>
@@ -199,7 +200,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="mir" style="background: #B8955A; padding: 3px;"><div class="zm mir"><img src="assets/al-p145.jpg" srcset="assets/sm/al-p145.jpg 1100w, assets/al-p145.jpg 1242w" sizes="(max-width: 760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Bride walking with her bridal party in pink, orange and lavender dresses, flower girls in front" style="width: 100%; height: 400px; object-fit: cover; object-position: center 70%; display: block;"></div></div>
 <div style="display: flex; flex-direction: column; gap: 10px; text-align: center;">
 <h3 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: 24px;">Full-Service Weddings</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A413C; font-weight: 300;">Ceremony, reception, installations, delivery, setup and breakdown. You never touch a vase.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A413C; font-weight: 300;">Ceremony, reception and installation florals, treated as one collection.</p>
 </div>
 </a>
 <a class="rv" href="services.html" style="display: flex; flex-direction: column; gap: 24px; text-decoration: none; color: #1F1B19;">
@@ -219,14 +220,14 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px;">
 <div style="display: flex; flex-direction: column; gap: 16px;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #5E534D; font-weight: 500;">III &nbsp;·&nbsp; The Experience</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 43px); line-height: 1.06;">From first note <em style="color: #8A6A3A;">to final petal</em></h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 43px); line-height: 1.06;">From inquiry <em style="color: #8A6A3A;">to wedding day</em></h2>
 </div>
 <a class="tl" href="services.html">See the full process</a>
 </div>
 <ol class="exg" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 35px;">
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">i.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Inquire</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">Share your date, venue and vision. About five minutes.</span></li>
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">ii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Consult</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A conversation with La Raye about your inspiration and your day.</span></li>
-<li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Design</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A custom proposal with sketches, palette and line-item pricing.</span></li>
+<li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Design</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A custom proposal with sketches and a palette, and every piece priced.</span></li>
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iv.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Celebrate</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">We deliver, install and style it all, then clear it away at night's end.</span></li>
 </ol>
 </div>
@@ -257,7 +258,6 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Coral and peach roses climbing the ceremony arch, a sweetheart table framed in the same blooms, and bouquets in every sunset shade for the bride and her bridesmaids.</p>
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6A605A;">Photo: [Photographer]</p>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 28px; align-items: center;">
@@ -269,7 +269,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 </section>
 
-<section aria-label="Choose a color palette" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 128px; display: flex; flex-direction: column; gap: 48px;">
+<section aria-label="Choose a color palette" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 128px; display: flex; flex-direction: column; gap: 28px;">
 <div class="rv" style="text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">The Palette</p>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 50px); line-height: 1.04; letter-spacing: 0.04em; text-transform: uppercase;">Start with <em style="text-transform: none; letter-spacing: 0; color: {{accent}};">a color story.</em></h2>
@@ -280,7 +280,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </sc-for>
 </div>
 </div>
-<div style="display: grid;">
+<div class="v4-pgw" style="display: grid;">
 <sc-for list="{{pal.groups}}" as="g" hint-placeholder-count="5">
 <div class="{{g.cls}}" aria-hidden="{{g.hidden}}" style="{{g.style}}">
 <sc-for list="{{g.photos}}" as="p" hint-placeholder-count="4">
@@ -382,8 +382,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div style="background: #FFF2C6; color: #1F1B19; padding: 100px clamp(28px, 5vw, 80px); outline: 1px solid rgba(184, 149, 90, 0.55); outline-offset: -18px;">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px 64px; align-items: center;">
 <div class="rv" style="display: flex; flex-direction: column; gap: 22px;">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #8A6A3A; font-weight: 500;">VI &nbsp;·&nbsp; Investment</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 48px); line-height: 1.04;">Real numbers, <em style="color: {{accent}};">before you ever call.</em></h2>
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #8A6A3A; font-weight: 500;">VI &nbsp;·&nbsp; Pricing</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 48px); line-height: 1.04;">Price your flowers <em style="color: {{accent}};">before you inquire.</em></h2>
 </div>
 <div class="rv" style="display: flex; flex-direction: column; gap: 26px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Our floral estimator prices your wedding live as you choose your bouquets, ceremony and reception pieces. In about a minute you'll know exactly where your vision lands.</p>
@@ -403,8 +403,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv shd" style="max-width: 640px; margin: 0 auto;">
 <div style="background: #FFFFFF; padding: 90px clamp(28px, 6vw, 72px); outline: 1px solid #E2CFB0; outline-offset: -18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px;">
 <img src="assets/tbb-logo-mark.svg" alt="" aria-hidden="true" style="width: auto; height: 60px; display: block;">
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 46px); line-height: 1.02; letter-spacing: 0.04em; text-transform: uppercase;">Tell us about <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">your day</em></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A413C; font-weight: 300;">La Raye personally reads every inquiry and replies within two business days.</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 46px); line-height: 1.02; letter-spacing: 0.04em; text-transform: uppercase;">Start your <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">inquiry</em></h2>
 <a class="btn" href="quote.html" style="border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; text-decoration: none; padding: 18px 29px; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;">Request a Quote</a>
 </div>
 </div>
@@ -550,10 +549,10 @@ class Component extends DCLogic {
     ];
     const SEASON = [0,0,1,1,1,2,2,2,3,3,3,0];
     const calPhotos = [
-      ['al-p178', 'Close view of a bright arrangement in pinks, purples and white', '50% 50%'],
-      ['al-p008', 'La Raye smiling with a spring bouquet of peonies and poppies', '50% 70%'],
+      ['al-p077', 'Bride holding a white bouquet of anemones and garden roses', '50% 55%'],
+      ['al-p175', 'La Raye laughing with a bouquet of ranunculus and iris', '50% 62%'],
       ['nv-oak-03', 'Long table runner of white hydrangeas and blush roses', '50% 50%'],
-      ['al-p170', 'Table arrangement with a chrysanthemum, sweet peas and garden roses', '50% 55%']
+      ['al-p031', 'Bride holding a bouquet of deep red dahlias with peach and blush blooms', '50% 55%']
     ];
     const mo = this.state.mon, se = SEASON[mo];
     const cal = {

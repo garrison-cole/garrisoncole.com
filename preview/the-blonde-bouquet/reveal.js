@@ -13,15 +13,18 @@
   'use strict';
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // v4.1: on phones and touch screens nothing fades or slides in. Everything is simply there,
+  // which reads as faster and removes the 'pulling' feel next to the stripes.
+  if (window.matchMedia && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) return;
 
   var SEL = '.rv,.rvi,.rvl,.rvb';
   var SKIP = '.shd,.scal,.mir,.scring,.f-scal,.f-tick,.hmk';
   var EASE = 'cubic-bezier(.2,.7,.2,1)';
   var KIND = {
-    rv:  { ms: 800, kf: [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'translateY(0)' }] },
-    rvi: { ms: 900, kf: [{ opacity: 0 }, { opacity: 1 }] },
-    rvl: { ms: 900, kf: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }] },
-    rvb: { ms: 900, kf: [{ opacity: 0, transform: 'scale(.6) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }] }
+    rv:  { ms: 500, kf: [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }] },
+    rvi: { ms: 500, kf: [{ opacity: 0 }, { opacity: 1 }] },
+    rvl: { ms: 600, kf: [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }] },
+    rvb: { ms: 600, kf: [{ opacity: 0, transform: 'scale(.6) rotate(-30deg)' }, { opacity: 1, transform: 'scale(1) rotate(0deg)' }] }
   };
   var state = new WeakMap(); // el -> { anim, started }
 
@@ -41,7 +44,7 @@
     var go = function () { play(el); };
     img.addEventListener('load', go, { once: true });
     img.addEventListener('error', go, { once: true });
-    setTimeout(go, 2500);
+    setTimeout(go, 1000);
   }
 
   // step 2: the piece has reached the screen, so run its fade
@@ -90,4 +93,20 @@
   }
   window.addEventListener('pageshow', sweep);
   document.addEventListener('visibilitychange', sweep);
+})();
+
+/* v4.1: start loading photos about a screen and a half before they arrive,
+   so they are already there when someone scrolls to them on a phone. */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.loading = 'eager';
+    });
+  }, { rootMargin: '1400px 0px 1400px 0px' });
+  var imgs = document.querySelectorAll('img[loading="lazy"]');
+  for (var i = 0; i < imgs.length; i++) io.observe(imgs[i]);
 })();

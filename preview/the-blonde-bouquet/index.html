@@ -28,8 +28,8 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 .bd{position:relative;z-index:2;height:9px;margin-bottom:-9px;background:radial-gradient(circle 9px at 9px 0,var(--c) 95%,#0000) 0 0/18px 9px repeat-x}
 .f-scal{-webkit-mask:radial-gradient(circle 8px at 8px 8px,#000 95%,#0000) 0 0/16px 16px round,linear-gradient(#000 0 0) center/calc(100% - 16px) calc(100% - 16px) no-repeat;mask:radial-gradient(circle 8px at 8px 8px,#000 95%,#0000) 0 0/16px 16px round,linear-gradient(#000 0 0) center/calc(100% - 16px) calc(100% - 16px) no-repeat}
 .f-tick{-webkit-mask:radial-gradient(circle 44px at 0 0,#0000 97%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle 44px at 100% 0,#0000 97%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle 44px at 0 100%,#0000 97%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle 44px at 100% 100%,#0000 97%,#000) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle 44px at 0 0,#0000 97%,#000) 0 0/51% 51% no-repeat,radial-gradient(circle 44px at 100% 0,#0000 97%,#000) 100% 0/51% 51% no-repeat,radial-gradient(circle 44px at 0 100%,#0000 97%,#000) 0 100%/51% 51% no-repeat,radial-gradient(circle 44px at 100% 100%,#0000 97%,#000) 100% 100%/51% 51% no-repeat}
-.fr{background-color:#F8EFE4;background-image:url(assets/stripe-rose.svg);background-repeat:repeat;background-size:120px 480px;background-position:center top}
-.fr-petal{background-image:url(assets/stripe-petal.svg)}.fr-blush{background-image:url(assets/stripe-blush.svg)}.fr-raspberry{background-image:url(assets/stripe-raspberry.svg)}
+.fr{background-color:#F8EFE4;background-image:url(assets/stripe-rose.webp);background-repeat:repeat;background-size:120px 480px;background-position:center top}
+.fr-petal{background-image:url(assets/stripe-petal.webp)}.fr-blush{background-image:url(assets/stripe-blush.webp)}.fr-raspberry{background-image:url(assets/stripe-raspberry.webp)}
 .shd{filter:drop-shadow(0 18px 38px rgba(70,45,35,.14))}
 .hc{position:absolute;inset:0;isolation:isolate}
 .hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;animation:hcf 24s linear infinite both}
@@ -67,6 +67,72 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 .hero{min-height:max(75vh, calc(100vh - var(--hdr, 170px) + 2px)) !important;min-height:max(75vh, calc(100svh - var(--hdr, 170px) + 2px)) !important}
 .hmk{position:absolute;inset:0;background:#FAF6F0;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 24px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' width='240' height='28' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H240 V22 C180,22 180,2 120,2 C60,2 60,22 0,22 Z' fill='%23000'/%3E%3C/svg%3E") 0 calc(100% + 1px)/220px 26px repeat-x;mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 24px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' width='240' height='28' preserveAspectRatio='none'%3E%3Cpath d='M0,0 H240 V22 C180,22 180,2 120,2 C60,2 60,22 0,22 Z' fill='%23000'/%3E%3C/svg%3E") 0 calc(100% + 1px)/220px 26px repeat-x}
 @media (max-width: 640px){.stu-oval{right:-12px !important}}</style>
+<style>
+/* v4.2 additions, all scoped to .v4- classes */
+.v4-pill{transition:background-color .3s,color .3s,border-color .3s}
+.v4-pill:hover{border-color:#A3134F !important}
+/* signature bouquets */
+.v4-sg{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (min-width: 900px){.v4-sg{grid-template-columns:repeat(4,1fr);gap:24px}}
+.v4-card{position:relative;display:block;width:100%;padding:8px;margin:0;border:1px solid #B8955A;background:#FFFFFF;cursor:pointer;font:inherit;color:#1F1B19;text-align:left;-webkit-tap-highlight-color:transparent}
+.v4-card img{width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;display:block}
+.v4-veil{position:absolute;inset:8px;background:rgba(250,246,240,.95);display:flex;flex-direction:column;justify-content:center;gap:8px;padding:18px 18px 52px;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.v4-card.on .v4-veil{opacity:1}
+@media (hover: hover){.v4-card:hover .v4-veil{opacity:1}}
+.v4-plus{position:absolute;right:16px;bottom:16px;width:32px;height:32px;border-radius:50%;background:#FFFFFF;border:1px solid #B8955A;display:flex;align-items:center;justify-content:center;transition:transform .45s ease}
+.v4-card.on .v4-plus{transform:rotate(45deg)}
+.v4-fl{font-family:'Bodoni Moda', Didot, Georgia, serif;font-size:clamp(16px,1.5vw,21px);line-height:1.2}
+@media (max-width: 640px){.v4-veil{padding:12px 12px 48px;gap:6px}.v4-fl{font-size:15px}}
+.v4-cap{display:block;padding:14px 2px 4px;text-align:center;font-family:'Bodoni Moda', Didot, Georgia, serif;font-size:19px}
+
+/* palette: watercolor swatches over an editorial photo spread */
+.v4-sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:820px;margin:8px auto 0}
+.v4-swb{background:none;border:0;padding:10px 4px 12px;margin:0;cursor:pointer;font:inherit;color:#4A413C;display:flex;flex-direction:column;align-items:center;gap:14px;-webkit-tap-highlight-color:transparent}
+.v4-blot{display:inline-flex;padding:6px 10px;border-radius:999px;outline:1px solid transparent;outline-offset:0;transition:outline-color .35s ease}
+.v4-blot>span{width:34px;height:34px;border-radius:50%;margin-left:-12px;border:1.5px solid #FAF6F0;box-shadow:0 2px 6px rgba(70,45,35,.12);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.v4-blot>span:first-child{margin-left:0}
+.v4-swl{font-family:'Bodoni Moda', Didot, Georgia, serif;font-style:italic;font-size:19px;line-height:1.2;text-align:center;padding-bottom:6px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.v4-swb:hover .v4-swl{color:#A3134F}
+.v4-swb.on .v4-blot{outline-color:#B8955A}
+.v4-swb.on .v4-blot>span:nth-child(1){transform:translateX(-4px)}
+.v4-swb.on .v4-blot>span:nth-child(3){transform:translateX(4px)}
+.v4-swb.on .v4-swl{color:#A3134F;border-bottom-color:#B8955A}
+.v4-swb:focus-visible{outline:1px solid #A3134F;outline-offset:2px}
+.v4-pgw{width:100%;max-width:min(780px,calc((100vh - 250px) * 1.39));margin:0 auto}
+.v4-pg{grid-area:1 / 1;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;transition:opacity .7s ease,visibility 0s linear .7s}
+.v4-pg.on{transition:opacity .7s ease,visibility 0s}
+.v4-pf{border:1px solid #B8955A;padding:7px;box-sizing:border-box;min-width:0}
+.v4-pf img{width:100%;height:100%;object-fit:cover;display:block}
+.v4-pf0{grid-row:1 / span 2;grid-column:1;border-radius:600px 600px 0 0}
+.v4-pf0 img{border-radius:600px 600px 0 0;min-height:100%}
+.v4-pf1,.v4-pf2{aspect-ratio:4 / 5}
+.v4-pf3{grid-column:2 / span 2;aspect-ratio:2 / 1}
+@media (max-width: 760px){
+.v4-sw{gap:0}.v4-swb{padding:8px 0 10px;gap:10px}.v4-blot{padding:4px 6px}.v4-blot>span{width:22px;height:22px;margin-left:-8px}.v4-swl{font-size:14px}
+.v4-pgw{max-width:none}.v4-pg{grid-template-columns:1fr 1fr;gap:10px}.v4-pf{padding:5px}
+.v4-pf0{grid-row:auto;grid-column:1 / span 2;aspect-ratio:3 / 2}.v4-pf0 img[src*="al-p093"]{object-position:50% 78% !important}.v4-pf1,.v4-pf2{aspect-ratio:1 / 1}.v4-pf3{grid-column:1 / span 2;aspect-ratio:12 / 5}
+}
+/* season calendar */
+.v4-mrow{display:flex;justify-content:space-between;gap:2px;border-bottom:1px solid #E2CFB0}
+.v4-m{background:none;border:0;border-bottom:1px solid transparent;margin:0 0 -1px;padding:12px 2px 11px;min-width:36px;min-height:44px;font:inherit;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#8C827B;cursor:pointer;transition:color .3s,border-color .3s}
+.v4-m:hover{color:#1F1B19}
+.v4-m.on{color:#1F1B19;font-weight:600;border-bottom-color:#A3134F}
+.v4-m:focus-visible{outline:1px solid #A3134F;outline-offset:2px}
+.v4-mname{margin:0;font-family:'Bodoni Moda', Didot, Georgia, serif;font-style:italic;font-weight:400;font-size:clamp(44px,5.4vw,72px);line-height:1;color:#A3134F}
+.v4-blooms{margin:0;font-family:'Bodoni Moda', Didot, Georgia, serif;font-size:clamp(19px,1.8vw,23px);line-height:1.6;color:#1F1B19}
+.v4-blooms .sep{color:#B8955A;padding:0 .5em}
+.v4-ss{grid-area:1 / 1;transition:opacity .8s ease}
+.v4-ss img{width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;display:block;border-radius:400px 400px 0 0}
+@media (max-width: 640px){.v4-mrow{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:0}.v4-m{border-bottom-color:#E2CFB0;letter-spacing:.14em}.v4-m.on{border-bottom-color:#A3134F}}
+/* hero film slot (empty until her footage arrives) */
+.v4-hfilm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:3}
+.hc:has(.v4-hfilm) img{animation:none !important;opacity:0 !important}
+.hero:has(.v4-hfilm) .hcd{display:none}
+/* phones: slideshow crossfades without the slow zoom, so the wavy mask is not re-cut every frame */
+@keyframes hcf-flat{0%{opacity:0;z-index:2}5%{opacity:1}25%{opacity:1;z-index:2}25.01%{z-index:1}30%{opacity:1;z-index:1}30.01%{opacity:0}100%{opacity:0;z-index:1}}
+@media (max-width: 760px), (pointer: coarse){.hc img{animation-name:hcf-flat}}
+@media (prefers-reduced-motion: reduce){.v4-pg,.v4-ss,.v4-veil,.v4-mname,.v4-blooms{transition:none}}
+</style>
 <div id="dc-root"></div>
 <template id="dc-tpl">
 
@@ -87,9 +153,9 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 </header>
 
-<div style="background-color: #FAF6F0; background-image: url(assets/stripe-soft.svg); background-size: 120px 480px; background-repeat: repeat;">
+<div style="background-color: #FAF6F0; background-image: url(assets/stripe-soft.webp); background-size: 120px 480px; background-repeat: repeat;">
 <section class="hero" style="position: relative; overflow: hidden; min-height: 75vh; display: flex; align-items: flex-end;">
-<div class="hmk" aria-hidden="true"><div class="hc" aria-hidden="true"><img src="assets/al-oak.jpg" srcset="assets/sm/al-oak.jpg 1200w, assets/al-oak.jpg 1262w" sizes="100vw" alt="" style="object-position: center 45%; animation-delay: 0s;"><img src="assets/al-p111.jpg" srcset="assets/sm/al-p111.jpg 1100w, assets/al-p111.jpg 1242w" sizes="100vw" alt="" style="object-position: center 92%; animation-delay: 6s;" loading="lazy"><img src="assets/al-p037.jpg" srcset="assets/sm/al-p037.jpg 1100w, assets/al-p037.jpg 1242w" sizes="100vw" alt="" style="object-position: center 32%; animation-delay: 12s;" loading="lazy"><img src="assets/al-p030.jpg" srcset="assets/sm/al-p030.jpg 1100w, assets/al-p030.jpg 1284w" sizes="100vw" alt="" style="object-position: center 45%; animation-delay: 18s;" loading="lazy"></div>
+<div class="hmk" aria-hidden="true"><div class="hc" aria-hidden="true"><img src="assets/al-oak.jpg" srcset="assets/sm/al-oak.jpg 1200w, assets/al-oak.jpg 1262w" sizes="100vw" alt="" style="object-position: center 45%; animation-delay: 0s;"><img src="assets/al-p111.jpg" srcset="assets/sm/al-p111.jpg 1100w, assets/al-p111.jpg 1242w" sizes="100vw" alt="" style="object-position: center 92%; animation-delay: 6s;" loading="lazy"><img src="assets/al-p037.jpg" srcset="assets/sm/al-p037.jpg 1100w, assets/al-p037.jpg 1242w" sizes="100vw" alt="" style="object-position: center 32%; animation-delay: 12s;" loading="lazy"><img src="assets/al-p030.jpg" srcset="assets/sm/al-p030.jpg 1100w, assets/al-p030.jpg 1284w" sizes="100vw" alt="" style="object-position: center 45%; animation-delay: 18s;" loading="lazy"><sc-if value="{{film.hero}}"><video class="v4-hfilm" data-v4film muted loop playsinline preload="none" poster="assets/al-oak.jpg" src="{{film.hero}}" aria-hidden="true"></video></sc-if></div>
 <div style="position: absolute; inset: 0; background: rgba(24, 18, 16, 0.38);"></div></div>
 <div class="wv wv-t wv-iv" aria-hidden="true"></div>
 <div class="hcd" aria-hidden="true"><span style="animation-delay: 0s;"></span><span style="animation-delay: 6s;"></span><span style="animation-delay: 12s;"></span><span style="animation-delay: 18s;"></span></div>
@@ -112,7 +178,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv" style="display: flex; flex-direction: column; gap: 28px;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">I &nbsp;·&nbsp; The Studio</p>
 <h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.36vw, 46px); line-height: 1.08;">We get to know you before we choose <em style="color: {{accent}};">a single stem.</em></h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Every couple works with La Raye from the first call to the last bud vase. We study your venue, your palette and the feeling you want guests to walk into, and then we design flowers that could only belong to your wedding. Lush whites for a vineyard ceremony. Saturated color for a garden party. Always with movement, texture and the kind of detail people photograph.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Every wedding is designed by La Raye. We study your venue, your palette and the feeling you want guests to walk into, and then we start sketching. Lush whites for a vineyard ceremony. Saturated color for a garden party. Always with movement, texture and the kind of detail people photograph.</p>
 <a class="tl" href="services.html" style="align-self: flex-start;">Our approach</a>
 </div>
 </section>
@@ -134,7 +200,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="mir" style="background: #B8955A; padding: 3px;"><div class="zm mir"><img src="assets/al-p145.jpg" srcset="assets/sm/al-p145.jpg 1100w, assets/al-p145.jpg 1242w" sizes="(max-width: 760px) 94vw, 45vw" loading="lazy" decoding="async" alt="Bride walking with her bridal party in pink, orange and lavender dresses, flower girls in front" style="width: 100%; height: 400px; object-fit: cover; object-position: center 70%; display: block;"></div></div>
 <div style="display: flex; flex-direction: column; gap: 10px; text-align: center;">
 <h3 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: 24px;">Full-Service Weddings</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A413C; font-weight: 300;">Ceremony, reception, installations, delivery, setup and breakdown. You never touch a vase.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.75; color: #4A413C; font-weight: 300;">Ceremony, reception and installation florals, treated as one collection.</p>
 </div>
 </a>
 <a class="rv" href="services.html" style="display: flex; flex-direction: column; gap: 24px; text-decoration: none; color: #1F1B19;">
@@ -154,20 +220,36 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px;">
 <div style="display: flex; flex-direction: column; gap: 16px;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #5E534D; font-weight: 500;">III &nbsp;·&nbsp; The Experience</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 43px); line-height: 1.06;">From first note <em style="color: #8A6A3A;">to final petal</em></h2>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(27px, 3.2vw, 43px); line-height: 1.06;">From inquiry <em style="color: #8A6A3A;">to wedding day</em></h2>
 </div>
 <a class="tl" href="services.html">See the full process</a>
 </div>
 <ol class="exg" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 35px;">
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">i.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Inquire</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">Share your date, venue and vision. About five minutes.</span></li>
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">ii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Consult</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A conversation with La Raye about your inspiration and your day.</span></li>
-<li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Design</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A custom proposal with sketches, palette and line-item pricing.</span></li>
+<li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iii.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Design</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">A custom proposal with sketches and a palette, and every piece priced.</span></li>
 <li class="rv" style="display: flex; flex-direction: column; gap: 14px;"><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-style: italic; font-size: 51px; line-height: 1; color: #8A6A3A;">iv.</span><span style="height: 1px; background: #C9A97A;"></span><span style="font-family: 'Bodoni Moda', Didot, Georgia, serif; font-size: 19px;">Celebrate</span><span style="font-size: 15px; line-height: 1.7; color: #4A413C; font-weight: 300;">We deliver, install and style it all, then clear it away at night's end.</span></li>
 </ol>
 </div>
 </div>
 </div>
 </section>
+<section aria-label="Signature bouquets" style="max-width: 1320px; margin: 0 auto; padding: 128px 28px 0; display: flex; flex-direction: column; gap: 45px;">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">Signature Bouquets</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 50px); line-height: 1.04; letter-spacing: 0.04em; text-transform: uppercase;">What's in <em style="text-transform: none; letter-spacing: 0; color: {{accent}};">the bouquet</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300; max-width: 560px;">Tap a bouquet to see the flowers inside it.</p>
+</div>
+<div class="v4-sg">
+<sc-for list="{{sig}}" as="b" hint-placeholder-count="4">
+<div>
+<button type="button" class="{{b.cls}}" onClick="{{b.pick}}" aria-expanded="{{b.open}}" aria-label="{{b.aria}}"><img src="{{b.src}}" width="720" height="900" loading="lazy" decoding="async" alt="{{b.alt}}" style="{{b.pos}}"><span class="v4-veil"><span style="font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A6A3A; font-weight: 600; margin-bottom: 4px;">{{b.season}}</span><sc-for list="{{b.flowers}}" as="f" hint-placeholder-count="4"><span class="v4-fl">{{f}}</span></sc-for></span><span class="v4-plus" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<span class="v4-cap">{{b.name}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
 <section style="max-width: 1320px; margin: 0 auto; padding: 128px 28px; display: flex; flex-direction: column; gap: 45px;">
 <div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 64px; align-items: end;">
 <div style="display: flex; flex-direction: column; gap: 18px;">
@@ -176,7 +258,6 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 <div style="display: flex; flex-direction: column; gap: 14px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Coral and peach roses climbing the ceremony arch, a sweetheart table framed in the same blooms, and bouquets in every sunset shade for the bride and her bridesmaids.</p>
-<p style="margin: 0; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: #6A605A;">Photo: [Photographer]</p>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 28px; align-items: center;">
@@ -185,6 +266,32 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rvi" style="border: 1px solid #B8955A; padding: 10px;"><div class="zm"><img src="assets/al-p053.jpg" srcset="assets/sm/al-p053.jpg 1100w, assets/al-p053.jpg 1206w" sizes="(max-width: 760px) 94vw, 30vw" loading="lazy" decoding="async" alt="Couple exchanging vows under a coral and peach floral arch" style="width: 100%; height: 261px; object-fit: cover; object-position: center 40%; display: block;"></div></div>
 <div class="rvi" style="border: 1px solid #B8955A; padding: 10px;"><div class="zm"><img src="assets/al-p046.jpg" srcset="assets/sm/al-p046.jpg 1100w, assets/al-p046.jpg 1206w" sizes="(max-width: 760px) 94vw, 30vw" loading="lazy" decoding="async" alt="Bride and bridesmaids holding coral, pink and peach bouquets" style="width: 100%; height: 256px; object-fit: cover; display: block;"></div></div>
 </div>
+</div>
+</section>
+
+<section aria-label="Choose a color palette" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 128px; display: flex; flex-direction: column; gap: 28px;">
+<div class="rv" style="text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">The Palette</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 50px); line-height: 1.04; letter-spacing: 0.04em; text-transform: uppercase;">Start with <em style="text-transform: none; letter-spacing: 0; color: {{accent}};">a color story.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300; max-width: 560px;">Tap a palette to see weddings we've designed in it.</p>
+<div role="group" aria-label="Palettes" class="v4-sw">
+<sc-for list="{{pal.swatches}}" as="w" hint-placeholder-count="5">
+<button type="button" class="{{w.cls}}" onClick="{{w.pick}}" aria-pressed="{{w.on}}"><span class="v4-blot" aria-hidden="true"><span style="{{w.d1}}"></span><span style="{{w.d2}}"></span><span style="{{w.d3}}"></span></span><span class="v4-swl">{{w.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div class="v4-pgw" style="display: grid;">
+<sc-for list="{{pal.groups}}" as="g" hint-placeholder-count="5">
+<div class="{{g.cls}}" aria-hidden="{{g.hidden}}" style="{{g.style}}">
+<sc-for list="{{g.photos}}" as="p" hint-placeholder-count="4">
+<div class="{{p.cls}}"><img src="{{p.src}}" srcset="{{p.srcset}}" sizes="{{p.sizes}}" loading="lazy" alt="{{p.alt}}" style="{{p.pos}}"></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 16px 28px; justify-content: center; align-items: center;">
+<a class="btn" href="{{pal.sendHref}}" style="border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; text-decoration: none; padding: 18px 26px; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;">Send this look to La Raye</a>
+<a class="tl" href="services.html#estimator">Estimate your flowers</a>
 </div>
 </section>
 
@@ -211,7 +318,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 </section>
 
-<div style="background-color: #FAF6F0; background-image: url(assets/stripe-soft.svg); background-size: 120px 480px; background-repeat: repeat;">
+<div style="background-color: #FAF6F0; background-image: url(assets/stripe-soft.webp); background-size: 120px 480px; background-repeat: repeat;">
 <section aria-label="As featured in" style="max-width: 1320px; margin: 0 auto; padding: 104px 28px; display: flex; flex-direction: column; gap: 45px;">
 <div class="rv" style="text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center;">
 <p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">Press</p>
@@ -239,13 +346,44 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 </div>
 </section>
 
+<section aria-label="Flowers in season">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 28px 128px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px 88px; align-items: center;">
+<div class="rv" style="display: flex; flex-direction: column; gap: 30px;">
+<div style="display: flex; flex-direction: column; gap: 18px;">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #6A605A; font-weight: 500;">In Season</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.36vw, 46px); line-height: 1.08;">Pick your month. <em style="color: {{accent}};">See what's in bloom.</em></h2>
+</div>
+<div role="group" aria-label="Wedding month" class="v4-mrow">
+<sc-for list="{{cal.months}}" as="m" hint-placeholder-count="12">
+<button type="button" class="{{m.cls}}" onClick="{{m.pick}}" aria-pressed="{{m.on}}" aria-label="{{m.full}}">{{m.short}}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="display: flex; flex-direction: column; gap: 16px;">
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: #8A6A3A; font-weight: 500;">At their best in</p>
+<p class="v4-mname">{{cal.name}}</p>
+<p class="v4-blooms"><sc-for list="{{cal.blooms}}" as="f" hint-placeholder-count="5"><span style="white-space: nowrap;">{{f.name}}</span><span class="sep" aria-hidden="true">{{f.sep}}</span> </sc-for></p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #6A605A; max-width: 460px;">Timing shifts a little with the weather each year, and many flowers can be found in any month.</p>
+</div>
+<a class="tl" href="services.html#estimator" style="align-self: flex-start;">Estimate your flowers</a>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 18px; width: 100%; max-width: 440px; justify-self: center;">
+<div style="display: grid; width: 100%; border: 1px solid #B8955A; border-radius: 400px 400px 0 0; padding: 12px; box-sizing: border-box;">
+<sc-for list="{{cal.photos}}" as="p" hint-placeholder-count="4">
+<div class="v4-ss" aria-hidden="{{p.hidden}}" style="{{p.style}}"><img src="{{p.src}}" width="800" height="1000" loading="lazy" decoding="async" alt="{{p.alt}}" style="{{p.pos}}"></div>
+</sc-for>
+</div>
+<p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #8A6A3A;"><span style="width: 28px; height: 1px; background: #B8955A;"></span>{{cal.season}}<span style="width: 28px; height: 1px; background: #B8955A;"></span></p>
+</div>
+</div>
+</section>
+
 <section style="background: #F4E6E1; padding: 64px 28px;">
 <div class="shd" style="max-width: 1240px; margin: 0 auto;">
 <div style="background: #FFF2C6; color: #1F1B19; padding: 100px clamp(28px, 5vw, 80px); outline: 1px solid rgba(184, 149, 90, 0.55); outline-offset: -18px;">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 32px 64px; align-items: center;">
 <div class="rv" style="display: flex; flex-direction: column; gap: 22px;">
-<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #8A6A3A; font-weight: 500;">VI &nbsp;·&nbsp; Investment</p>
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 48px); line-height: 1.04;">Real numbers, <em style="color: {{accent}};">before you ever call.</em></h2>
+<p style="margin: 0; font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase; color: #8A6A3A; font-weight: 500;">VI &nbsp;·&nbsp; Pricing</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 48px); line-height: 1.04;">Price your flowers <em style="color: {{accent}};">before you inquire.</em></h2>
 </div>
 <div class="rv" style="display: flex; flex-direction: column; gap: 26px;">
 <p style="margin: 0; font-size: 17px; line-height: 1.85; color: #4A413C; font-weight: 300;">Our floral estimator prices your wedding live as you choose your bouquets, ceremony and reception pieces. In about a minute you'll know exactly where your vision lands.</p>
@@ -265,8 +403,7 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 <div class="rv shd" style="max-width: 640px; margin: 0 auto;">
 <div style="background: #FFFFFF; padding: 90px clamp(28px, 6vw, 72px); outline: 1px solid #E2CFB0; outline-offset: -18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px;">
 <img src="assets/tbb-logo-mark.svg" alt="" aria-hidden="true" style="width: auto; height: 60px; display: block;">
-<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 46px); line-height: 1.02; letter-spacing: 0.04em; text-transform: uppercase;">Tell us about <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">your day</em></h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #4A413C; font-weight: 300;">La Raye personally reads every inquiry and replies within two business days.</p>
+<h2 style="margin: 0; font-family: 'Bodoni Moda', Didot, Georgia, serif; font-weight: 400; font-size: clamp(29px, 3.52vw, 46px); line-height: 1.02; letter-spacing: 0.04em; text-transform: uppercase;">Start your <em style="display: block; text-transform: none; letter-spacing: 0; color: {{accent}};">inquiry</em></h2>
 <a class="btn" href="quote.html" style="border: 1px solid #E58AA6; background: #E58AA6; color: #1F1B19; text-decoration: none; padding: 18px 29px; font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase;">Request a Quote</a>
 </div>
 </div>
@@ -306,7 +443,24 @@ a{color:#A3134F}a:hover{color:#7A0E3B}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { i: 0 };
+    this.state = { i: 0, pal: 0, sig: -1, mon: new Date().getMonth() };
+    // ===== v4 settings =====
+    // Hero film slot: stays empty until La Raye sends footage. Set it to a file (e.g. 'assets/film/hero.mp4')
+    // and it plays behind the headline in place of the slideshow.
+    this.FILM = { hero: '' };
+  }
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!('IntersectionObserver' in window)) return;
+    // films load and play only while they are on screen
+    const vids = document.querySelectorAll('video[data-v4film]');
+    if (!vids.length) return;
+    const vo = new IntersectionObserver((es) => es.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting && !reduce) { v.muted = true; v.defaultMuted = true; v.playsInline = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.1 });
+    vids.forEach((v) => vo.observe(v));
   }
   renderVals() {
     const accent = this.props.accent ?? '#A3134F';
@@ -320,7 +474,95 @@ class Component extends DCLogic {
     const n = reviews.length;
     const i = this.state.i;
     const stripe = this.props.stripe ?? 'rose';
+    // ----- v4: shared pill style -----
+    const pillBase = 'font:inherit;font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;padding:13px 22px;min-height:44px;border-radius:0;cursor:pointer;display:inline-flex;align-items:center;';
+    const pill = (on) => pillBase + (on ? 'background:#E58AA6;color:#1F1B19;border:1px solid #E58AA6;' : 'background:rgba(250,246,240,.85);color:#1F1B19;border:1px solid #C9A97A;');
+    // ----- v4: signature bouquets -----
+    const sigList = [
+      { name: 'Spring brights', season: 'Best in spring', file: 'al-p142', pos: '50% 62%', alt: 'Bride holding a bouquet of coral peonies, Iceland poppies, ranunculus and mimosa', flowers: ['Coral peonies', 'Iceland poppies', 'Ranunculus', 'Mimosa'] },
+      { name: 'Jewel tones', season: 'Late summer into fall', file: 'al-p031', pos: '50% 60%', alt: 'Bride holding a bouquet of burgundy dahlias, red anthurium, peach ranunculus and garden roses', flowers: ['Dahlias', 'Anthurium', 'Ranunculus', 'Garden roses'] },
+      { name: 'Orchid cascade', season: 'Any time of year', file: 'al-p039', pos: '50% 55%', alt: 'Bride holding a cascading bouquet of white phalaenopsis orchids with ranunculus and roses', flowers: ['Phalaenopsis orchids', 'Oncidium orchids', 'Ranunculus', 'Roses'] },
+      { name: 'Soft garden', season: 'Late summer into fall', file: 'al-p030', pos: '35% 50%', alt: 'Bride holding a loose bouquet of cafe au lait dahlias, garden roses and trailing jasmine', flowers: ['Cafe au lait dahlias', 'Garden roses', 'Cosmos', 'Jasmine vine'] }
+    ];
+    const sg = this.state.sig;
+    const sig = sigList.map((b, k) => ({
+      name: b.name, season: b.season, flowers: b.flowers, alt: b.alt,
+      src: 'assets/v4/sig/' + b.file + '.jpg', pos: 'object-position:' + b.pos + ';',
+      cls: 'v4-card' + (k === sg ? ' on' : ''), open: k === sg,
+      aria: b.name + '. Show the flowers in this bouquet',
+      pick: () => this.setState({ sig: k === this.state.sig ? -1 : k })
+    }));
+    // ----- v4: palette picker, each palette carries one of her quote form looks -----
+    const dot = (c) => 'display:block;background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.55), rgba(255,255,255,0) 46%),' + c + ';';
+    const palList = [
+      { label: 'All white', look: 'ivory', dots: ['#FFFFFF', '#EFE8DA', '#C9D3BC'], photos: [
+        ['al-p093', 'Bride with an all-white bouquet of garden roses and ranunculus', '50% 45%'],
+        ['al-p063', 'Couple kissing between two columns of white flowers and greenery', '50% 40%'],
+        ['al-p077', 'Bride holding a white bouquet of roses and anemones', '50% 60%'],
+        ['nv-oak-04', 'Table runner of white hydrangeas, ranunculus and blush roses with candlelight', '50% 55%'] ] },
+      { label: 'Blush and peach', look: 'soft', dots: ['#F6D4D2', '#F4C1A5', '#EFE0CF'], photos: [
+        ['al-p073', 'Bride holding a bouquet of blush, peach and white roses', '50% 55%'],
+        ['al-p163', 'Couple standing beside an arch of blush and peach blooms', '50% 45%'],
+        ['al-p038', 'Bride in a veil holding a bouquet of pink, peach and coral blooms', '50% 60%'],
+        ['al-p054', 'Place setting beside a centerpiece of white and peach roses', '50% 35%'] ] },
+      { label: 'Sunset brights', look: 'bright', dots: ['#F26B3A', '#F7B32B', '#F0527A'], photos: [
+        ['al-p013', 'Bride holding a bouquet of orange poppies, coral peonies and yellow blooms', '50% 55%'],
+        ['al-p049', 'Couple kissing under an arch of orange, coral and white flowers in a vineyard', '50% 40%'],
+        ['al-p124', 'Groom kissing the bride, who holds a bouquet of coral, orange and yellow blooms', '50% 60%'],
+        ['al-p046', 'Bride and bridesmaids holding coral, pink and peach bouquets', '50% 64%'] ] },
+      { label: 'Pink and berry', look: 'bold', dots: ['#F06BA8', '#C2185B', '#8E2A6B'], photos: [
+        ['al-p131', 'Bride holding a bouquet of hot pink peonies, orange poppies and ranunculus', '50% 70%'],
+        ['al-p098', 'Couple holding a bouquet of red, pink and blue blooms', '50% 60%'],
+        ['al-p155', 'Pink peonies in gold stands over a pink place setting', '50% 40%'],
+        ['al-p135', 'Centerpiece of red and pink roses and dahlias on a gold table setting', '50% 38%'] ] },
+      { label: 'Wild and garden', look: 'wild', dots: ['#8DA66B', '#F2C94C', '#B79AD6'], photos: [
+        ['al-p012', 'Ceremony arch of wildflowers, lilies and roses on a lawn', '50% 45%'],
+        ['al-p027', 'Bride holding a trailing bouquet of coral peonies and lavender blooms', '50% 55%'],
+        ['al-p175', 'La Raye laughing with a garden bouquet of ranunculus and iris', '50% 45%'],
+        ['al-p143', 'Garden arrangement of peonies, roses and ranunculus beside an orange rotary phone', '50% 42%'] ] }
+    ];
+    const pi = this.state.pal;
+    const pal = {
+      sendHref: 'quote.html?look=' + palList[pi].look,
+      swatches: palList.map((p, k) => ({ label: p.label, on: k === pi, cls: 'v4-swb' + (k === pi ? ' on' : ''), pick: () => this.setState({ pal: k }), d1: dot(p.dots[0]), d2: dot(p.dots[1]), d3: dot(p.dots[2]) })),
+      groups: palList.map((p, k) => ({
+        cls: 'v4-pg' + (k === pi ? ' on' : ''), hidden: k !== pi,
+        style: 'opacity:' + (k === pi ? 1 : 0) + ';visibility:' + (k === pi ? 'visible' : 'hidden') + ';',
+        photos: p.photos.map((ph, j) => ({ cls: 'v4-pf v4-pf' + j, src: 'assets/v4/pal/' + ph[0] + '.jpg', srcset: 'assets/v4/pal/' + ph[0] + '.jpg 640w, assets/v4/pal/' + ph[0] + '-1000.jpg 1000w', sizes: ['(max-width: 760px) 92vw, 470px', '(max-width: 760px) 46vw, 340px', '(max-width: 760px) 46vw, 340px', '(max-width: 760px) 92vw, 700px'][j], alt: ph[1], pos: 'object-position:' + ph[2] + ';' }))
+      }))
+    };
+    // ----- v4: season calendar (Northern California, general florist guides) -----
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const BLOOMS = [
+      ['Anemones', 'Ranunculus', 'Hellebores', 'Tulips', 'Flowering branches'],
+      ['Ranunculus', 'Anemones', 'Tulips', 'Hellebores', 'Flowering branches'],
+      ['Ranunculus', 'Tulips', 'Anemones', 'Sweet peas', 'Flowering branches'],
+      ['Ranunculus', 'Sweet peas', 'Lilac', 'Tulips', 'The first peonies'],
+      ['Peonies', 'Garden roses', 'Ranunculus', 'Sweet peas'],
+      ['Peonies', 'Garden roses', 'Delphinium', 'Hydrangeas'],
+      ['Garden roses', 'Hydrangeas', 'Cosmos', 'Zinnias', 'The first dahlias'],
+      ['Dahlias', 'Garden roses', 'Hydrangeas', 'Zinnias', 'Sunflowers'],
+      ['Dahlias', 'Garden roses', 'Zinnias', 'Celosia', 'Cosmos'],
+      ['Dahlias', 'Chrysanthemums', 'Celosia', 'Amaranthus'],
+      ['Chrysanthemums', 'Late dahlias', 'Amaranthus', 'Berries and rose hips'],
+      ['Amaryllis', 'Hellebores', 'Anemones', 'Evergreens and berries']
+    ];
+    const SEASON = [0,0,1,1,1,2,2,2,3,3,3,0];
+    const calPhotos = [
+      ['al-p077', 'Bride holding a white bouquet of anemones and garden roses', '50% 55%'],
+      ['al-p175', 'La Raye laughing with a bouquet of ranunculus and iris', '50% 62%'],
+      ['nv-oak-03', 'Long table runner of white hydrangeas and blush roses', '50% 50%'],
+      ['al-p031', 'Bride holding a bouquet of deep red dahlias with peach and blush blooms', '50% 55%']
+    ];
+    const mo = this.state.mon, se = SEASON[mo];
+    const cal = {
+      name: MONTHS[mo], season: ['Winter', 'Spring', 'Summer', 'Fall'][se],
+      blooms: BLOOMS[mo].map((b, k, a) => ({ name: b, sep: k < a.length - 1 ? '\u00b7' : '' })),
+      months: MONTHS.map((m, k) => ({ short: m.slice(0, 3), full: m, on: k === mo, cls: 'v4-m' + (k === mo ? ' on' : ''), pick: () => this.setState({ mon: k }) })),
+      photos: calPhotos.map((ph, k) => ({ src: 'assets/v4/cal/' + ph[0] + '.jpg', alt: ph[1], pos: 'object-position:' + ph[2] + ';', hidden: k !== se, style: 'opacity:' + (k === se ? 1 : 0) + ';' }))
+    };
     return {
+      sig, pal, cal, film: this.FILM,
       stripe,
       accent,
       review: reviews[i],
