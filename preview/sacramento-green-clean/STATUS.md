@@ -58,3 +58,11 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Big quote band over real footage of curtains in a breeze. A customer quote rotates in the hero. Hero and closing photos settle in slowly. Photos beside the steps and behind the close. Sydney's "relief" quote sits by the booking form. Header stays on screen on desktop.
 - Ten reviewers quoted once each, all checked word for word on the live Angi page Dec 21. Jon okays them before launch.
 - Dec 21, 11:20 PM: Garrison found "You are about to let a stranger into your house." a little much. Headline is now "Be picky about who cleans your home." with "Ask the hard questions. Our customers already answered them." The four questions and quotes are unchanged.
+## Round 11 (Dec 21 2026, 11:45 PM): same copy and order, a look of its own
+- Garrison: copy and structure are better, but it reads bland, creativity absent, font boring.
+- Headlines and customer quotes now in Young Serif (tested on the real hero against Gloock, Bricolage Grotesque and Besley). Body stays Schibsted Grotesk.
+- Green leads: deep green type and booking section, leaf green buttons with dark text, soft green section tint. The navy is gone.
+- The leaf from their logo sets the shapes: one swooping corner on the hero photo, two leaf corners on the other photos, the form and the buttons.
+- Photos wipe clean: each starts dull and hazy and a line sweeps across leaving it bright. Hero on load, steps photo and closing photo on scroll. Off for reduced motion.
+- Booking bar now floats off the bottom of the hero photo.
+- Copy, section order, quotes and the referral line (two spots) unchanged.
