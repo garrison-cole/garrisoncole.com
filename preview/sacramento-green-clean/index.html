@@ -63,21 +63,16 @@ header .btn{min-height:46px;padding:0 20px;font-size:1rem}
 .bar{grid-template-columns:1fr 1fr 1.250fr 1fr auto;box-shadow:0 -1px 0 rgba(16,36,46,.06)}
 .bar label+label{border-left:1px solid var(--rule)}.bar .btn{padding:0 38px}}
 @media(max-width:999px){.bar{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}.bar label{border-bottom:1px solid var(--rule);padding:14px 4px 12px}.bar label:nth-child(even){border-left:1px solid var(--rule);padding-left:18px}.bar .btn{grid-column:1/-1;margin:18px 0 4px;border-radius:4px;height:58px;min-height:58px}.bar{border-bottom:0}.bar select{font-size:1.0625rem;padding-right:17px;background-position:right 0 center}.bar label:nth-child(even){padding-left:14px}}
-.ref{font-size:.9375rem;color:var(--ink);padding-top:14px}
 
-.proof .top{display:grid;gap:40px}
-@media(min-width:900px){.proof .top{grid-template-columns:1.450fr 1fr;gap:60px;align-items:end}}
-.proof h2{font-size:clamp(2.200rem,5.200vw,4.500rem);max-width:9.500em;}.proof h2 span{white-space:nowrap}
-.rate{display:flex;gap:24px;align-items:center}
-.rate b{font-weight:600;font-size:clamp(4.200rem,7vw,6rem);line-height:.8;letter-spacing:-.055em;color:var(--blue)}
-.st{position:relative;display:inline-block;font-size:1.350rem;letter-spacing:2px;line-height:1;color:#D3DCDF}
-.st::before{content:"★★★★★";position:absolute;left:0;top:0;width:92%;overflow:hidden;color:var(--green)}
-.rate p{margin-top:6px;line-height:1.5}
-
-.pts{display:grid;margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--ink)}
-.pts li{padding:24px 0;border-bottom:1px solid var(--rule)}
-.pts p{color:var(--mute);margin-top:4px}
-@media(min-width:900px){.pts{grid-template-columns:1fr 1fr;column-gap:60px}.pts li{display:grid;grid-template-columns:1fr 1fr;gap:24px}.pts p{margin:0}}
+blockquote{margin:0}cite,.lead figcaption{font-style:normal;color:var(--mute);font-size:1rem}
+.lead blockquote{font-weight:600;font-size:clamp(2.600rem,6.300vw,5.600rem);letter-spacing:-.036em;line-height:1.03;text-wrap:balance;max-width:13ch;text-indent:-.42em;padding-left:.42em;margin-left:-.42em}
+.lead figcaption{margin-top:20px;font-size:1.0625rem}
+.quotes{display:grid;margin-top:clamp(44px,5vw,76px);border-top:1px solid var(--ink)}
+.quotes li{padding:26px 0 28px;border-bottom:1px solid var(--rule)}
+.quotes blockquote{font-size:clamp(1.200rem,1.750vw,1.500rem);font-weight:500;line-height:1.35;letter-spacing:-.018em;text-wrap:balance}
+.quotes cite{display:block;margin-top:10px}
+@media(min-width:760px){.quotes{grid-template-columns:1fr 1fr;column-gap:60px}}
+.all{margin-top:30px}.all b{font-weight:600}
 
 .rooms{background:var(--tint)}
 .rgrid{display:grid;margin-top:clamp(34px,4vw,56px)}
@@ -121,7 +116,7 @@ fieldset{border:0;margin:26px 0 0;padding:0;min-width:0}legend{font-weight:600;p
 .x{display:grid;gap:10px 28px}@media(min-width:600px){.x{grid-template-columns:1fr 1fr}}
 .x label{display:flex;gap:11px;align-items:center;cursor:pointer}.x input{width:20px;height:20px;margin:0;accent-color:var(--blue)}
 form .btn{width:100%;margin-top:30px;min-height:60px}
-form .ref{padding-top:14px}form [data-fine]{font-size:.9375rem;margin-top:6px}
+form [data-fine]{font-size:.9375rem;margin-top:14px}form [data-fine]:empty{display:none}
 
 .info .g{display:grid;gap:56px}
 @media(min-width:900px){.info .g{grid-template-columns:1.350fr 1fr;gap:80px}}
@@ -172,20 +167,17 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
       <a class="btn" href="#request" data-track="request">Book a cleaning</a>
     </div></div>
   </div>
-  <p class="w ref">Sacramento Green Clean is a referral agency.</p>
 </section>
 
 <section class="proof" id="reviews" aria-label="Reviews"><div class="w">
-  <div class="top">
-    <div><h2>More than 340 <span>five-star reviews.</span></h2></div>
-    <div class="rate"><b>4.6</b><div><span class="st" aria-hidden="true">★★★★★</span><p>Our average across 463 reviews on Angi.<br><a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p></div></div>
-  </div>
-  <ul class="pts">
-    <li><h3>The house comes back spotless</h3><p>Down to the baseboards and the spots behind the furniture.</p></li>
-    <li><h3>Cleaners show up on time</h3><p>The day and time you agreed on is when the work gets done.</p></li>
-    <li><h3>Calls and texts get answered</h3><p>You reach the family that runs the business, and you hear back.</p></li>
-    <li><h3>They keep coming back</h3><p>Some families have had their home on the schedule for years.</p></li>
+  <figure class="lead"><blockquote>“My house has never been so clean.”</blockquote><figcaption>Jerry J., on Angi</figcaption></figure>
+  <ul class="quotes">
+    <li><blockquote>“House looks great, my wife is very pleased.”</blockquote><cite>Eric B.</cite></li>
+    <li><blockquote>“Each time they come, the house is truly spotless.”</blockquote><cite>Sydney D.</cite></li>
+    <li><blockquote>“They were fast, efficient and paid attention to detail!”</blockquote><cite>Stacey B.</cite></li>
+    <li><blockquote>“They are always on time, very communicative and flexible…”</blockquote><cite>Molly M.</cite></li>
   </ul>
+  <p class="all"><b>4.6 stars across 463 reviews on Angi.</b> <a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p>
 </div></section>
 
 <section class="rooms" id="covered" aria-label="What gets cleaned"><div class="w">
@@ -220,7 +212,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
     <fieldset><legend>Anything extra?</legend><div class="x"><label><input type="checkbox" name="add" value="Windows">Windows</label><label><input type="checkbox" name="add" value="Floors and waxing">Floors and waxing</label><label><input type="checkbox" name="add" value="Blinds and shades">Blinds and shades</label><label><input type="checkbox" name="add" value="Post-construction cleanup">Post-construction cleanup</label></div></fieldset>
     <div class="f" style="margin-top:26px"><label>How did you hear about us?<select name="heard" ><option>Pick one</option><option>A neighbor or friend</option><option>Google</option><option>Angi</option><option>Facebook</option><option>Somewhere else</option></select></label></div>
     <button class="btn" type="submit" data-track="request">Book a cleaning</button>
-    <p class="ref">Sacramento Green Clean is a referral agency.</p><p data-fine aria-live="polite"></p>
+    <p data-fine aria-live="polite"></p>
   </form>
 </div></section>
 

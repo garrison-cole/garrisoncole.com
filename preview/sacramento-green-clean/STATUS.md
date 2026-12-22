@@ -48,3 +48,7 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 ## Round 8 (Dec 21 2026): reviews section leads with the good
 - Garrison: the star chart highlighted the bad reviews. Chart and "9 out of 10" headline are out.
 - Now "More than 340 five-star reviews." (74% of 463 on Angi, read Dec 21) beside 4.6 and the Angi link. Recheck both numbers at launch.
+## Round 9 (Dec 21 2026): real customer quotes, referral line trimmed
+- Garrison asked for actual quotes. Five short ones from Angi, checked word for word on the live page Dec 21. They replace the five-star headline, the big 4.6 and the four paraphrased points.
+- Referral line went from four places to two: the "Who does the cleaning?" answer and the footer. The other pages keep it in the footer.
+- Before launch: Jon okays using the quotes.
