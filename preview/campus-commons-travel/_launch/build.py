@@ -49,7 +49,8 @@ if bad: stop(bad)
 MARK = OUT.rstrip(os.sep) + '.launch-build'   # sits beside the folder, so it never ships
 if OUT == SRC or OUT.startswith(SRC + os.sep) or SRC.startswith(OUT + os.sep): stop(['Pick an output folder outside the preview.'])
 if os.path.isdir(OUT) and os.listdir(OUT):
-    if not os.path.exists(MARK): stop(['%s has files in it that this script did not make. Pick an empty folder.' % OUT])
+    ours = os.path.exists(MARK) and all(os.path.exists(os.path.join(OUT, f)) for f in ('index.html', '_headers', 'sitemap.xml'))
+    if not ours: stop(['%s has files in it that this script did not make. Pick an empty folder.' % OUT])
     shutil.rmtree(OUT)
 os.makedirs(OUT, exist_ok=True)
 write(MARK, MODE + '\n')
