@@ -57,3 +57,4 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - New section after the hero: "You're about to let a stranger into your house." Four worries, each answered by a real Angi quote, then a Book button.
 - Big quote band over real footage of curtains in a breeze. A customer quote rotates in the hero. Hero and closing photos settle in slowly. Photos beside the steps and behind the close. Sydney's "relief" quote sits by the booking form. Header stays on screen on desktop.
 - Ten reviewers quoted once each, all checked word for word on the live Angi page Dec 21. Jon okays them before launch.
+- Dec 21, 11:20 PM: Garrison found "You are about to let a stranger into your house." a little much. Headline is now "Be picky about who cleans your home." with "Ask the hard questions. Our customers already answered them." The four questions and quotes are unchanged.
