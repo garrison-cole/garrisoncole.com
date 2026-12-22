@@ -1,0 +1,9 @@
+# Campus Commons Travel
+# Everyone may read the site, search engines and AI search included.
+# The site depends on these getting through: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User,
+# PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User, Applebot.
+
+User-agent: *
+Allow: /
+#TRAINING#
+Sitemap: https://www.campuscommonstravel.com/sitemap.xml

@@ -1,4 +1,29 @@
-/* Campus Commons Travel: phone menu and preview forms (forms send nothing until launch) */
+/* Campus Commons Travel: phone menu, page motion and forms.
+   Forms: with no form key on the page (the preview) they show the thank-you and send nothing.
+   The launch script adds <meta name="cct-form-key">, and then they send through Web3Forms. */
+var cctForm = (function () {
+  var m = document.querySelector('meta[name="cct-form-key"]');
+  var key = m ? m.getAttribute('content') : '';
+  var busy = false;
+  return {
+    live: !!m,
+    send: function (fields, ok, fail) {
+      if (!m) { ok(); return; }
+      if (busy) return;
+      if (!key || typeof fetch !== 'function') { fail(); return; }
+      busy = true;
+      var data = { access_key: key, from_name: 'Campus Commons Travel website', botcheck: '' };
+      Object.keys(fields).forEach(function (k) { if (fields[k]) data[k] = fields[k]; });
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+      fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error('not sent'); }); })
+        .then(function () { clearTimeout(t); busy = false; ok(); }, function () { clearTimeout(t); busy = false; fail(); });
+    },
+    failed: "That didn't go through, and your note is still here. Try again, or call Rob at (916) 222-1625.",
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  };
+})();
 (function () {
   var btn = document.querySelector('header .cct-menu-btn');
   var menu = document.getElementById('cct-menu');
@@ -42,7 +67,18 @@
       box.innerHTML = signup
         ? '<p class="t" style="font-family:\'Noto Serif Display\',Georgia,serif;font-size:30px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">The next postcard is on its way to you.</p>'
         : '<p class="t" style="font-family:\'Noto Serif Display\',Georgia,serif;font-size:36px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">Rob will be in touch personally.</p>';
-      f.parentNode.replaceChild(box, f);
+      if (!cctForm.live) { f.parentNode.replaceChild(box, f); return; }
+      var v = function (sel) { var el = f.querySelector(sel); return el ? el.value.trim() : ''; };
+      var name = v('#c-name'), email = v('input[type=email]'), phone = v('input[type=tel]');
+      var msg = f.querySelector('.cct-form-err');
+      if (!msg) { msg = document.createElement('p'); msg.className = 'cct-form-err'; msg.setAttribute('role', 'alert'); msg.style.cssText = 'margin:0;flex:1 1 100%;font-size:15px'; f.appendChild(msg); }
+      msg.textContent = '';
+      if (signup && !cctForm.email(email)) { msg.textContent = 'Add your email address so the postcard can find you.'; return; }
+      if (!signup && (!name || (!phone && !cctForm.email(email)))) { msg.textContent = 'Add your name and an email or phone so Rob can reach you.'; return; }
+      b.disabled = true;
+      cctForm.send(signup ? { subject: 'Journal signup from the website', email: email }
+        : { subject: 'Website note from ' + name, name: name, email: email, phone: phone, where: v('textarea') },
+        function () { f.parentNode.replaceChild(box, f); }, function () { b.disabled = false; msg.textContent = cctForm.failed; });
     };
     b.addEventListener('click', done);
     f.addEventListener('submit', done);
@@ -158,7 +194,12 @@
         '<div class="foot"><span>Planned by Rob Hill</span><span>Sacramento</span></div></div>' +
         '<div class="stub"><span class="lbl">No.</span><span class="no">' + no + '</span><img src="' + base + 'assets/seal.svg" alt=""></div></div>' +
         '<p style="margin:0;font-family:\'Noto Serif Display\',Georgia,serif;font-size:36px;line-height:1.1">Thank you, ' + esc(name.split(' ')[0]) + '.</p><p style="margin:0;color:#e2e7de">Rob will be in touch personally.</p>';
-      form.parentNode.replaceChild(done, form); done.focus();
+      if (cctForm.live && email && !cctForm.email(email) && !phone) { show(steps.length - 1); if (err) err.textContent = 'Check the email address so Rob can reach you.'; return; }
+      if (err) err.textContent = '';
+      if (send && cctForm.live) send.disabled = true;
+      cctForm.send({ subject: 'Journey request from ' + name, name: name, email: email, phone: phone, where: where, who: who, when: when, wish: val('c-wish'), request_number: no },
+        function () { form.parentNode.replaceChild(done, form); done.focus(); },
+        function () { if (send) send.disabled = false; if (err) err.textContent = cctForm.failed; });
     };
     form.addEventListener('submit', finish); if (send) send.addEventListener('click', finish);
     show(0);
