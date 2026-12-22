@@ -67,12 +67,13 @@ header .btn{min-height:46px;padding:0 20px;font-size:1rem}
 
 .proof .top{display:grid;gap:40px}
 @media(min-width:900px){.proof .top{grid-template-columns:1.450fr 1fr;gap:60px;align-items:end}}
-.proof .sub{margin-top:20px;font-size:1.150rem;max-width:34rem}
-.dist{display:grid;gap:9px;font-variant-numeric:tabular-nums}
-.dist li{display:grid;grid-template-columns:62px 1fr 44px;gap:14px;align-items:center;font-size:1rem;line-height:1.3}
-.dist i{height:8px;background:#E3EAEA;display:block;position:relative}
-.dist i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--v);background:var(--green)}
-.dist span:last-child{text-align:right;font-weight:600}
+.proof h2{font-size:clamp(2.200rem,5.200vw,4.500rem);max-width:9.500em;}.proof h2 span{white-space:nowrap}
+.rate{display:flex;gap:24px;align-items:center}
+.rate b{font-weight:600;font-size:clamp(4.200rem,7vw,6rem);line-height:.8;letter-spacing:-.055em;color:var(--blue)}
+.st{position:relative;display:inline-block;font-size:1.350rem;letter-spacing:2px;line-height:1;color:#D3DCDF}
+.st::before{content:"★★★★★";position:absolute;left:0;top:0;width:92%;overflow:hidden;color:var(--green)}
+.rate p{margin-top:6px;line-height:1.5}
+
 .pts{display:grid;margin-top:clamp(44px,5vw,72px);border-top:1px solid var(--ink)}
 .pts li{padding:24px 0;border-bottom:1px solid var(--rule)}
 .pts p{color:var(--mute);margin-top:4px}
@@ -176,9 +177,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 
 <section class="proof" id="reviews" aria-label="Reviews"><div class="w">
   <div class="top">
-    <div><h2>9 out of 10 reviews give us four stars or better.</h2>
-    <p class="sub">That's across 463 reviews on Angi. <a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p></div>
-    <ul class="dist" aria-label="Star ratings on Angi"><li><span>5 stars</span><i style="--v:74%"></i><span>74%</span></li><li><span>4 stars</span><i style="--v:16%"></i><span>16%</span></li><li><span>3 stars</span><i style="--v:7%"></i><span>7%</span></li><li><span>2 stars</span><i style="--v:1%"></i><span>1%</span></li><li><span>1 star</span><i style="--v:2%"></i><span>2%</span></li></ul>
+    <div><h2>More than 340 <span>five-star reviews.</span></h2></div>
+    <div class="rate"><b>4.6</b><div><span class="st" aria-hidden="true">★★★★★</span><p>Our average across 463 reviews on Angi.<br><a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p></div></div>
   </div>
   <ul class="pts">
     <li><h3>The house comes back spotless</h3><p>Down to the baseboards and the spots behind the furniture.</p></li>

@@ -45,3 +45,6 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - White page, one plain typeface, square edges, hairlines, big photos. No textures, tilts, props, pills or card rows.
 - A booking bar sits on the hero photo and fills in the full form lower down. Rooms swap one large photo.
 - Still on HOLD, not sent.
+## Round 8 (Dec 21 2026): reviews section leads with the good
+- Garrison: the star chart highlighted the bad reviews. Chart and "9 out of 10" headline are out.
+- Now "More than 340 five-star reviews." (74% of 463 on Angi, read Dec 21) beside 4.6 and the Angi link. Recheck both numbers at launch.
