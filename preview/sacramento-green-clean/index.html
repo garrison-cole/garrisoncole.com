@@ -180,6 +180,21 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 .js .qa li figure{opacity:0;transition:opacity .8s ease .4s}
 .js .qa li.in h3{opacity:1;transform:none}.js .qa li.in figure{opacity:1}}
 @keyframes edge{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
+header{background:rgba(240,245,234,.97)}
+.hero{background:var(--tint);padding-bottom:clamp(34px,5vw,48px)}
+@media(min-width:1000px){.hero{padding-bottom:96px}}
+@media(max-width:999px){.view .bar{padding:2px 16px 16px}}
+.ask{position:relative;background:var(--deep);color:#fff;border-radius:0 var(--lf) 0 0}
+.ask::before{content:"";position:absolute;top:0;right:0;width:var(--lf);height:var(--lf);background:var(--tint);z-index:-1}
+.ask h2{color:#fff}.ask .sub{color:#DCE8DD}
+.ask .qa h3{color:#CFE8A6}
+.ask .qa li{border-top-color:rgba(255,255,255,.2)}.ask .qa li:first-child{border-top-color:rgba(255,255,255,.65)}.ask .qa li:last-child{border-bottom-color:rgba(255,255,255,.2)}
+.ask figcaption{color:#BCD2C3}
+.book{border-radius:var(--lf) 0 0 0}
+.info{background:var(--tint)}
+.end{background:var(--tint)}.end .pan,.end .pan::before{background:var(--tint)}
+footer{background:var(--deep);color:#DCE8DD}
+.rl button{border-top-color:#C5D2C0}.rl li:last-child button{border-bottom-color:#C5D2C0}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img,.spin p{transition:none}}
 </style>
 </head>
@@ -237,7 +252,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 </div></section>
 
 <section class="how" id="how" aria-label="How it works"><div class="w g">
-  <div><h2>Matched with a cleaner who fits your home.</h2><div class="ph wipe" data-rv><img src="assets/steps.jpg" width="1800" height="1201" alt="A sunny living room, tidy and quiet" loading="lazy"><img class="hz" src="assets/steps.jpg" width="1800" height="1201" alt="" aria-hidden="true" loading="lazy"></div></div>
+  <div><h2>Matched with a cleaner who fits your home.</h2><div class="ph"><img src="assets/steps.jpg" width="1800" height="1201" alt="A sunny living room, tidy and quiet" loading="lazy"></div></div>
   <ol class="steps">
     <li><h3>Tell us about your home</h3><p>How big it is, how often you want it cleaned and anything extra. It takes about a minute.</p></li>
     <li><h3>We match you</h3><p>We pair you with an experienced cleaning professional who fits your home and your schedule.</p></li>
@@ -277,7 +292,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 </div></section>
 
 <section class="end" aria-label="Get started">
-  <div class="ph wipe" data-rv><img src="assets/close.jpg" width="1800" height="1013" alt="A bright white living room with the curtains drawn back" loading="lazy"><img class="hz" src="assets/close.jpg" width="1800" height="1013" alt="" aria-hidden="true" loading="lazy"></div>
+  <div class="ph"><img src="assets/close.jpg" width="1800" height="1013" alt="A bright white living room with the curtains drawn back" loading="lazy"></div>
   <div class="w"><div class="pan"><h2>Walk in Friday. <span>The weekend is yours.</span></h2>
   <div class="act"><a class="btn" href="#request" data-track="request">Book a cleaning</a><a class="tl" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a></div></div></div>
 </section>

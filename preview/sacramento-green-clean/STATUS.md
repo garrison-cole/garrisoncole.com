@@ -66,3 +66,4 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Photos wipe clean: each starts dull and hazy and a line sweeps across leaving it bright. Hero on load, steps photo and closing photo on scroll. Off for reduced motion.
 - Booking bar now floats off the bottom of the hero photo.
 - Copy, section order, quotes and the referral line (two spots) unchanged.
+- Dec 21, 11:50 PM: Garrison likes round 11. Two changes: the wipe now runs on the hero photo only (it felt rough further down), and the white space is filled with color. Hero and header sit on soft green, the customer answers section is deep green with a leaf corner, who and where and the closing panel are soft green, the footer is deep green. Copy and order unchanged.
