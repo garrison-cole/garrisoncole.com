@@ -19,8 +19,8 @@ STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/sto
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
 # Dec 22 2026 websites layout: slim form with Garrison beside it, the calendar behind one line, work right after the form.
-# It builds into next/ only. Flip WEB_DEC22_LIVE to True after Garrison's yes, then build the two websites pages with --live.
-WEB_DEC22_LIVE = False
+# Live since Dec 22 2026, 2:45 PM PT, on Garrison's yes. Build the two websites pages with --live --only=websites,websites-sacramento.
+WEB_DEC22_LIVE = True
 WEB_DEC22 = (not LIVE) or WEB_DEC22_LIVE
 V = "20261222a" if WEB_DEC22 else "20261219d"   # cache tag for b/site.css and b/lp2.js
 ONLY = [a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")]   # --only=websites,websites-sacramento
