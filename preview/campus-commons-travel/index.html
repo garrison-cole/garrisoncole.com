@@ -42,7 +42,7 @@ a{color:#022d14}a:hover{color:#011a0b}
 img,video{max-width:100%}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f89702;outline-offset:3px}
 p,h1,h2,h3,.tile span{text-wrap:balance}
-@media (max-width: 700px){#reel-toggle{min-height:40px !important;padding:0 14px !important;font-size:11px !important;border-color:rgba(255,255,255,.45) !important;background:transparent !important}}
+@media (max-width: 700px){#reel-toggle,#aurora-toggle{min-height:40px !important;padding:0 14px !important;font-size:11px !important;border-color:rgba(255,255,255,.45) !important;background:transparent !important}}
 .eyebrow::before{content:"";display:inline-block;width:6px;height:6px;margin:0 14px 2px 0;background:#f89702;transform:rotate(45deg);vertical-align:middle}
 .rule{display:flex;align-items:center;justify-content:center;gap:14px;width:min(70vw,300px)}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,rgba(248,151,2,0),#f89702)}
@@ -209,13 +209,15 @@ html{scroll-behavior:auto}
 </section>
 
 <section style="position: relative; display: flex; align-items: flex-end; min-height: clamp(480px, 44vw, 640px); overflow: hidden; background: #022d14; color: #FFFFFF">
-<img loading="lazy" decoding="async" src="assets/v2/aurora-900.jpg" srcset="assets/v2/aurora-900.jpg 900w, assets/v2/aurora-1600.jpg 1600w, assets/v2/aurora-2400.jpg 2400w" sizes="100vw" alt="The northern lights reflected in a still Arctic lake" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%" width="900" height="408">
-<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(1, 26, 11, 0.9) 0%, rgba(1, 26, 11, 0.62) 46%, rgba(1, 26, 11, 0.1) 100%)"></div>
+<img loading="lazy" decoding="async" src="assets/v2/aurora-moving-poster.jpg" alt="The northern lights swirling across a starry Arctic sky" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover" width="1600" height="800">
+<video data-aurora data-desk="assets/v2/aurora-moving.mp4" data-phone="assets/v2/aurora-moving-phone.mp4" poster="assets/v2/aurora-moving-poster.jpg" muted loop playsinline preload="none" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(0deg, rgba(1, 26, 11, 0.85) 0%, rgba(1, 26, 11, 0.45) 42%, rgba(1, 26, 11, 0) 80%)"></div>
 <div style="position: relative; width: 100%; box-sizing: border-box; padding: 180px 5% 72px; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #f7f0e1; text-shadow: 0 1px 12px rgba(1, 26, 11, 0.8)">Northern lights &middot; The Arctic Circle</p>
 <h2 style="margin: 0; max-width: 980px; font-family: 'Noto Serif Display', Georgia, serif; font-weight: 500; font-size: clamp(36px, 5vw, 76px); line-height: 1.02; text-shadow: 0 2px 24px rgba(1, 26, 11, 0.5)">You’ll want to stay up <em style="font-style: italic; font-weight: 400">for this one.</em></h2>
 <a href="#contact" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #FFFFFF">Plan yours</a>
 </div>
+<button type="button" id="aurora-toggle" aria-pressed="false" style="position: absolute; right: 5%; bottom: 72px; min-height: 44px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 0; background: rgba(1, 26, 11, 0.55); color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer">Pause</button>
 </section>
 
 <section id="ways" class="pad" style="padding: 120px 5%">
@@ -444,6 +446,24 @@ label();
 })();
 </script>
 
+<script>
+/* Northern lights: the clip loads only when the section scrolls near, plays while on screen, and has its own Pause. */
+(function () {
+var v = document.querySelector('video[data-aurora]');
+if (!v) return;
+var btn = document.getElementById('aurora-toggle');
+var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var paused = reduce, visible = false;
+v.muted = true; v.defaultMuted = true;
+function ensure() { if (!v.getAttribute('src')) { var small = false; try { small = window.matchMedia('(max-width: 700px)').matches; } catch (e) {} v.src = small ? v.getAttribute('data-phone') : v.getAttribute('data-desk'); } }
+function sync() { try { if (paused || !visible || document.hidden) v.pause(); else { ensure(); var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {} }
+function label() { if (btn) { btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused ? 'true' : 'false'); } }
+if (btn) btn.addEventListener('click', function () { paused = !paused; label(); sync(); });
+if (typeof IntersectionObserver === 'function') { new IntersectionObserver(function (en) { visible = en[0].isIntersecting; sync(); }, { rootMargin: '200px 0px', threshold: 0 }).observe(v); } else { visible = true; sync(); }
+document.addEventListener('visibilitychange', sync);
+label();
+})();
+</script>
 <script src="site.js" defer></script>
 </body>
 </html>
