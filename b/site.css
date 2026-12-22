@@ -378,3 +378,36 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Dec 22 2026: the slim form on the websites pages. One row on a desktop, Garrison beside the ask,
+   and the calendar behind one line under it. Every rule here is new, so pages on the older layout do not change. */
+.start-sec{padding-bottom:clamp(30px,4.5vw,56px)}
+.start-slim{padding:clamp(16px,2.4vw,24px)}
+.start-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.start-me{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.start-slim h2{margin:0 0 3px;font-size:clamp(20px,16px + 1vw,26px);line-height:1.15}
+.start-who{margin:0;max-width:44em;color:var(--muted);font-size:15px;line-height:1.4}
+.start-slim .start-fields{gap:10px}
+.start-slim input[type=text],.start-slim input[type=tel]{height:48px}
+.start-slim .start-foot{margin-top:12px}
+.start-slim .start-foot .btn{min-height:48px}
+.start-slim .start-note{margin-top:10px;font-size:14px}
+.start-slim #more-form,.start-slim #more-done{max-width:640px}
+@media (min-width:860px){
+  .start-slim #start-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) auto;gap:0 12px;align-items:end}
+  .start-slim #start-form .start-fields{display:contents}
+  .start-slim #start-form .start-foot{margin-top:0}
+  .start-slim #start-form .start-foot .btn{min-width:0}
+  .start-slim #start-form .start-note,.start-slim #start-form .start-out{grid-column:1/-1}
+}
+.zoom{margin-top:12px}
+.zoom summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;list-style:none;color:var(--muted);font-size:16px}
+.zoom summary::-webkit-details-marker{display:none}
+.zoom summary b{color:var(--ink);font-weight:700}
+.zoom summary span{text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:5px;text-decoration-thickness:2px}
+.zoom summary::after{content:"+";flex:none;color:var(--ink);font-weight:800;font-size:20px;line-height:1}
+.zoom[open] summary::after{content:"\2212"}
+.zoom-in{margin-top:12px}
+@media (max-width:520px){.start-top{align-items:flex-start}.start-me{margin-top:3px}}
+.sites-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:22px}
+.sites-foot .pull{flex:1 1 280px;max-width:34em;margin:0}

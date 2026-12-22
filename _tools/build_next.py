@@ -18,7 +18,13 @@ LIVE = "--live" in sys.argv
 STORM_PREVIEW = "--storm" in sys.argv  # Storm Front preview build into next/storm/ (Dec 7 2026)
 OUT = ROOT if LIVE else os.path.join(ROOT, "next", "storm") if STORM_PREVIEW else os.path.join(ROOT, "next")
 P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the other new pages live
-V = "20261219d"                        # cache tag for b/site.css and b/lp2.js
+# Dec 22 2026 websites layout: slim form with Garrison beside it, the calendar behind one line, work right after the form.
+# It builds into next/ only. Flip WEB_DEC22_LIVE to True after Garrison's yes, then build the two websites pages with --live.
+WEB_DEC22_LIVE = False
+WEB_DEC22 = (not LIVE) or WEB_DEC22_LIVE
+V = "20261222a" if WEB_DEC22 else "20261219d"   # cache tag for b/site.css and b/lp2.js
+ONLY = [a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")]   # --only=websites,websites-sacramento
+ONLY = set(ONLY[0]) if ONLY else None
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
 # Empty set: no page changes at all. Live pages join only after Garrison's yes at each gate.
 STORM_LIVE = {"websites", "websites-sacramento", "growth", "growth-sacramento", "coach", "home"}
@@ -211,6 +217,27 @@ def start_block():
 </div>
 </div></section>
 '''
+def start_slim(who_line, cal_body):
+    '''Dec 22 2026: the same form as start_block(), one row on a desktop, with Garrison's photo beside the ask.
+    The calendar sits behind one line under it and loads only when that line is opened.'''
+    full = start_block()
+    form = full[full.index('<form id="start-form"'):full.index('<p class="start-done" id="more-done"')]
+    done = full[full.index('<p class="start-done" id="more-done"'):full.index('</div>\n</div></section>')]
+    form = form.replace(f'<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button><p class="start-note">I text you back the same day, 7am to 7pm.</p></div>',
+                        f'<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button></div>\n<p class="start-note">I text you back the same day, 7am to 7pm.</p>', 1)
+    assert form.count('<p class="start-note">I text you back the same day, 7am to 7pm.</p>') == 1 and '</div>\n<p class="start-note">I text you' in form
+    return f'''<section class="sec start-sec" id="start-site" aria-labelledby="start-h"><div class="wrap">
+<div class="start start-slim">
+<div class="start-top"><img class="start-me" src="/garrison-112.webp" alt="Garrison Cole" width="56" height="56" decoding="async">
+<div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="start-who">{e(who_line)}</p></div></div>
+{form}{done}</div>
+<details class="zoom" id="book" data-cal><summary><span><b>Complicated build?</b> Pick a time on Zoom.</span></summary>
+<div class="book-grid zoom-in">
+<div><p class="sub">{cal_body}</p><p class="bring">If someone else helps you decide, bring them.</p></div>
+<div class="cal-box"><div id="cal-inline"></div><div class="cal-fallback"><p class="sub">The calendar didn’t load.</p><a class="btn" href="https://cal.com/garrison-cole/call">Pick a time on Cal.com</a></div></div>
+</div></details>
+</div></section>
+'''
 def book(h, body, kicker="", arc=True):
     CALARC = S("data-storm-arc") if arc else ""
     k = f'<span class="tag">{e(kicker)}</span>' if kicker else ""
@@ -304,6 +331,7 @@ def end():
     return "</body>\n</html>\n"
 
 def write(name, text):
+    if ONLY is not None and name not in ONLY: return
     if ' data-storm="' in text[:600]:
         text = text.replace('<section class="hero">', '<section class="hero">' + sky_html("hero"), 1)
         text = re.sub(r'(<section class="close"[^>]*>)', lambda m: m.group(1) + sky_html("close"), text, count=1)
@@ -314,7 +342,7 @@ def write(name, text):
 
 # ---------- 1. Websites ----------
 WEB_QA = [
-    ("What does it cost?", "One flat price. You hear it before I start, and you pay nothing until you like your finished site. If you want hosting and updates handled after launch, that’s a flat monthly."),
+    ("What does it cost?", "It depends on what your site needs, like forms or tracking. You hear the number before I start, and you pay nothing until you like the finished site." if WEB_DEC22 else "One flat price. You hear it before I start, and you pay nothing until you like your finished site. If you want hosting and updates handled after launch, that’s a flat monthly."),
     ("How much of my time does it take?", "A few texts while I build, and a short call if your build needs one. I write the words."),
     ("Who do I call when something needs changing?", "Me. Same number, same person."),
 ]
@@ -353,19 +381,33 @@ def websites(sac=False):
 {RISK}
 </div></section>
 '''
-    h += start_block()
-    h += book("Complicated build? Let’s talk on Zoom instead.", e(cal_body))
-    h += f'''<section class="sec sec-s" id="sites" aria-labelledby="sites-h"><div class="wrap">
+    sites_open = f'''<section class="sec sec-s" id="sites" aria-labelledby="sites-h"><div class="wrap">
 <h2 id="sites-h">Open a site I built.</h2>
 <p class="sub">Website design for contractors, trades and other owner-run local businesses. Every site is built to get you the call or the quote request, even while you’re on a job.</p>
 <div class="sites sites-3">
-<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
+'''
+    cards_old = f'''<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
 <article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
 <article class="site"><img class="shot"{S("data-storm-dim")} src="/work-engine-800.webp" srcset="/work-engine-800.webp 800w, /work-engine-1600.webp 1600w" sizes="(min-width: 1000px) 350px, (min-width: 760px) 540px, 92vw" width="800" height="500" alt="The small engine repair site" loading="lazy" decoding="async"><div class="body"><h3>Small engine repair, Napa.</h3><button class="btn btn-ink btn-sm" type="button" data-site="engine" data-src="/preview/small-displacement/" data-label="Small engine repair, Napa">Open the site</button><p class="site-q"><q>You pretty much nailed it.</q><small>Local business owner. Live four days after our first call.</small></p></div></article>
 </div>
 <p style="margin:22px 0 0"><a class="btn" href="{START_HREF}">{START_LABEL}</a></p>
-</div></section>
 '''
+    cards_new = f'''<article class="site"{S("data-storm-arc")}><img class="shot"{S("data-storm-dim")} src="/work-engine-800.webp" srcset="/work-engine-800.webp 800w, /work-engine-1600.webp 1600w" sizes="(min-width: 1000px) 350px, (min-width: 760px) 540px, 92vw" width="800" height="500" alt="The small engine repair site" loading="lazy" decoding="async"><div class="body"><h3>Small engine repair, Napa.</h3><button class="btn btn-ink btn-sm" type="button" data-site="engine" data-src="/preview/small-displacement/" data-label="Small engine repair, Napa">Open the site</button><p class="site-q"><q>You pretty much nailed it.</q><small>Local business owner. Live four days after our first call.</small></p></div></article>
+<article class="site"{S("data-storm-soft")}><img class="shot"{S("data-storm-dim")} src="/work-florist-v2-800.webp" srcset="/work-florist-v2-800.webp 800w, /work-florist-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The wedding florist site" loading="lazy" decoding="async"><div class="body"><h3>Wedding florist, Auburn.</h3><button class="btn btn-ink btn-sm" type="button" data-site="florist" data-src="/preview/the-blonde-bouquet/" data-label="Wedding florist, Auburn">Open the site</button>{site_said(LARAYE, "The finished website is absolutely incredible, and I honestly couldn’t have asked for it to look any better!")}</div></article>
+<article class="site"><img class="shot"{S("data-storm-dim")} src="/work-coaching-v2-800.webp" srcset="/work-coaching-v2-800.webp 800w, /work-coaching-v2-1600.webp 1600w" sizes="(min-width: 760px) 540px, 92vw" width="800" height="500" alt="The coaching company site" loading="lazy" decoding="async"><div class="body"><h3>Coaching company.</h3><button class="btn btn-ink btn-sm" type="button" data-site="coaching" data-src="/preview/freelyfit/" data-label="Coaching company">Open the site</button>{site_said(AVERY, "He is deeply dedicated to your success, incredibly reliable & great at what he does.")}</div></article>
+</div>
+<div class="sites-foot"><a class="btn" href="{START_HREF}">{START_LABEL}</a><figure class="pull pull-l"><q>It’s definitely the nicest working ‘coming soon’ page I’ve had on a website.</q><small>Local business owner.</small></figure></div>
+'''
+    sites_close = '''</div></section>
+'''
+    if WEB_DEC22:
+        who_line = "I’m Garrison. I live in Roseville and build every site myself. When you send this, I’m the one who texts you back."
+        h += start_slim(who_line, e(cal_body))
+        h += sites_open + cards_new + sites_close
+    else:
+        h += start_block()
+        h += book("Complicated build? Let’s talk on Zoom instead.", e(cal_body))
+        h += sites_open + cards_old + sites_close
     h += who(" I’ve spent eight years in sales and marketing, so your site gets built by someone who knows what a customer asks before they call. " + GROWTH_CLAIM + " I live in Roseville with my wife and our son. I build every site myself, and when you text, I’m the one who answers.")
     h += qa(rows)
     town_q = ([("Do you do web design in Sacramento?", "Yes. Web design and website design for owner-run businesses in Sacramento, Elk Grove, Rancho Cordova and Folsom. I’m glad to meet in person in Sacramento."),

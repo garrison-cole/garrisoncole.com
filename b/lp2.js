@@ -286,6 +286,17 @@ let said = "";
 /* ---------- The calendar. Loads on the visitor's first move, or once the page is idle. ---------- */
 function startCalendar() {
   const box = $("#cal-inline"); if (!box) return;
+  /* Dec 22 2026: on the websites pages the calendar sits behind one line. It loads only when that line is opened. */
+  const fold = box.closest("details[data-cal]");
+  if (fold) {
+    let loaded = false;
+    const open = () => { if (!fold.open || loaded) return; loaded = true; track("cal_open"); loadCal(); };
+    const byHash = () => { if (location.hash === "#book") { fold.open = true; open(); } };
+    fold.addEventListener("toggle", open);
+    window.addEventListener("hashchange", byHash);
+    byHash();
+    return;
+  }
   let started = false;
   const evs = ["scroll", "touchstart", "pointerdown", "pointermove", "keydown"];
   const go = () => {
