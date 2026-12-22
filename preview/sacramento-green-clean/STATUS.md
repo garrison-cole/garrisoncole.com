@@ -29,3 +29,8 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - "How often" is now four cards that fill in the request form. Call and Text buttons float on desktop.
 - Leaf video removed. No Solara wording, photos or prices used. Section 4 wording rules unchanged.
 - HOLD: Garrison is not sending the link yet. Target is the week of Dec 28. Previous version: 749c9c8.
+## Round 5 (Dec 21 2026): reputation-led copy, from Garrison's voice notes
+- Reviews moved right under the hero. Count corrected to 463 (Angi, read live Dec 21; page had said 485). The 4.7 category line came off because Angi no longer shows it.
+- Out: "Yes, even the room you keep shut", "Retire the Saturday mop", "Go ahead, read the label" and the cute frequency lines.
+- Buttons say "Book a cleaning". The form asks for best day and time, and the family confirms by call or text. Still sends nothing in the preview.
+- Previous version: c42ba23. Still on HOLD, not sent.

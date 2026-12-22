@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>House Cleaning in Roseville &amp; Sacramento | Sacramento Green Clean</title>
-<meta name="description" content="House cleaning around Roseville, Rocklin, Folsom and Sacramento from a family business serving homes since 2008. Request a cleaning today.">
+<meta name="description" content="House cleaning around Roseville, Rocklin, Folsom and Sacramento from a family business serving homes since 2008. Book a cleaning today.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Sacramento Green Clean | Homepage preview">
@@ -96,7 +96,7 @@ em{font-style:italic}
 @media(min-width:940px){.hero .hc{grid-template-columns:1.02fr .98fr;gap:56px}.shot>img{aspect-ratio:1.08/1}}
 
 /* how it works */
-.how{padding:88px 0;background:var(--soft)}
+.how{padding:92px 0}
 .how .top{display:grid;gap:22px;margin-bottom:40px}
 @media(min-width:900px){.how .top{grid-template-columns:1.15fr .85fr;align-items:end}}
 .how h2{max-width:15ch}
@@ -111,7 +111,7 @@ em{font-style:italic}
 .step p{color:var(--muted);font-size:.97rem}
 
 /* rooms */
-.rooms{padding:92px 0}
+.rooms{padding:92px 0;background:var(--soft)}
 .rooms .top{margin-bottom:40px}
 .rooms .top h2{margin-top:14px;max-width:16ch}
 .rooms .top h2 em{color:var(--leaf)}
@@ -152,13 +152,15 @@ em{font-style:italic}
 .note{background:var(--paper);color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 24px 60px rgba(31,77,58,.14);position:relative}
 @media(min-width:980px){.note{position:sticky;top:30px}}
 .note .tag{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
-.note .msg{font-family:var(--serif);font-size:1.7rem;line-height:1.25;margin:16px 0 22px;min-height:4.6em}
+.note .msg{font-family:var(--serif);font-size:1.7rem;line-height:1.25;margin:0 0 22px;min-height:3.8em}
 .fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
 .fields label{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700;color:var(--forest)}
 .fields input,.fields select{width:100%;font:500 1rem var(--sans);padding:13px 15px;border-radius:14px;border:1px solid rgba(31,77,58,.28);background:#fff;color:var(--ink)}
 .fields .full{grid-column:1/-1}
 .note .btn{width:100%;margin-top:16px}
 .note .refer{color:var(--ink);text-align:center}
+.trust{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-weight:700;font-size:.98rem;color:var(--forest);padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.trust .st{font-size:1.1rem}
 .note .fine{font-size:.84rem;color:var(--muted);margin-top:8px;text-align:center;min-height:1.3em}
 
 /* earth-friendly */
@@ -172,13 +174,21 @@ em{font-style:italic}
 
 /* reviews */
 .reviews{background:var(--mint);padding:84px 0}
-.reviews .wrap{display:grid;gap:34px;align-items:center}
-@media(min-width:900px){.reviews .wrap{grid-template-columns:auto 1fr auto}}
-.big{font-family:var(--serif);font-size:clamp(6rem,14vw,10rem);line-height:.8;color:var(--forest)}
-.reviews h2{font-size:clamp(2rem,4vw,3rem);color:var(--forest)}
-.reviews .st{font-size:1.7rem;margin:12px 0 10px;color:#C6D3C8}
-.reviews p{color:var(--muted);max-width:32rem}
+.rtop{display:grid;gap:22px 44px;align-items:center}
+@media(min-width:900px){.rtop{grid-template-columns:auto 1fr}}
+.big{font-family:var(--serif);font-size:clamp(6rem,13vw,9.4rem);line-height:.82;color:var(--forest)}
+.reviews h2{color:var(--forest);max-width:17ch}
+.reviews h2 em{color:var(--leaf-btn)}
+.reviews .st{font-size:1.7rem;margin:0 0 12px;color:#C6D3C8}
+.rcount{margin-top:14px;font-size:1.05rem;color:var(--muted)}
 .reviews .src{font-weight:700;color:var(--forest);text-underline-offset:4px}
+.said{margin:44px 0 18px;font-weight:700;font-size:1.1rem;color:var(--forest)}
+.praise{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+@media(min-width:640px){.praise{grid-template-columns:1fr 1fr}}
+@media(min-width:1020px){.praise{grid-template-columns:repeat(4,1fr)}}
+.praise li{background:#fff;border-radius:var(--r);padding:26px 24px 28px}
+.praise h3{font-size:1.45rem;color:var(--ink);margin-bottom:9px}
+.praise p{color:var(--muted);font-size:1rem;line-height:1.55}
 
 /* family (hidden until Jon sends a photo and two sentences) */
 .family{padding:110px 0;background:var(--paper)}
@@ -209,8 +219,8 @@ details p{padding:0 0 24px;color:var(--muted)}
 /* final */
 .final{padding:0 0 92px}
 .final .panel{background:var(--forest);color:#fff;text-align:center;border-radius:34px;padding:78px 26px}
-.final h2{max-width:14ch;margin:0 auto}
-.final h2 em{color:var(--sun)}
+.final h2{max-width:16ch;margin:0 auto}
+.final h2 em{color:var(--sun);display:block}
 .final p{color:#D3E3D8;margin:18px auto 30px;max-width:30rem}
 .final .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
@@ -268,12 +278,12 @@ footer .refer{margin-top:0;color:#fff}
       <span><b>Sacramento Green Clean</b><small>Family owned since 2008</small></span>
     </a>
     <nav class="nav" aria-label="Main">
+      <a class="lk" href="#reviews">Reviews</a>
       <a class="lk" href="#how">How it works</a>
       <a class="lk" href="#covered">What's covered</a>
-      <a class="lk" href="#reviews">Reviews</a>
       <a class="lk" href="#faq">FAQ</a>
       <a class="pill" href="tel:+19166950981" data-track="call" aria-label="Call 916-695-0981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg><span>916-695-0981</span></a>
-      <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
+      <a class="btn btn-leaf" href="#request" data-track="request">Book a cleaning</a>
     </nav>
   </div>
 </header>
@@ -285,7 +295,7 @@ footer .refer{margin-top:0;color:#fff}
       <h1>Come back to a <em>clean home.</em></h1>
       <p class="lede">It's Friday at 5:30. You open the door, drop your keys and there's nothing left to do. The weekend is yours.</p>
       <div class="cta">
-        <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
+        <a class="btn btn-leaf" href="#request" data-track="request">Book a cleaning</a>
         <a class="btn btn-line" href="tel:+19166950981" data-track="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call or text 916-695-0981</a>
       </div>
       <p class="refer">Sacramento Green Clean is a referral agency.</p>
@@ -294,8 +304,28 @@ footer .refer{margin-top:0;color:#fff}
     <div class="shot">
       <img src="assets/hero.jpg" width="2400" height="1601" alt="A sunny living room with two chairs, rust pillows and a woven table">
       <div class="badge since"><b>Since 2008</b><span>Homes around Sacramento</span></div>
-      <div class="badge rate"><div class="st" aria-hidden="true">★★★★★</div><b>4.6 stars on Angi</b><span>From 485 reviews</span></div>
+      <div class="badge rate"><div class="st" aria-hidden="true">★★★★★</div><b>4.6 stars on Angi</b><span>From 463 reviews</span></div>
     </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" aria-label="Reviews">
+  <div class="wrap">
+    <div class="rtop">
+      <div class="big">4.6</div>
+      <div>
+        <div class="st" aria-hidden="true">★★★★★</div>
+        <h2>9 out of 10 reviews give us <em>four stars or better.</em></h2>
+        <p class="rcount">That's across 463 reviews on Angi. <a class="src" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p>
+      </div>
+    </div>
+    <p class="said">What people bring up in their reviews:</p>
+    <ul class="praise">
+      <li><h3>The house comes back spotless</h3><p>Down to the baseboards and the spots behind the furniture.</p></li>
+      <li><h3>Cleaners show up on time</h3><p>The day and time you agreed on is when the work gets done.</p></li>
+      <li><h3>Calls and texts get answered</h3><p>You reach the family that runs the business, and you hear back.</p></li>
+      <li><h3>They keep coming back</h3><p>Some families have had their home on the schedule for years.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -316,7 +346,7 @@ footer .refer{margin-top:0;color:#fff}
 
 <section class="rooms" id="covered" aria-label="What's covered">
   <div class="wrap">
-    <div class="top"><div class="eyebrow">What's covered</div><h2 class="reveal">Yes, even the room <em>you keep shut.</em></h2></div>
+    <div class="top"><div class="eyebrow">What's covered</div><h2 class="reveal">What gets cleaned, <em>room by room.</em></h2></div>
     <div class="grid">
       <article class="tile t1 reveal">
         <img src="assets/kitchen.jpg" alt="A bright white kitchen with sunlight coming in over the sink" loading="lazy">
@@ -338,21 +368,31 @@ footer .refer{margin-top:0;color:#fff}
     <div class="often reveal">
       <h3>How often works at your house?</h3>
       <div class="plans">
-        <a class="plan" href="#request" data-pick="every week" data-track="request"><span><b>Weekly</b><span>For the house with kids, dogs or both.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="plan" href="#request" data-pick="every two weeks" data-track="request"><span><b>Every two weeks</b><span>The floors never get too far ahead of you.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="plan" href="#request" data-pick="once a month" data-track="request"><span><b>Monthly</b><span>You keep up with the small stuff. This catches the rest.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
-        <a class="plan" href="#request" data-pick="one time" data-track="request"><span><b>One time</b><span>Before the in-laws land, or once the remodel dust settles.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="every week" data-track="request"><span><b>Weekly</b><span>The house stays clean all month long.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="every two weeks" data-track="request"><span><b>Every two weeks</b><span>Everything stays caught up between visits.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="once a month" data-track="request"><span><b>Monthly</b><span>One full clean on top of what you do yourself.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="one time" data-track="request"><span><b>One time</b><span>A good clean whenever you need one.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="build" id="request" aria-label="Request a cleaning">
+<section class="band" aria-label="Earth-friendly cleaning">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Request a cleaning</div>
-      <h2>Tell us about <em>your home.</em></h2>
-      <p class="sub">Tap what fits, add your name and number, and send it over. We'll call or text you back to set up your first visit.</p>
+      <h2 class="reveal">Products you can <em>feel good about.</em></h2>
+      <p class="reveal">The cleaning professionals we refer use environmentally safe products. Your house comes back fresh, and you know what was used in it.</p>
+    </div>
+    <img class="reveal" src="assets/final.jpg" width="1600" height="1067" alt="A clean white kitchen with wood floors and fruit on the counter" loading="lazy">
+  </div>
+</section>
+
+<section class="build" id="request" aria-label="Book a cleaning">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Book a cleaning</div>
+      <h2>Book your <em>first cleaning.</em></h2>
+      <p class="sub">Tell us about your home and the day you'd like. We'll call or text you to confirm it.</p>
 
       <fieldset class="q"><legend>Home size</legend>
         <div class="chips" data-q="size">
@@ -388,7 +428,7 @@ footer .refer{margin-top:0;color:#fff}
     </div>
 
     <form class="note" data-form novalidate action="../thank-you/" method="get">
-      <div class="tag">Your request</div>
+      <div class="trust"><span class="st" aria-hidden="true">★★★★★</span>4.6 stars from 463 reviews</div>
       <p class="msg" data-msg aria-live="polite"></p>
       <input type="hidden" name="request" data-req>
       <div class="fields">
@@ -398,37 +438,23 @@ footer .refer{margin-top:0;color:#fff}
           <select name="town">
             <option>Roseville</option><option>Rocklin</option><option>Folsom</option><option>Sacramento</option><option>Elk Grove</option><option>Davis</option><option>Somewhere else</option>
           </select></label>
+        <label>Best day
+          <select name="day">
+            <option>As soon as possible</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>I'm flexible</option>
+          </select></label>
+        <label>Best time
+          <select name="time">
+            <option>Either works</option><option>Morning</option><option>Afternoon</option>
+          </select></label>
         <label>How did you hear about us?
           <select name="source">
             <option value="">Pick one</option><option>Google</option><option>A friend or neighbor</option><option>Angi or HomeAdvisor</option><option>Facebook or Instagram</option><option>Nextdoor</option><option>Somewhere else</option>
           </select></label>
       </div>
-      <button class="btn btn-leaf" type="submit" data-track="request">Request a cleaning</button>
+      <button class="btn btn-leaf" type="submit" data-track="request">Book a cleaning</button>
       <p class="refer">Sacramento Green Clean is a referral agency.</p>
       <p class="fine" data-fine></p>
     </form>
-  </div>
-</section>
-
-<section class="band" aria-label="Earth-friendly cleaning">
-  <div class="wrap">
-    <div>
-      <h2 class="reveal">Go ahead, <em>read the label.</em></h2>
-      <p class="reveal">The cleaning professionals we refer use environmentally safe products. Your house comes back fresh, and you know what was used in it.</p>
-    </div>
-    <img class="reveal" src="assets/final.jpg" width="1600" height="1067" alt="A clean white kitchen with wood floors and fruit on the counter" loading="lazy">
-  </div>
-</section>
-
-<section class="reviews" id="reviews" aria-label="Reviews">
-  <div class="wrap">
-    <div class="big">4.6</div>
-    <div>
-      <h2>485 neighbors have rated us.</h2>
-      <div class="st" aria-hidden="true">★★★★★</div>
-      <p>Across 485 reviews on Angi, with 4.7 for professionalism and for punctuality.</p>
-    </div>
-    <a class="src" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">See the reviews on Angi</a>
   </div>
 </section>
 
@@ -467,10 +493,10 @@ footer .refer{margin-top:0;color:#fff}
 
 <section class="final" aria-label="Get started">
   <div class="wrap"><div class="panel">
-    <h2>Retire <em>the Saturday mop.</em></h2>
-    <p>Tell us about your home today, and we'll get your first cleaning on the calendar.</p>
+    <h2>Walk in Friday. <em>The weekend is yours.</em></h2>
+    <p>Tell us about your home and pick a day. We'll call or text to confirm it.</p>
     <div class="cta">
-      <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
+      <a class="btn btn-leaf" href="#request" data-track="request">Book a cleaning</a>
       <a class="btn btn-ghost" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a>
     </div>
   </div></div>
@@ -493,7 +519,7 @@ footer .refer{margin-top:0;color:#fff}
 <div class="mbar" aria-label="Quick contact">
   <a class="btn btn-ghost" href="tel:+19166950981" data-track="call">Call</a>
   <a class="btn btn-ghost" href="sms:+19166950981" data-track="text">Text</a>
-  <a class="btn btn-leaf" href="#request" data-track="request">Request</a>
+  <a class="btn btn-leaf" href="#request" data-track="request">Book</a>
 </div>
 
 <script>
@@ -532,7 +558,7 @@ footer .refer{margin-top:0;color:#fff}
   });
   render();
   var f=document.querySelector('[data-form]');
-  f.addEventListener('submit',function(e){e.preventDefault(); document.querySelector('[data-fine]').textContent='This is a preview, so nothing was sent. Once the site is live, your request goes straight to Sacramento Green Clean.';});
+  f.addEventListener('submit',function(e){e.preventDefault(); document.querySelector('[data-fine]').textContent='This is a preview, so nothing was sent. Once the site is live, this goes straight to Sacramento Green Clean.';});
 })();
 </script>
 </body>
