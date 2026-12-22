@@ -76,3 +76,7 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - A: photos lead, logo blue and leaf green, Proza Libre. B: bright blue with a green front door that opens, Sansita. C: page light moves from morning blue to Friday gold, Kaisei Opti. D: floor plan that lights up as rooms are picked, Radio Canada Big, petrol and amber.
 - All four pass the referee script (copy word for word, all photos, 18 widths, form and booking bar behavior). Claude's pick: A.
 - After he picks: move the winner to index.html, restyle privacy, thank-you and 404 to match, delete options/.
+## Redesign contest, round two (Dec 22 2026, afternoon)
+- Garrison liked A and C best, "still not my favorite," and wants sleek, clean, modern. Four new entries at options/e to options/h (noindex, unlinked). Main page unchanged.
+- E: A made modern (Zalando Sans, marigold buttons, booking bar becomes the top bar). F: C made modern (Mona Sans light, pale blue, sun yellow; hero wall widened and cooled by plain photo editing, files in options/f/assets). G: architectural minimal (Zalando Sans light, ink and leaf green, draggable room strip). H: soft modern (Funnel Display, floating booking tray, leaf green).
+- All four pass the referee in Chrome plus the Safari engine at three sizes. Claude's pick: H.
