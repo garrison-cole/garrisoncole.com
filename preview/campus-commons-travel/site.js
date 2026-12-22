@@ -40,8 +40,8 @@
       box.className = 'cct-thanks';
       box.setAttribute('role', 'status');
       box.innerHTML = signup
-        ? '<p class="t" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:30px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">The next postcard is on its way to you.</p>'
-        : '<p class="t" style="font-family:\'Cormorant Garamond\',Georgia,serif;font-size:36px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">Rob will be in touch personally.</p>';
+        ? '<p class="t" style="font-family:\'Noto Serif Display\',Georgia,serif;font-size:30px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">The next postcard is on its way to you.</p>'
+        : '<p class="t" style="font-family:\'Noto Serif Display\',Georgia,serif;font-size:36px;line-height:1.1;margin:0">Thank you.</p><p style="margin:0">Rob will be in touch personally.</p>';
       f.parentNode.replaceChild(box, f);
     };
     b.addEventListener('click', done);
@@ -157,7 +157,7 @@
         '<dl><div><dt>Traveler</dt><dd>' + esc(name) + '</dd></div><div><dt>Traveling</dt><dd>' + esc(who) + '</dd></div><div class="wide"><dt>Destination</dt><dd class="wide">' + esc(where) + '</dd></div><div class="wide"><dt>When</dt><dd>' + esc(when) + '</dd></div></dl>' +
         '<div class="foot"><span>Planned by Rob Hill</span><span>Sacramento</span></div></div>' +
         '<div class="stub"><span class="lbl">No.</span><span class="no">' + no + '</span><img src="' + base + 'assets/seal.svg" alt=""></div></div>' +
-        '<p style="margin:0;font-family:\'Cormorant Garamond\',Georgia,serif;font-size:36px;line-height:1.1">Thank you, ' + esc(name.split(' ')[0]) + '.</p><p style="margin:0;color:#e2e7de">Rob will be in touch personally.</p>';
+        '<p style="margin:0;font-family:\'Noto Serif Display\',Georgia,serif;font-size:36px;line-height:1.1">Thank you, ' + esc(name.split(' ')[0]) + '.</p><p style="margin:0;color:#e2e7de">Rob will be in touch personally.</p>';
       form.parentNode.replaceChild(done, form); done.focus();
     };
     form.addEventListener('submit', finish); if (send) send.addEventListener('click', finish);
