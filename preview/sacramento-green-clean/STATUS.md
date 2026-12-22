@@ -34,3 +34,9 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Out: "Yes, even the room you keep shut", "Retire the Saturday mop", "Go ahead, read the label" and the cute frequency lines.
 - Buttons say "Book a cleaning". The form asks for best day and time, and the family confirms by call or text. Still sends nothing in the preview.
 - Previous version: c42ba23. Still on HOLD, not sent.
+## Round 6 (Dec 21 2026): the kitchen towel, a look of its own
+- Garrison: the formatting is what feels like AI. He wants personality and vision, inside the rules, with a proper sales process.
+- The Stacy's template is gone. The page is a Sacramento kitchen towel: woven border, printed skyline a dish towel wipes clean, a towel woven from the 463 Angi reviews, photos on a clothesline, a recipe card on gingham, a fill-in-the-blank note as the booking form, a sewn-in tag for the referral notice, and the skyline at night to close.
+- Colors come from their own logo (leaf green, blue). Caprasimo and Karla.
+- The hidden family section came out. Add it back once Jon sends a photo and two sentences.
+- Previous version: b2a8e4f. Still on HOLD, not sent.
