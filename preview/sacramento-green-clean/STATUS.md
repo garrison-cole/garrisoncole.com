@@ -40,3 +40,8 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Colors come from their own logo (leaf green, blue). Caprasimo and Karla.
 - The hidden family section came out. Add it back once Jon sends a photo and two sentences.
 - Previous version: b2a8e4f. Still on HOLD, not sent.
+## Round 7 (Dec 21 2026): clean, sleek, professional
+- Garrison hated the kitchen towel version (round 6, ed8739d): too artsy. He wants cleaner and more professional, sleek, without the AI feel.
+- White page, one plain typeface, square edges, hairlines, big photos. No textures, tilts, props, pills or card rows.
+- A booking bar sits on the hero photo and fills in the full form lower down. Rooms swap one large photo.
+- Still on HOLD, not sent.

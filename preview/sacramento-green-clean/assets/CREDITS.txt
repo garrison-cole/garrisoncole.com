@@ -1,7 +1,8 @@
-Stand-in media for the Sacramento Green Clean homepage preview (Dec 18 2026).
+Stand-in photos for the Sacramento Green Clean homepage preview.
 Real photos of real homes. Replace with their own photos before launch.
 
-kitchen.jpg   Pexels photo 15555072 (white kitchen, window over the sink)
+hero.jpg      Pexels photo 15555072 (white kitchen, window over the sink)
+kitchen.jpg   Pexels photo 6835136 (white kitchen, wood floors)
 bath.jpg      Pexels photo 7168082 (white bathroom, tall windows)
 bedroom.jpg   Pexels photo 545034 (white bed, sheer curtains)
 living.jpg    Pexels photo 11125378 (sunlit living room, rust pillows, two windows)
@@ -9,5 +10,3 @@ living.jpg    Pexels photo 11125378 (sunlit living room, rust pillows, two windo
 Photo pages: https://www.pexels.com/photo/<id>/
 Pexels License, free for commercial use: https://www.pexels.com/license/
 Edits: resizing only. No generated or AI-made imagery.
-Their own Angi photos were checked Dec 18: one logo and one "before" photo of a dirty stove. Neither is used.
-sky-day.webp, sky-night.webp: original skyline drawn in code for this site. Woven textures (cotton, border, gingham, w-*) also made in code.
