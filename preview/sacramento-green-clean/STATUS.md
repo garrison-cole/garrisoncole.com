@@ -24,3 +24,8 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Form sends nothing in the preview. Wire it to Jon's inbox at go-live, with the request text, town and "how did you hear" fields.
 - Tracking hooks: data-track="call|text|request" on every button. Clarity and GA4 IDs not added yet.
 
+## Round 4 (Dec 21 2026): lighter look, after Gilbert's Solara Clean reference
+- White, bright layout. Hero is text beside one rounded photo, with the rating and "Since 2008" on cards.
+- "How often" is now four cards that fill in the request form. Call and Text buttons float on desktop.
+- Leaf video removed. No Solara wording, photos or prices used. Section 4 wording rules unchanged.
+- HOLD: Garrison is not sending the link yet. Target is the week of Dec 28. Previous version: 749c9c8.

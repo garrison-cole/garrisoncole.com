@@ -6,11 +6,9 @@ kitchen.jpg   Pexels photo 15555072 (white kitchen, window over the sink)
 bath.jpg      Pexels photo 7168082 (white bathroom, tall windows)
 bedroom.jpg   Pexels photo 545034 (white bed, sheer curtains)
 living.jpg    Pexels photo 3935315 (living room, wood floors, tall windows)
-final.jpg     Pexels photo 6835136 (white kitchen, wood floors), shown faint behind the closing section
-band.mp4 / band.jpg   Mixkit video 34371 "Sunlight passing through the leaves of a tree"
+final.jpg     Pexels photo 6835136 (white kitchen, wood floors), shown beside the earth-friendly section
 
 Photo pages: https://www.pexels.com/photo/<id>/
 Pexels License, free for commercial use: https://www.pexels.com/license/
-Mixkit Stock Video Free License: https://mixkit.co/license/#videoFree
 Edits: resizing only. No generated or AI-made imagery.
 Their own Angi photos were checked Dec 18: one logo and one "before" photo of a dirty stove. Neither is used.

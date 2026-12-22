@@ -6,7 +6,7 @@
 <title>House Cleaning in Roseville &amp; Sacramento | Sacramento Green Clean</title>
 <meta name="description" content="House cleaning around Roseville, Rocklin, Folsom and Sacramento from a family business serving homes since 2008. Request a cleaning today.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1F4D3A">
+<meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="Sacramento Green Clean | Homepage preview">
 <meta property="og:description" content="Come back to a clean home. House cleaning around Roseville, Rocklin, Folsom and Sacramento since 2008.">
 <meta property="og:image" content="https://garrisoncole.com/preview/sacramento-green-clean/assets/hero.jpg">
@@ -19,7 +19,7 @@
 <style>
 :root{
   --forest:#1F4D3A; --forest-d:#163A2B; --leaf:#3E8E5A; --leaf-btn:#337F4E; --leaf-btn-h:#2C7045;
-  --paper:#FAF7F0; --cream:#F2EDE1; --mint:#E6EFE7; --sun:#F2B84B;
+  --paper:#FFFFFF; --soft:#F5F8F4; --mint:#E9F2EA; --sun:#F2B84B;
   --ink:#14231C; --muted:#4F5F56; --line:rgba(31,77,58,.14);
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -31,8 +31,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);f
 img,video{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;margin:0;line-height:1.04}
-h1{font-size:clamp(3.1rem,8.2vw,6.6rem)}
-h2{font-size:clamp(2.2rem,4.8vw,3.9rem)}
+h1{font-size:clamp(2.9rem,5.6vw,4.7rem)}
+h2{font-size:clamp(2.1rem,4vw,3.2rem)}
 h3{font-size:1.6rem;line-height:1.12}
 p{margin:0}
 em{font-style:italic}
@@ -44,6 +44,8 @@ em{font-style:italic}
 .btn:hover{transform:translateY(-2px)}
 .btn-leaf{background:var(--leaf-btn);color:#fff;box-shadow:0 10px 28px rgba(51,127,78,.38)}
 .btn-leaf:hover{background:var(--leaf-btn-h)}
+.btn-line{background:#fff;color:var(--forest);border:1.5px solid rgba(31,77,58,.32)}
+.btn-line:hover{border-color:var(--forest)}
 .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .btn-forest{background:var(--forest);color:#fff}
 .btn-forest:hover{background:var(--forest-d)}
@@ -55,40 +57,47 @@ em{font-style:italic}
 .pbar b{color:#fff;font-weight:700}
 
 /* header */
-.head{position:absolute;left:0;right:0;top:0;z-index:20}
+.head{background:#fff}
 .head .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;line-height:1}
-.brand .mk{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;flex:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--forest);line-height:1}
+.brand .mk{width:42px;height:42px;border-radius:12px;background:var(--forest);display:grid;place-items:center;flex:none}
 .brand .mk svg{width:22px;height:22px}
-.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:1.45rem;letter-spacing:-.01em}
-.brand small{display:block;font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.88;margin-top:5px}
-.nav{display:flex;align-items:center;gap:26px;font-size:.92rem;font-weight:600;color:#fff}
-.nav a{text-decoration:none;opacity:.92}
-.nav a:hover{opacity:1}
-.nav .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1)}
+.brand b{display:block;font-family:var(--serif);font-weight:500;font-size:1.4rem;letter-spacing:-.01em}
+.brand small{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-top:5px}
+.nav{display:flex;align-items:center;gap:26px;font-size:.95rem;font-weight:600;color:var(--ink)}
+.nav a{text-decoration:none}
+.nav .lk:hover{color:var(--leaf-btn)}
+.nav .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(31,77,58,.28);color:var(--forest)}
 .nav .pill svg{width:16px;height:16px}
-.nav .btn{min-height:46px;padding:0 20px;font-size:.92rem}
+.nav .btn{min-height:46px;padding:0 20px;font-size:.95rem;color:#fff}
 
 /* hero */
-.hero{position:relative;min-height:max(680px,100svh);color:#fff;display:flex;align-items:flex-end;overflow:hidden;background:#24302A}
-.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,24,21,.6) 0%,rgba(18,24,21,.32) 40%,rgba(18,24,21,0) 64%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,24,21,.32) 0%,rgba(18,24,21,0) 24%,rgba(18,24,21,0) 52%,rgba(18,24,21,.62) 100%)}
-.hero .hc{position:relative;z-index:2;width:100%;padding-bottom:56px;padding-top:170px}
-.hero .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
-.hero .kicker i{width:34px;height:1px;background:var(--sun);display:block;flex:none}
-.hero h1{max-width:12ch;text-shadow:0 2px 26px rgba(0,0,0,.4)}
-.hero h1 em{color:var(--sun)}
-.hero .lede{max-width:33rem;font-size:1.16rem;color:rgba(255,255,255,.94);margin:20px 0 30px;text-shadow:0 2px 22px rgba(0,0,0,.45)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
-.hero .refer{color:rgba(255,255,255,.9)}
-.proof{margin-top:38px;display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.24);font-size:.92rem;font-weight:600;color:rgba(255,255,255,.94)}
-.proof span{display:inline-flex;align-items:center;gap:8px}
-.proof .stars{color:var(--sun);letter-spacing:2px}
+.hero{padding:34px 0 92px}
+.hero .hc{display:grid;gap:44px;align-items:center}
+.hero .hc>*{min-width:0}
+.hero .kicker{font-size:1.08rem;font-weight:700;color:var(--leaf-btn);line-height:1.4;margin-bottom:16px}
+.hero h1{color:var(--forest);max-width:11ch}
+.hero h1 em{color:var(--leaf)}
+.hero .lede{max-width:31rem;font-size:1.14rem;color:var(--muted);margin:20px 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.ticks{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:600;font-size:.98rem}
+.ticks li{display:flex;align-items:center;gap:9px}
+.ticks svg{width:20px;height:20px;color:var(--leaf-btn);flex:none}
+.shot{position:relative}
+.shot>img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:46% 50%;border-radius:30px;box-shadow:0 26px 60px rgba(31,77,58,.16)}
+.badge{position:absolute;background:#fff;border-radius:18px;padding:15px 20px;box-shadow:0 14px 36px rgba(20,35,28,.18);line-height:1.3}
+.badge b{display:block;font-size:1.08rem;font-weight:800;color:var(--ink)}
+.badge span{font-size:.92rem;color:var(--muted)}
+.badge.rate{left:20px;top:20px}
+.badge.since{right:20px;bottom:20px}
+.st{position:relative;display:inline-block;color:#D5DDD6;letter-spacing:3px;line-height:1;white-space:nowrap}
+.st::before{content:"\2605\2605\2605\2605\2605";position:absolute;left:0;top:0;width:92%;overflow:hidden;color:#E0A126}
+.badge .st{font-size:1.2rem;margin-bottom:7px}
+@media(min-width:940px){.hero .hc{grid-template-columns:1.02fr .98fr;gap:56px}.shot>img{aspect-ratio:1.08/1}}
 
 /* how it works */
-.how{padding:120px 0 110px}
-.how .top{display:grid;gap:22px;margin-bottom:56px}
+.how{padding:88px 0;background:var(--soft)}
+.how .top{display:grid;gap:22px;margin-bottom:40px}
 @media(min-width:900px){.how .top{grid-template-columns:1.15fr .85fr;align-items:end}}
 .how h2{max-width:15ch}
 .how h2 em{color:var(--leaf)}
@@ -102,7 +111,7 @@ em{font-style:italic}
 .step p{color:var(--muted);font-size:.97rem}
 
 /* rooms */
-.rooms{padding:0 0 110px}
+.rooms{padding:92px 0}
 .rooms .top{margin-bottom:40px}
 .rooms .top h2{margin-top:14px;max-width:16ch}
 .rooms .top h2 em{color:var(--leaf)}
@@ -116,27 +125,31 @@ em{font-style:italic}
 .tile .cap{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
 .tile h3{margin:0 0 6px;font-size:1.9rem}
 .tile p{font-size:.98rem;color:rgba(255,255,255,.92);max-width:30rem}
-.freq{margin-top:22px;background:var(--mint);border-radius:var(--r);padding:26px 28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
-.freq b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--forest)}
-.freq ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.freq li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.95rem;color:var(--forest)}
+.often{margin-top:64px}
+.often h3{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--forest);margin-bottom:22px}
+.plans{display:grid;gap:14px}
+@media(min-width:760px){.plans{grid-template-columns:1fr 1fr}}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:20px;text-decoration:none;background:#fff;border:1.5px solid var(--line);border-radius:var(--r);padding:24px 24px 24px 28px;transition:border-color .2s ease,box-shadow .2s ease}
+.plan:hover{border-color:var(--leaf);box-shadow:0 14px 34px rgba(31,77,58,.1)}
+.plan b{display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.15;color:var(--ink)}
+.plan span span{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.plan .go{width:44px;height:44px;border-radius:50%;background:var(--leaf-btn);color:#fff;display:grid;place-items:center;flex:none}
+.plan .go svg{width:20px;height:20px}
 
 /* builder */
-.build{background:var(--forest);color:#fff;padding:120px 0;position:relative;overflow:hidden}
-.build::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;right:-320px;top:-380px;background:radial-gradient(circle,rgba(242,184,75,.16),rgba(242,184,75,0) 62%)}
-.build .wrap{position:relative;display:grid;gap:48px}
+.build{background:var(--mint);padding:92px 0}
+.build .wrap{display:grid;gap:44px}
 @media(min-width:980px){.build .wrap{grid-template-columns:1.05fr .95fr;align-items:start}}
-.build .eyebrow{color:var(--sun)}
-.build h2{margin:14px 0 18px}
-.build h2 em{color:var(--sun)}
-.build .sub{color:#D3E3D8;max-width:32rem;font-size:1.05rem}
-.q{margin-top:32px;border:0;padding:0;min-width:0}
-.q legend{display:block;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#B5CFBE;margin-bottom:12px;padding:0}
+.build h2{margin:14px 0 16px;color:var(--forest)}
+.build h2 em{color:var(--leaf)}
+.build .sub{color:var(--muted);max-width:32rem;font-size:1.05rem}
+.q{margin-top:28px;border:0;padding:0;min-width:0}
+.q legend{display:block;font-size:1rem;font-weight:700;color:var(--forest);margin-bottom:11px;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{appearance:none;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.05);color:#fff;font:600 .95rem var(--sans);padding:11px 18px;border-radius:999px;cursor:pointer;transition:all .18s ease}
-.chip:hover{border-color:rgba(255,255,255,.6)}
-.chip[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.note{background:var(--paper);color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.chip{appearance:none;border:1.5px solid rgba(31,77,58,.24);background:#fff;color:var(--ink);font:600 .97rem var(--sans);padding:11px 18px;border-radius:999px;cursor:pointer;transition:all .18s ease}
+.chip:hover{border-color:var(--forest)}
+.chip[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+.note{background:var(--paper);color:var(--ink);border-radius:26px;padding:32px;box-shadow:0 24px 60px rgba(31,77,58,.14);position:relative}
 @media(min-width:980px){.note{position:sticky;top:30px}}
 .note .tag{display:inline-flex;gap:8px;align-items:center;font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
 .note .msg{font-family:var(--serif);font-size:1.7rem;line-height:1.25;margin:16px 0 22px;min-height:4.6em}
@@ -148,23 +161,22 @@ em{font-style:italic}
 .note .refer{color:var(--ink);text-align:center}
 .note .fine{font-size:.84rem;color:var(--muted);margin-top:8px;text-align:center;min-height:1.3em}
 
-/* band */
-.band{position:relative;min-height:540px;display:flex;align-items:center;overflow:hidden;background:#2C4A36;color:#fff}
-.band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,38,27,.86) 0%,rgba(15,38,27,.6) 46%,rgba(15,38,27,.12) 80%)}
-.band .wrap{position:relative;z-index:2;width:100%}
-.pause{position:absolute;right:24px;bottom:24px;z-index:3;background:rgba(0,0,0,.38);color:#fff;border:1px solid rgba(255,255,255,.38);border-radius:999px;font:600 .78rem var(--sans);padding:8px 14px;cursor:pointer}
-.band h2{max-width:15ch}
-.band h2 em{color:var(--sun)}
-.band p{margin-top:18px;max-width:30rem;color:rgba(255,255,255,.9);font-size:1.08rem}
+/* earth-friendly */
+.band{padding:92px 0}
+.band .wrap{display:grid;gap:36px;align-items:center}
+@media(min-width:900px){.band .wrap{grid-template-columns:.95fr 1.05fr;gap:60px}}
+.band img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:30px}
+.band h2{max-width:13ch;color:var(--forest)}
+.band h2 em{color:var(--leaf)}
+.band p{margin-top:18px;max-width:30rem;color:var(--muted);font-size:1.08rem}
 
 /* reviews */
-.reviews{background:var(--mint);padding:110px 0}
+.reviews{background:var(--mint);padding:84px 0}
 .reviews .wrap{display:grid;gap:34px;align-items:center}
 @media(min-width:900px){.reviews .wrap{grid-template-columns:auto 1fr auto}}
 .big{font-family:var(--serif);font-size:clamp(6rem,14vw,10rem);line-height:.8;color:var(--forest)}
 .reviews h2{font-size:clamp(2rem,4vw,3rem);color:var(--forest)}
-.reviews .stars{color:#C98A12;font-size:1.7rem;letter-spacing:4px;margin:10px 0 6px}
+.reviews .st{font-size:1.7rem;margin:12px 0 10px;color:#C6D3C8}
 .reviews p{color:var(--muted);max-width:32rem}
 .reviews .src{font-weight:700;color:var(--forest);text-underline-offset:4px}
 
@@ -172,7 +184,7 @@ em{font-style:italic}
 .family{padding:110px 0;background:var(--paper)}
 
 /* area */
-.area{padding:110px 0;background:var(--paper)}
+.area{padding:92px 0;background:var(--paper)}
 .area .wrap{display:grid;gap:40px}
 @media(min-width:980px){.area .wrap{grid-template-columns:.8fr 1.2fr;align-items:center}}
 .area h2{margin-top:14px}
@@ -182,8 +194,8 @@ em{font-style:italic}
 .towns span.home{background:var(--forest);color:#fff;border-color:var(--forest)}
 
 /* faq */
-.faq{padding:0 0 110px;background:var(--paper)}
-.faq .inner{border-top:1px solid var(--line);padding-top:80px;display:grid;gap:32px}
+.faq{padding:0 0 92px;background:var(--paper)}
+.faq .inner{border-top:1px solid var(--line);padding-top:72px;display:grid;gap:32px}
 @media(min-width:980px){.faq .inner{grid-template-columns:.8fr 1.2fr}}
 .faq h2{margin-top:14px}
 details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 24px}
@@ -195,12 +207,11 @@ details[open] summary::after{content:"\2212"}
 details p{padding:0 0 24px;color:var(--muted)}
 
 /* final */
-.final{position:relative;padding:130px 0;background:var(--forest);color:#fff;text-align:center;overflow:hidden}
-.final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
-.final .wrap{position:relative}
+.final{padding:0 0 92px}
+.final .panel{background:var(--forest);color:#fff;text-align:center;border-radius:34px;padding:78px 26px}
 .final h2{max-width:14ch;margin:0 auto}
 .final h2 em{color:var(--sun)}
-.final p{color:#D3E3D8;margin:20px auto 34px;max-width:30rem}
+.final p{color:#D3E3D8;margin:18px auto 30px;max-width:30rem}
 .final .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
 footer{background:#0F2A1F;color:#C2D6C9;font-size:.9rem;padding:36px 0 120px}
@@ -210,6 +221,13 @@ footer a{color:#fff}
 footer .refer{margin-top:0;color:#fff}
 @media(min-width:760px){footer{padding-bottom:36px}}
 
+/* desktop call and text */
+.side{display:none}
+@media(min-width:760px){.side{position:fixed;right:22px;bottom:24px;z-index:40;display:grid;gap:10px}
+.side a{width:58px;height:58px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;text-decoration:none;font-weight:700;font-size:.95rem;box-shadow:0 10px 26px rgba(20,35,28,.26)}
+.side a:hover{background:var(--leaf-btn)}
+.side svg{width:22px;height:22px}}
+
 /* mobile bar */
 .mbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:flex;gap:8px;padding:8px;background:rgba(31,77,58,.95);border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .mbar a{flex:1;min-height:48px;font-size:.95rem;padding:0 10px}
@@ -217,17 +235,21 @@ footer .refer{margin-top:0;color:#fff}
 @media(max-width:999px){.nav .lk{display:none}}
 @media(max-width:560px){
   .nav .btn{display:none}
-  .head .wrap{min-height:72px;padding-top:12px}
-  .brand b{font-size:1.2rem}.brand small{letter-spacing:.18em}.brand .mk{width:36px;height:36px}
+  .head .wrap{min-height:72px}
+  .brand b{font-size:1.2rem}.brand .mk{width:38px;height:38px}
   .nav .pill span{display:none}.nav .pill{padding:11px}
-  .hero::before{background:rgba(18,24,21,.22)}
-  .hero::after{background:linear-gradient(180deg,rgba(18,24,21,.6) 0%,rgba(18,24,21,.38) 35%,rgba(18,24,21,.5) 60%,rgba(18,24,21,.84) 100%)}
-  .hero .hc{padding-bottom:136px;padding-top:130px}
-  .hero .lede{font-size:1.06rem}
-  .proof{gap:8px 18px;font-size:.86rem;margin-top:28px}
-  .tile{min-height:300px}.note{padding:24px}.note .msg{font-size:1.4rem;min-height:0}.fields{grid-template-columns:1fr}
-  .band{min-height:480px}
-  .band::after{background:linear-gradient(180deg,rgba(15,38,27,.82) 0%,rgba(15,38,27,.72) 100%)}
+  .hero{padding:18px 0 64px}
+  .hero .hc{gap:32px}
+  .hero .kicker{font-size:1rem;margin-bottom:12px}
+  .hero .lede{font-size:1.06rem;margin:16px 0 22px}
+  .hero .cta .btn{width:100%}
+  .hero .ticks{display:none}
+  .badge{padding:12px 16px}.badge.rate{left:14px;top:14px}.badge.since{right:14px;bottom:14px}
+  .how,.rooms,.build,.band,.reviews,.area{padding:64px 0}
+  .faq,.final{padding-bottom:64px}
+  .tile{min-height:280px}.note{padding:24px}.note .msg{font-size:1.4rem;min-height:0}.fields{grid-template-columns:1fr}
+  .plan{padding:20px}
+  .final .panel{padding:56px 22px;border-radius:26px}
 }
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -236,10 +258,9 @@ footer .refer{margin-top:0;color:#fff}
 </head>
 <body>
 
-<div class="pbar"><b>Preview</b> for Sacramento Green Clean, made by Garrison Cole in Roseville. Photos and video are stand-ins.</div>
+<div class="pbar"><b>Preview</b> for Sacramento Green Clean, made by Garrison Cole in Roseville. Photos are stand-ins.</div>
 
 <main id="top">
-<section class="hero" aria-label="Come back to a clean home">
 <header class="head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Sacramento Green Clean home">
@@ -256,21 +277,24 @@ footer .refer{margin-top:0;color:#fff}
     </nav>
   </div>
 </header>
-  <img class="poster" src="assets/hero.jpg" alt="" aria-hidden="true">
+
+<section class="hero" aria-label="Come back to a clean home">
   <div class="wrap hc">
-    <div class="kicker"><i></i>House cleaning in Roseville, Rocklin, Folsom and Sacramento</div>
-    <h1>Come back to a <em>clean home.</em></h1>
-    <p class="lede">It's Friday at 5:30. You open the door, drop your keys and there's nothing left to do. The weekend is yours.</p>
-    <div class="cta">
-      <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
-      <a class="btn btn-ghost" href="tel:+19166950981" data-track="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call or text 916-695-0981</a>
+    <div>
+      <p class="kicker">House cleaning in Roseville, Rocklin, Folsom and Sacramento</p>
+      <h1>Come back to a <em>clean home.</em></h1>
+      <p class="lede">It's Friday at 5:30. You open the door, drop your keys and there's nothing left to do. The weekend is yours.</p>
+      <div class="cta">
+        <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
+        <a class="btn btn-line" href="tel:+19166950981" data-track="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg>Call or text 916-695-0981</a>
+      </div>
+      <p class="refer">Sacramento Green Clean is a referral agency.</p>
+      <ul class="ticks"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>Family owned and operated</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.6 4.6L19 7.5"/></svg>Earth-friendly cleaning</li></ul>
     </div>
-    <p class="refer">Sacramento Green Clean is a referral agency.</p>
-    <div class="proof">
-      <span>Since 2008</span>
-      <span><span class="stars" aria-hidden="true">★★★★★</span> 4.6 stars from 485 Angi reviews</span>
-      <span>Family owned and operated</span>
-      <span>Earth-friendly cleaning</span>
+    <div class="shot">
+      <img src="assets/hero.jpg" width="2400" height="1601" alt="A sunny living room with two chairs, rust pillows and a woven table">
+      <div class="badge since"><b>Since 2008</b><span>Homes around Sacramento</span></div>
+      <div class="badge rate"><div class="st" aria-hidden="true">★★★★★</div><b>4.6 stars on Angi</b><span>From 485 reviews</span></div>
     </div>
   </div>
 </section>
@@ -311,9 +335,14 @@ footer .refer{margin-top:0;color:#fff}
         <div class="cap"><h3>Living areas</h3><p>The rooms your family actually lives in, put back together.</p></div>
       </article>
     </div>
-    <div class="freq reveal">
-      <b>How often?</b>
-      <ul><li>Weekly</li><li>Every two weeks</li><li>Monthly</li><li>One time</li></ul>
+    <div class="often reveal">
+      <h3>How often works at your house?</h3>
+      <div class="plans">
+        <a class="plan" href="#request" data-pick="every week" data-track="request"><span><b>Weekly</b><span>For the house with kids, dogs or both.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="every two weeks" data-track="request"><span><b>Every two weeks</b><span>The floors never get too far ahead of you.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="once a month" data-track="request"><span><b>Monthly</b><span>You keep up with the small stuff. This catches the rest.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="plan" href="#request" data-pick="one time" data-track="request"><span><b>One time</b><span>Before the in-laws land, or once the remodel dust settles.</span></span><i class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      </div>
     </div>
   </div>
 </section>
@@ -382,12 +411,12 @@ footer .refer{margin-top:0;color:#fff}
 </section>
 
 <section class="band" aria-label="Earth-friendly cleaning">
-  <img src="assets/band.jpg" alt="" aria-hidden="true">
-  <video data-v data-lazy src="assets/band.mp4" poster="assets/band.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
-  <button class="pause" type="button" data-pause>Pause video</button>
   <div class="wrap">
-    <h2 class="reveal">Go ahead, <em>read the label.</em></h2>
-    <p class="reveal">The cleaning professionals we refer use environmentally safe products. Your house comes back fresh, and you know what was used in it.</p>
+    <div>
+      <h2 class="reveal">Go ahead, <em>read the label.</em></h2>
+      <p class="reveal">The cleaning professionals we refer use environmentally safe products. Your house comes back fresh, and you know what was used in it.</p>
+    </div>
+    <img class="reveal" src="assets/final.jpg" width="1600" height="1067" alt="A clean white kitchen with wood floors and fruit on the counter" loading="lazy">
   </div>
 </section>
 
@@ -396,7 +425,7 @@ footer .refer{margin-top:0;color:#fff}
     <div class="big">4.6</div>
     <div>
       <h2>485 neighbors have rated us.</h2>
-      <div class="stars" aria-hidden="true">★★★★★</div>
+      <div class="st" aria-hidden="true">★★★★★</div>
       <p>Across 485 reviews on Angi, with 4.7 for professionalism and for punctuality.</p>
     </div>
     <a class="src" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">See the reviews on Angi</a>
@@ -437,15 +466,14 @@ footer .refer{margin-top:0;color:#fff}
 </section>
 
 <section class="final" aria-label="Get started">
-  <img src="assets/final.jpg" alt="" aria-hidden="true" loading="lazy">
-  <div class="wrap">
+  <div class="wrap"><div class="panel">
     <h2>Retire <em>the Saturday mop.</em></h2>
     <p>Tell us about your home today, and we'll get your first cleaning on the calendar.</p>
     <div class="cta">
       <a class="btn btn-leaf" href="#request" data-track="request">Request a cleaning</a>
       <a class="btn btn-ghost" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a>
     </div>
-  </div>
+  </div></div>
 </section>
 </main>
 
@@ -457,6 +485,11 @@ footer .refer{margin-top:0;color:#fff}
   </div>
 </footer>
 
+<div class="side" aria-label="Call or text">
+  <a href="sms:+19166950981" data-track="text">Text</a>
+  <a href="tel:+19166950981" data-track="call" aria-label="Call 916-695-0981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1z"/></svg></a>
+</div>
+
 <div class="mbar" aria-label="Quick contact">
   <a class="btn btn-ghost" href="tel:+19166950981" data-track="call">Call</a>
   <a class="btn btn-ghost" href="sms:+19166950981" data-track="text">Text</a>
@@ -466,17 +499,11 @@ footer .refer{margin-top:0;color:#fff}
 <script>
 (function(){
   var reduce=false; try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
-  var paused=reduce, vids=[].slice.call(document.querySelectorAll('video[data-v]')), btn=document.querySelector('[data-pause]');
-  function sync(v){ if(paused||v.__vis===false){ try{v.pause();}catch(e){} } else { if(v.dataset.lazy!==undefined && v.preload==='none'){v.preload='auto';} var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
-  function label(){ if(btn) btn.textContent=paused?'Play video':'Pause video'; }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.__vis=e.isIntersecting;sync(e.target);});},{rootMargin:'120px'});
-    vids.forEach(function(v){io.observe(v);});
+  var rev=[].slice.call(document.querySelectorAll('.reveal'));
+  if(!reduce && 'IntersectionObserver' in window){
     var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.12});
-    document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
-  } else { vids.forEach(sync); document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');}); }
-  if(btn){ btn.addEventListener('click',function(){paused=!paused;label();vids.forEach(sync);}); }
-  label(); if(paused) vids.forEach(function(v){try{v.pause();}catch(e){}});
+    rev.forEach(function(el){ro.observe(el);});
+  } else { rev.forEach(function(el){el.classList.add('in');}); }
 
   // request builder
   var msg=document.querySelector('[data-msg]'), req=document.querySelector('[data-req]');
@@ -499,6 +526,9 @@ footer .refer{margin-top:0;color:#fff}
         render();
       });
     });
+  });
+  document.querySelectorAll('[data-pick]').forEach(function(a){
+    a.addEventListener('click',function(){ var b=document.querySelector('[data-q="freq"] [data-v="'+a.dataset.pick+'"]'); if(b) b.click(); });
   });
   render();
   var f=document.querySelector('[data-form]');
