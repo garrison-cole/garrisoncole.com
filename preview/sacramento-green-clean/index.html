@@ -13,6 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -3 52 52'%3E%3Cpath d='M37 2C20 2 11 9 11 19c0 4 1.500 7 3.500 9C24 27 36 20 37 2ZM4 44C1 30 5 22 12 20c4 6 4 15-8 24Z' fill='%237DB52F'/%3E%3C/svg%3E">
+<script>document.documentElement.className="js"</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
@@ -36,6 +37,7 @@ section{padding:clamp(76px,9.500vw,140px) 0}
 .btn.w2{background:#fff;color:var(--deep)}.btn.w2:hover{background:#DDEBDA}
 .tl{font-weight:600;text-underline-offset:5px;text-decoration-thickness:1.500px}
 
+@media(min-width:941px){header{position:sticky;top:0;z-index:15;background:rgba(255,255,255,.97);transition:box-shadow .2s}header.on{box-shadow:0 1px 0 var(--rule)}section[id]{scroll-margin-top:84px}}
 header .w{display:flex;align-items:center;gap:34px;min-height:84px}
 .brand{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font-weight:700;font-size:1.250rem;letter-spacing:-.03em;color:var(--blue)}
 .brand svg{width:25px;height:29px}
@@ -50,10 +52,17 @@ header .btn{min-height:46px;padding:0 20px;font-size:1rem}
 .intro{display:grid;gap:22px}
 @media(min-width:900px){.intro{grid-template-columns:1.450fr 1fr;gap:60px;align-items:end}}
 .intro p{font-size:clamp(1.0625rem,1.450vw,1.200rem);line-height:1.55;max-width:30rem}
-.facts{margin-top:14px;font-weight:600}
+.spin{display:grid;margin-top:18px}
+.spin p{grid-area:1/1;opacity:0;transition:opacity .7s;font-weight:600;font-size:clamp(1.120rem,1.500vw,1.250rem);line-height:1.4;letter-spacing:-.012em;color:var(--ink)}
+.spin p.on{opacity:1}
+.spin cite{display:block;font-weight:400;margin-top:4px}
+.facts{margin-top:16px;padding-top:16px;border-top:1px solid var(--rule);font-weight:500;font-size:1rem!important;color:var(--mute)}
+.st{position:relative;display:inline-block;margin-right:10px;font-size:1.050rem;letter-spacing:2px;line-height:1;color:#D3DCDF}
+.st::before{content:"★★★★★";position:absolute;left:0;top:0;width:92%;overflow:hidden;color:var(--green)}
+.ph{overflow:hidden}
 .view{position:relative;margin-top:clamp(26px,3.200vw,46px)}
 .view img{height:clamp(330px,43vw,680px);object-fit:cover;object-position:32% 60%}
-@media(min-width:900px){.view img{height:clamp(400px,calc(100vh - 404px),720px)}}
+@media(min-width:900px){.view img{height:clamp(400px,calc(100vh - 460px),720px)}}
 .bar{background:#fff;display:grid;border-top:4px solid var(--green)}
 .bar label{display:block;padding:15px 22px 13px;font-size:.9375rem;color:var(--mute);line-height:1.3}
 .bar select{display:block;width:100%;margin-top:2px;padding:4px 22px 4px 0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312536F' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 2px center;appearance:none;font:600 1.120rem/1.3 var(--f);color:var(--ink);cursor:pointer;letter-spacing:-.01em}
@@ -64,15 +73,29 @@ header .btn{min-height:46px;padding:0 20px;font-size:1rem}
 .bar label+label{border-left:1px solid var(--rule)}.bar .btn{padding:0 38px}}
 @media(max-width:999px){.bar{grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}.bar label{border-bottom:1px solid var(--rule);padding:14px 4px 12px}.bar label:nth-child(even){border-left:1px solid var(--rule);padding-left:18px}.bar .btn{grid-column:1/-1;margin:18px 0 4px;border-radius:4px;height:58px;min-height:58px}.bar{border-bottom:0}.bar select{font-size:1.0625rem;padding-right:17px;background-position:right 0 center}.bar label:nth-child(even){padding-left:14px}}
 
-blockquote{margin:0}cite,.lead figcaption{font-style:normal;color:var(--mute);font-size:1rem}
-.lead blockquote{font-weight:600;font-size:clamp(2.600rem,6.300vw,5.600rem);letter-spacing:-.036em;line-height:1.03;text-wrap:balance;max-width:13ch;text-indent:-.42em;padding-left:.42em;margin-left:-.42em}
-.lead figcaption{margin-top:20px;font-size:1.0625rem}
-.quotes{display:grid;margin-top:clamp(44px,5vw,76px);border-top:1px solid var(--ink)}
-.quotes li{padding:26px 0 28px;border-bottom:1px solid var(--rule)}
-.quotes blockquote{font-size:clamp(1.200rem,1.750vw,1.500rem);font-weight:500;line-height:1.35;letter-spacing:-.018em;text-wrap:balance}
-.quotes cite{display:block;margin-top:10px}
-@media(min-width:760px){.quotes{grid-template-columns:1fr 1fr;column-gap:60px}}
-.all{margin-top:30px}.all b{font-weight:600}
+blockquote{margin:0}cite,figcaption{font-style:normal;color:var(--mute);font-size:1rem}
+.ask .top{display:grid;gap:20px}
+@media(min-width:900px){.ask .top{grid-template-columns:1.450fr 1fr;gap:60px;align-items:end}}
+.ask h2{font-size:clamp(2.300rem,5vw,4.300rem);max-width:13ch}
+.ask .sub{font-size:1.200rem;line-height:1.5;max-width:26rem}
+.qa{margin-top:clamp(40px,5vw,72px)}
+.qa li{display:grid;gap:12px;padding:clamp(26px,3vw,40px) 0;border-top:1px solid var(--rule)}
+.qa li:first-child{border-top-color:var(--ink)}
+.qa li:last-child{border-bottom:1px solid var(--rule)}
+.qa h3{font-size:clamp(1.500rem,2.700vw,2.300rem);letter-spacing:-.03em;line-height:1.15;color:#7B8D96}
+.qa blockquote{font-size:clamp(1.250rem,2vw,1.700rem);font-weight:500;line-height:1.32;letter-spacing:-.02em;max-width:34ch}
+.qa figcaption{margin-top:10px}
+@media(min-width:900px){.qa li{grid-template-columns:1fr 1.350fr;gap:60px;align-items:start}}
+.ask .act{margin-top:40px}
+
+.air{position:relative;padding:0;overflow:hidden;background:#E8EEEE}
+.air video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.air::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.93),rgba(255,255,255,.8) 45%,rgba(255,255,255,.22) 82%)}
+.air .w{position:relative;z-index:1;padding:clamp(84px,11vw,168px) 0}
+.lead blockquote{font-weight:600;font-size:clamp(2.700rem,6.600vw,6rem);letter-spacing:-.038em;line-height:1.02;text-wrap:balance;max-width:12ch;text-indent:-.42em;padding-left:.42em}
+.lead figcaption{margin-top:22px;font-size:1.0625rem;color:var(--ink)}
+.all{margin-top:34px}.all b{font-weight:600}
+@media(max-width:700px){.air::after{background:rgba(255,255,255,.82)}}
 
 .rooms{background:var(--tint)}
 .rgrid{display:grid;margin-top:clamp(34px,4vw,56px)}
@@ -91,7 +114,8 @@ blockquote{margin:0}cite,.lead figcaption{font-style:normal;color:var(--mute);fo
 .more{margin-top:34px;font-size:1.0625rem;max-width:44rem}
 
 .how .g{display:grid;gap:40px}
-@media(min-width:900px){.how .g{grid-template-columns:1fr 1.350fr;gap:60px}.how h2{position:sticky;top:40px}}
+.how img{margin-top:clamp(26px,3vw,40px);aspect-ratio:4/3;object-fit:cover;object-position:50% 70%}
+@media(min-width:900px){.how .g{grid-template-columns:1fr 1.350fr;gap:60px;align-items:start}.how .g>div{position:sticky;top:124px}}
 .steps li{padding:26px 0;border-top:1px solid var(--rule);display:grid;gap:4px 30px}
 .steps li:first-child{border-top-color:var(--ink)}
 .steps p{color:var(--mute)}
@@ -99,7 +123,9 @@ blockquote{margin:0}cite,.lead figcaption{font-style:normal;color:var(--mute);fo
 
 .book{background:var(--deep);color:#fff}
 .book .g{display:grid;gap:44px}
-@media(min-width:960px){.book .g{grid-template-columns:1fr 1.350fr;gap:60px}}
+@media(min-width:960px){.book .g{grid-template-columns:1fr 1.350fr;grid-template-areas:"a f" "q f";gap:44px 60px}.book .a{grid-area:a}.book form{grid-area:f}.book .bq{grid-area:q;align-self:end}}
+.bq{max-width:27rem}.bq blockquote{font-size:clamp(1.350rem,2vw,1.650rem);font-weight:500;line-height:1.3;letter-spacing:-.02em}
+.bq figcaption{margin-top:12px;color:#B9CCD6}
 .book .sub{margin-top:20px;font-size:1.150rem;max-width:27rem}
 .book .call{margin-top:30px;padding-top:22px;border-top:1px solid rgba(255,255,255,.28);max-width:27rem}
 .book .call a{display:inline-block;font-weight:600;font-size:1.700rem;letter-spacing:-.03em;text-decoration:none}
@@ -125,10 +151,13 @@ form [data-fine]{font-size:.9375rem;margin-top:14px}form [data-fine]:empty{displ
 .towns li{border-top:1px solid var(--rule);padding:11px 0;font-weight:500}
 .towns{columns:2;column-gap:28px;margin-bottom:18px}.towns li{break-inside:avoid}
 
-.end{background:var(--tint);padding:clamp(72px,8.500vw,124px) 0}
+.end{padding:0 0 clamp(64px,7vw,104px)}
+.end .ph{height:clamp(320px,50vw,700px)}
+.end .ph img{height:100%;object-fit:cover;object-position:50% 62%}
+.end .pan{position:relative;background:#fff;padding:30px 0 0}
 .end h2{font-size:clamp(2.500rem,5.400vw,4.700rem)}.end h2 span{display:block}
-.end .g{display:grid;gap:32px}
-@media(min-width:900px){.end .g{grid-template-columns:1fr auto;align-items:end;gap:60px}}
+.end .act{margin-top:28px}
+@media(min-width:900px){.end .pan{margin-top:-150px;padding:52px 64px 0 0;width:max-content;max-width:100%}.end .pan::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:50vw;background:#fff}}
 .act{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
 footer{padding:30px 0 104px;font-size:.9375rem}
 footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between}
@@ -140,7 +169,14 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 @media(max-width:600px){.end .btn{width:100%}}
 @media(max-width:380px){.f.m .h{grid-column:1/-1}.bar select{font-size:1rem;letter-spacing:-.02em;padding-right:14px}.bar label{padding-left:0}.bar label:nth-child(even){padding-left:11px}}
 @media(max-width:345px){.bar{grid-template-columns:1fr}.bar label:nth-child(even){border-left:0;padding-left:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+.view .ph img{animation:settle 9s cubic-bezier(.2,.6,.2,1) both}
+.js .qa li h3{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .qa li figure{opacity:0;transition:opacity .8s ease .4s}
+.js .qa li.in h3{opacity:1;transform:none}.js .qa li.in figure{opacity:1}
+.js .zm img{transform:scale(1.070);transition:transform 7s cubic-bezier(.2,.6,.2,1)}.js .zm.in img{transform:none}}
+@keyframes settle{from{transform:scale(1.070)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img,.spin p{transition:none}}
 </style>
 </head>
 <body>
@@ -157,11 +193,12 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
     <h1>Come back to a clean home.</h1>
     <div>
       <p>It's Friday at 5:30. You open the door, drop your keys and there's nothing left to do. The weekend is yours.</p>
-      <p class="facts">4.6 stars from 463 Angi reviews.<br>Family owned since 2008.</p>
+      <div class="spin" data-spin><p class=on>“House looks great, my wife is very pleased.”<cite>Eric B., on Angi</cite></p><p>“They were fast, efficient and paid attention to detail!”<cite>Stacey B., on Angi</cite></p><p>“My house has not been this clean for a long time.”<cite>Janine A., on Angi</cite></p><p>“Great results and friendly, professional cleaners!”<cite>Barbara V., on Angi</cite></p></div>
+      <p class="facts"><span class="st" aria-hidden="true">★★★★★</span>4.6 from 463 Angi reviews.<br>Family owned since 2008.</p>
     </div>
   </div>
   <div class="view">
-    <img src="assets/hero.jpg" width="1600" height="1067" alt="A white kitchen in morning sun with clear counters" fetchpriority="high">
+    <div class="ph"><img src="assets/hero.jpg" width="1600" height="1067" alt="A white kitchen in morning sun with clear counters" fetchpriority="high"></div>
     <div class="barw"><div class="w bar" role="group" aria-label="Start your booking">
       <label>Bedrooms<select name="b-bed" data-to="bed"><option>1 bedroom</option><option>2 bedrooms</option><option selected>3 bedrooms</option><option>4 bedrooms</option><option>5 or more</option></select></label><label>Bathrooms<select name="b-bath" data-to="bath"><option>1 bathroom</option><option selected>2 bathrooms</option><option>3 bathrooms</option><option>4 or more</option></select></label><label>How often<select name="b-often" data-to="often"><option>Every week</option><option selected>Every two weeks</option><option>Once a month</option><option>One time</option></select></label><label>Town<select name="b-town" data-to="town"><option selected>Roseville</option><option>Rocklin</option><option>Folsom</option><option>Sacramento</option><option>Elk Grove</option><option>Davis</option><option>Another town</option></select></label>
       <a class="btn" href="#request" data-track="request">Book a cleaning</a>
@@ -169,25 +206,34 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
   </div>
 </section>
 
-<section class="proof" id="reviews" aria-label="Reviews"><div class="w">
-  <figure class="lead"><blockquote>“My house has never been so clean.”</blockquote><figcaption>Jerry J., on Angi</figcaption></figure>
-  <ul class="quotes">
-    <li><blockquote>“House looks great, my wife is very pleased.”</blockquote><cite>Eric B.</cite></li>
-    <li><blockquote>“Each time they come, the house is truly spotless.”</blockquote><cite>Sydney D.</cite></li>
-    <li><blockquote>“They were fast, efficient and paid attention to detail!”</blockquote><cite>Stacey B.</cite></li>
-    <li><blockquote>“They are always on time, very communicative and flexible…”</blockquote><cite>Molly M.</cite></li>
+<section class="ask" id="reviews" aria-label="What customers say"><div class="w">
+  <div class="top"><h2>You're about to let a stranger into your house.</h2>
+  <p class="sub">So ask the hard questions. Our customers already answered them.</p></div>
+  <ul class="qa">
+    <li data-rv><h3>Will they show up?</h3><figure><blockquote>“They are always on time, very communicative and flexible…”</blockquote><figcaption>Molly M., on Angi</figcaption></figure></li>
+    <li data-rv><h3>Will it really be clean?</h3><figure><blockquote>“…the cleaner also pointed out and cleaned areas that I did not think of.”</blockquote><figcaption>Mayet R., on Angi</figcaption></figure></li>
+    <li data-rv><h3>Who's coming into my home?</h3><figure><blockquote>“The cleaners were kind, hard working, honest, and thorough.”</blockquote><figcaption>Christine G., on Angi</figcaption></figure></li>
+    <li data-rv><h3>Will it still be good a year from now?</h3><figure><blockquote>“I've used Sacramento Green Clean several times over the past five years.”</blockquote><figcaption>Richard C., on Angi</figcaption></figure></li>
   </ul>
-  <p class="all"><b>4.6 stars across 463 reviews on Angi.</b> <a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p>
+  <div class="act"><a class="btn" href="#request" data-track="request">Book a cleaning</a><a class="tl" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a></div>
 </div></section>
+
+<section class="air" aria-label="A customer review">
+  <video muted loop playsinline preload="none" poster="assets/curtains.jpg" aria-hidden="true" data-v><source src="assets/curtains.mp4" type="video/mp4"></video>
+  <div class="w">
+    <figure class="lead"><blockquote>“My house has never been so clean.”</blockquote><figcaption>Jerry J., on Angi</figcaption></figure>
+    <p class="all"><b>4.6 stars across 463 reviews.</b> <a class="tl" href="https://www.angi.com/companylist/us/ca/rocklin/sacramento-green-clean-reviews-8734690.htm" target="_blank" rel="noopener">Read them for yourself</a></p>
+  </div>
+</section>
 
 <section class="rooms" id="covered" aria-label="What gets cleaned"><div class="w">
   <h2>What gets cleaned, room by room.</h2>
-  <div class="rgrid"><ul class="rl"><li><img src="assets/kitchen.jpg" width="1400" height="934" alt="A white kitchen with wood floors and clear counters" loading="lazy"><button type="button" data-r="kitchen" aria-pressed="true"><b>Kitchen</b><span>Counters clear and floors done before anyone starts dinner.</span></button></li><li><img src="assets/bath.jpg" width="1400" height="934" alt="A clean white bathroom with a walk-in shower" loading="lazy"><button type="button" data-r="bath" aria-pressed="false"><b>Bathrooms</b><span>Fresh and bright, ready for the guest who shows up early.</span></button></li><li><img src="assets/bedroom.jpg" width="1400" height="934" alt="A calm white bedroom in morning light" loading="lazy"><button type="button" data-r="bedroom" aria-pressed="false"><b>Bedrooms</b><span>Dusted and calm at the end of a long day.</span></button></li><li><img src="assets/living.jpg" width="1400" height="934" alt="A sunny living room with two chairs" loading="lazy"><button type="button" data-r="living" aria-pressed="false"><b>Living areas</b><span>The rooms your family lives in, put back together.</span></button></li></ul><div class="stage"><img src="assets/kitchen.jpg" width="1400" height="934" alt="A white kitchen with wood floors and clear counters" data-s="kitchen" class=on loading="lazy"><img src="assets/bath.jpg" width="1400" height="934" alt="A clean white bathroom with a walk-in shower" data-s="bath" loading="lazy"><img src="assets/bedroom.jpg" width="1400" height="934" alt="A calm white bedroom in morning light" data-s="bedroom" loading="lazy"><img src="assets/living.jpg" width="1400" height="934" alt="A sunny living room with two chairs" data-s="living" loading="lazy"></div></div>
+  <div class="rgrid"><ul class="rl"><li><img src="assets/kitchen.jpg" width="1400" height="934" alt="A white kitchen with wood floors and clear counters" loading="lazy"><button type="button" data-r="kitchen" aria-pressed="true"><b>Kitchen</b><span>Counters clear and floors done before anyone starts dinner.</span></button></li><li><img src="assets/bath.jpg" width="1400" height="934" alt="A clean white bathroom with a walk-in shower" loading="lazy"><button type="button" data-r="bath" aria-pressed="false"><b>Bathrooms</b><span>Fresh and bright, ready for the guest who shows up early.</span></button></li><li><img src="assets/bedroom.jpg" width="1400" height="934" alt="A calm white bedroom in morning light" loading="lazy"><button type="button" data-r="bedroom" aria-pressed="false"><b>Bedrooms</b><span>Dusted and calm at the end of a long day.</span></button></li><li><img src="assets/living.jpg" width="1400" height="934" alt="A bright living room with a blue sofa and white shutters" loading="lazy"><button type="button" data-r="living" aria-pressed="false"><b>Living areas</b><span>The rooms your family lives in, put back together.</span></button></li></ul><div class="stage"><img src="assets/kitchen.jpg" width="1400" height="934" alt="A white kitchen with wood floors and clear counters" data-s="kitchen" class=on loading="lazy"><img src="assets/bath.jpg" width="1400" height="934" alt="A clean white bathroom with a walk-in shower" data-s="bath" loading="lazy"><img src="assets/bedroom.jpg" width="1400" height="934" alt="A calm white bedroom in morning light" data-s="bedroom" loading="lazy"><img src="assets/living.jpg" width="1400" height="934" alt="A bright living room with a blue sofa and white shutters" data-s="living" loading="lazy"></div></div>
   <p class="more">Windows, floors and waxing, blinds and shades, and cleanup after construction can be added when you book. The cleaning professionals we refer use environmentally safe products.</p>
 </div></section>
 
 <section class="how" id="how" aria-label="How it works"><div class="w g">
-  <div><h2>Matched with a cleaner who fits your home.</h2></div>
+  <div><h2>Matched with a cleaner who fits your home.</h2><img src="assets/steps.jpg" width="1800" height="1201" alt="A sunny living room, tidy and quiet" loading="lazy"></div>
   <ol class="steps">
     <li><h3>Tell us about your home</h3><p>How big it is, how often you want it cleaned and anything extra. It takes about a minute.</p></li>
     <li><h3>We match you</h3><p>We pair you with an experienced cleaning professional who fits your home and your schedule.</p></li>
@@ -197,7 +243,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 </div></section>
 
 <section class="book" id="request" aria-label="Book a cleaning"><div class="w g">
-  <div>
+  <div class="a">
     <h2>Book your first cleaning.</h2>
     <p class="sub">Tell us about your home and the day you'd like. We'll call or text you to confirm it.</p>
     <p class="call">Rather talk it through?<br><a href="tel:+19166950981" data-track="call">916-695-0981</a></p>
@@ -214,6 +260,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
     <button class="btn" type="submit" data-track="request">Book a cleaning</button>
     <p data-fine aria-live="polite"></p>
   </form>
+  <figure class="bq"><blockquote>“It's been a relief to find a reliable and affordable local cleaning service…”</blockquote><figcaption>Sydney D., on Angi</figcaption></figure>
 </div></section>
 
 <section class="info" aria-label="Who does the cleaning and where we work"><div class="w g">
@@ -225,8 +272,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
     <p>If your town isn't here, <a class="tl" href="sms:+19166950981" data-track="text">text us and ask</a>.</p></div>
 </div></section>
 
-<section class="end" aria-label="Get started"><div class="w g"><h2>Walk in Friday. <span>The weekend is yours.</span></h2>
-  <div class="act"><a class="btn" href="#request" data-track="request">Book a cleaning</a><a class="tl" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a></div></div>
+<section class="end" aria-label="Get started">
+  <div class="ph zm" data-rv><img src="assets/close.jpg" width="1800" height="1013" alt="A bright white living room with the curtains drawn back" loading="lazy"></div>
+  <div class="w"><div class="pan"><h2>Walk in Friday. <span>The weekend is yours.</span></h2>
+  <div class="act"><a class="btn" href="#request" data-track="request">Book a cleaning</a><a class="tl" href="tel:+19166950981" data-track="call">Call or text 916-695-0981</a></div></div></div>
 </section>
 </main>
 <footer><div class="w"><span>Sacramento Green Clean, <a href="tel:+19166950981" data-track="call">916-695-0981</a></span><span>Sacramento Green Clean is a referral agency.</span><span>© 2026 <a href="privacy/">Privacy</a></span></div></footer>
@@ -240,6 +289,17 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
   var bs=[].slice.call(document.querySelectorAll('[data-r]'));
   function show(b){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);}); document.querySelectorAll('[data-s]').forEach(function(i){i.classList.toggle('on',i.dataset.s===b.dataset.r);}); }
   bs.forEach(function(b){ b.addEventListener('click',function(){show(b);}); b.addEventListener('mouseenter',function(){show(b);}); b.addEventListener('focus',function(){show(b);}); });
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches, IO='IntersectionObserver' in window;
+  // customer quotes take turns in the hero
+  var sp=[].slice.call(document.querySelectorAll('[data-spin] p')), si=0, hold=false, box=document.querySelector('[data-spin]');
+  box.addEventListener('mouseenter',function(){hold=true;}); box.addEventListener('mouseleave',function(){hold=false;});
+  if(!calm) setInterval(function(){ if(hold||document.hidden) return; sp[si].classList.remove('on'); si=(si+1)%sp.length; sp[si].classList.add('on'); },4600);
+  var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
+  if(IO){ var ro=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);} });},{threshold:.3}); rv.forEach(function(e){ro.observe(e);}); }
+  else rv.forEach(function(e){e.classList.add('in');});
+  var v=document.querySelector('[data-v]');
+  if(IO&&!calm) new IntersectionObserver(function(es){ if(es[0].isIntersecting){var p=v.play(); if(p&&p.catch) p.catch(function(){});} else v.pause(); },{threshold:.15}).observe(v);
+  var hd=document.querySelector('header'); addEventListener('scroll',function(){hd.classList.toggle('on',scrollY>60);},{passive:true});
   f.addEventListener('submit',function(e){ e.preventDefault(); document.querySelector('[data-fine]').textContent='This is a preview, so nothing was sent. Once the site is live, this goes straight to Sacramento Green Clean.'; });
 })();
 </script>

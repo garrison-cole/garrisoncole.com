@@ -52,3 +52,8 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Garrison asked for actual quotes. Five short ones from Angi, checked word for word on the live page Dec 21. They replace the five-star headline, the big 4.6 and the four paraphrased points.
 - Referral line went from four places to two: the "Who does the cleaning?" answer and the footer. The other pages keep it in the footer.
 - Before launch: Jon okays using the quotes.
+## Round 10 (Dec 21 2026): emotion, pain points, client quotes, a page that feels alive
+- Garrison: needs creativity with emotion and a page driven toward a sale: pain points, client quotes, alive. Still clean and professional.
+- New section after the hero: "You're about to let a stranger into your house." Four worries, each answered by a real Angi quote, then a Book button.
+- Big quote band over real footage of curtains in a breeze. A customer quote rotates in the hero. Hero and closing photos settle in slowly. Photos beside the steps and behind the close. Sydney's "relief" quote sits by the booking form. Header stays on screen on desktop.
+- Ten reviewers quoted once each, all checked word for word on the live Angi page Dec 21. Jon okays them before launch.
