@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -3 52 52'%3E%3Cpath d='M37 2C20 2 11 9 11 19c0 4 1.500 7 3.500 9C24 27 36 20 37 2ZM4 44C1 30 5 22 12 20c4 6 4 15-8 24Z' fill='%237DB52F'/%3E%3C/svg%3E">
-<script>document.documentElement.className="js"</script>
+<script>document.documentElement.className="js";addEventListener("error",function(){document.documentElement.className=""})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
@@ -66,7 +66,7 @@ header .btn{min-height:46px;padding:0 20px;font-size:1rem}
 @media(min-width:900px){.view img{height:clamp(380px,calc(100vh - 514px),720px)}}
 .bar{background:#fff;display:grid;border-top:4px solid var(--green)}
 .bar label{display:block;padding:15px 22px 13px;font-size:.9375rem;color:var(--mute);line-height:1.3}
-.bar select{display:block;width:100%;margin-top:2px;padding:4px 22px 4px 0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317573C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 2px center;appearance:none;font:600 1.120rem/1.3 var(--f);color:var(--ink);cursor:pointer;letter-spacing:-.01em}
+.bar select{display:block;width:100%;margin-top:2px;padding:4px 22px 4px 0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317573C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 2px center;-webkit-appearance:none;appearance:none;font:600 1.120rem/1.3 var(--f);color:var(--ink);cursor:pointer;letter-spacing:-.01em}
 .bar .btn{border-radius:0;min-height:62px;height:100%}
 @media(min-width:1000px){
 .view{width:min(1280px,100% - 48px);margin-inline:auto}.hero{padding-bottom:36px}.barw{position:absolute;left:28px;right:28px;bottom:-36px}.view .bar{width:auto;margin:0;box-shadow:0 24px 46px -24px rgba(14,59,43,.5)}
@@ -136,8 +136,8 @@ form{background:#fff;color:var(--ink);padding:clamp(24px,3.600vw,48px);border-ra
 @media(min-width:600px){.f{grid-template-columns:1fr 1fr}}
 @media(max-width:599px){.f.m{grid-template-columns:1fr 1fr;gap:20px 14px}.f.m label{grid-column:1/-1}.f.m .h{grid-column:auto}.f.m .h select{padding:0 26px 0 11px;background-position:right 10px center}form{padding:26px 20px}}
 .f label{font-weight:600;font-size:1rem}
-.f input,.f select{display:block;width:100%;height:52px;margin-top:7px;padding:0 14px;border:1px solid #93A6AE;border-radius:4px;background:#fff;font:400 1.0625rem/1 var(--f);color:var(--ink)}
-.f select{appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317573C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
+.f input,.f select{display:block;width:100%;height:52px;margin-top:7px;padding:0 14px;border:1px solid #6C8377;border-radius:4px;background:#fff;font:400 1.0625rem/1 var(--f);color:var(--ink)}
+.f select{-webkit-appearance:none;appearance:none;padding-right:32px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2317573C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center}
 .f input:focus,.f select:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
 fieldset{border:0;margin:26px 0 0;padding:0;min-width:0}legend{font-weight:600;padding:0;margin-bottom:10px}
 .x{display:grid;gap:10px 28px}@media(min-width:600px){.x{grid-template-columns:1fr 1fr}}
@@ -179,7 +179,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:8px 34px;justify-content:space-between
 .js .qa li h3{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .qa li figure{opacity:0;transition:opacity .8s ease .4s}
 .js .qa li.in h3{opacity:1;transform:none}.js .qa li.in figure{opacity:1}}
-@keyframes edge{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes edge{0%{left:-2%;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:102%;opacity:0}}
 header{background:rgba(240,245,234,.97)}
 .hero{background:var(--tint);padding-bottom:clamp(34px,5vw,48px)}
 @media(min-width:1000px){.hero{padding-bottom:96px}}
@@ -195,6 +195,48 @@ header{background:rgba(240,245,234,.97)}
 .end{background:var(--tint)}.end .pan,.end .pan::before{background:var(--tint)}
 footer{background:var(--deep);color:#DCE8DD}
 .rl button{border-top-color:#C5D2C0}.rl li:last-child button{border-bottom-color:#C5D2C0}
+/* device pass */
+header nav a,.tel,.brand,header .btn{white-space:nowrap}
+header nav a,.tel{padding:10px 0}.brand{min-height:44px}
+@media(min-width:941px) and (max-width:1180px){header .w{gap:20px}header nav{gap:18px}header nav a,.tel{font-size:1rem}.brand{font-size:1.200rem}}
+@media(min-width:941px) and (max-width:1060px){.tel{display:none}}
+.tl,.info p a,footer a{display:inline-block;padding:11px 0;margin:-11px 0}
+.view .ph{isolation:isolate}
+.bar label{padding-top:10px;padding-bottom:6px}
+.bar select{min-height:44px;padding-top:9px;padding-bottom:9px;text-overflow:ellipsis}
+@media(min-width:1000px) and (max-width:1180px){.bar label{padding-left:16px;padding-right:12px}.bar select{font-size:1rem}.bar .btn{padding:0 22px}}
+@media(max-width:999px){.view .bar{padding:2px 10px 14px}.bar select{font-size:1rem;letter-spacing:-.02em;padding-right:14px}}
+@media(max-width:380px){.view .bar{padding:2px 6px 12px}.bar select{padding-right:13px;letter-spacing:-.03em}}
+@media(max-width:759px){header .btn,.tel{display:none}html{scroll-padding-bottom:90px}}
+[data-fine]{scroll-margin-bottom:110px}
+.x label{min-height:44px}.x{row-gap:0}
+.qa h3,.spin p{text-wrap:balance}
+@media(max-width:899px){.qa blockquote{text-wrap:balance}.rl [aria-pressed=true] b{color:var(--ink)}.more{margin-top:0}}
+@media(max-width:345px){h1{font-size:2.500rem}.bar label:nth-child(even){padding-left:0}}
+footer a{white-space:nowrap}
+@media(max-width:959px){.book{padding-top:60px}.book .g{gap:30px}.book .call{margin-top:22px;padding-top:18px}}
+@media(min-width:900px) and (max-height:520px){.intro{align-items:start}}
+@media(min-width:600px) and (max-width:899px){.rl{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}}
+:focus-visible{outline-color:var(--blue)}
+.pbar :focus-visible,.ask :focus-visible,.book .a :focus-visible,.book .bq :focus-visible,footer :focus-visible{outline-color:var(--green)}
+.btn[disabled]{opacity:.6;cursor:default}
+.ns{margin-top:14px;font-weight:600}
+.w{width:min(1280px,100% - 48px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}
+.x input{flex:none}
+@media(min-width:960px) and (max-width:1060px){.book .g{column-gap:40px}.book form{padding:28px}.f,.x{column-gap:18px}.f select{padding-right:28px}}
+.bar :focus-visible{outline-offset:-3px}
+@media(min-width:1100px){.how .ph{aspect-ratio:16/10}.steps li{padding:34px 0}}
+@media(min-width:960px){.book .g{grid-template-rows:auto 1fr}.book .bq{align-self:start}}
+.tl:hover,footer a:hover{text-decoration-thickness:3px}
+.more{text-wrap:pretty}
+@media(min-width:1000px) and (max-height:820px){
+header .w{min-height:66px}.hero{padding-top:16px}
+h1{font-size:clamp(2.900rem,5vw,4.300rem)}
+.intro p{font-size:1.0625rem}.spin{margin-top:12px}.facts{margin-top:12px;padding-top:12px}
+.view{margin-top:22px}
+.view img{height:clamp(176px,calc(100vh - 424px),720px)}
+.view .ph{border-radius:0 110px 0 0}}
+@media(min-width:1181px) and (max-height:820px){.view img{height:clamp(176px,calc(100vh - 384px),720px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stage img,.spin p{transition:none}}
 </style>
 </head>
@@ -252,7 +294,7 @@ footer{background:var(--deep);color:#DCE8DD}
 </div></section>
 
 <section class="how" id="how" aria-label="How it works"><div class="w g">
-  <div><h2>Matched with a cleaner who fits your home.</h2><div class="ph"><img src="assets/steps.jpg" width="1800" height="1201" alt="A sunny living room, tidy and quiet" loading="lazy"></div></div>
+  <div><h2>Matched with a cleaner who fits your home.</h2><div class="ph"><img src="assets/steps.jpg" width="1100" height="734" alt="A sunny living room, tidy and quiet" loading="lazy"></div></div>
   <ol class="steps">
     <li><h3>Tell us about your home</h3><p>How big it is, how often you want it cleaned and anything extra. It takes about a minute.</p></li>
     <li><h3>We match you</h3><p>We pair you with an experienced cleaning professional who fits your home and your schedule.</p></li>
@@ -267,7 +309,7 @@ footer{background:var(--deep);color:#DCE8DD}
     <p class="sub">Tell us about your home and the day you'd like. We'll call or text you to confirm it.</p>
     <p class="call">Rather talk it through?<br><a href="tel:+19166950981" data-track="call">916-695-0981</a></p>
   </div>
-  <form data-form novalidate action="thank-you/" method="get">
+  <form data-form novalidate>
     <div class="f m">
       <label>Your name<input type="text" name="name" autocomplete="name" required></label>
       <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
@@ -276,7 +318,8 @@ footer{background:var(--deep);color:#DCE8DD}
     </div>
     <fieldset><legend>Anything extra?</legend><div class="x"><label><input type="checkbox" name="add" value="Windows">Windows</label><label><input type="checkbox" name="add" value="Floors and waxing">Floors and waxing</label><label><input type="checkbox" name="add" value="Blinds and shades">Blinds and shades</label><label><input type="checkbox" name="add" value="Post-construction cleanup">Post-construction cleanup</label></div></fieldset>
     <div class="f" style="margin-top:26px"><label>How did you hear about us?<select name="heard" ><option>Pick one</option><option>A neighbor or friend</option><option>Google</option><option>Angi</option><option>Facebook</option><option>Somewhere else</option></select></label></div>
-    <button class="btn" type="submit" data-track="request">Book a cleaning</button>
+    <button class="btn" type="submit" data-track="request" disabled>Book a cleaning</button>
+    <noscript><p class="ns">Call or text 916-695-0981 to book.</p></noscript>
     <p data-fine aria-live="polite"></p>
   </form>
   <figure class="bq"><blockquote>“It's been a relief to find a reliable and affordable local cleaning service…”</blockquote><figcaption>Sydney D., on Angi</figcaption></figure>
@@ -298,7 +341,7 @@ footer{background:var(--deep);color:#DCE8DD}
 </section>
 </main>
 <footer><div class="w"><span>Sacramento Green Clean, <a href="tel:+19166950981" data-track="call">916-695-0981</a></span><span>Sacramento Green Clean is a referral agency.</span><span>© 2026 <a href="privacy/">Privacy</a></span></div></footer>
-<div class="mbar"><a href="tel:+19166950981" data-track="call">Call</a><a href="sms:+19166950981" data-track="text">Text</a><a href="#request" data-track="request">Book a cleaning</a></div>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+19166950981" data-track="call">Call</a><a href="sms:+19166950981" data-track="text">Text</a><a href="#request" data-track="request">Book a cleaning</a></nav>
 <script>
 (function(){
   var f=document.querySelector('[data-form]');
@@ -308,19 +351,23 @@ footer{background:var(--deep);color:#DCE8DD}
   var bs=[].slice.call(document.querySelectorAll('[data-r]'));
   function show(b){ bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);}); document.querySelectorAll('[data-s]').forEach(function(i){i.classList.toggle('on',i.dataset.s===b.dataset.r);}); }
   bs.forEach(function(b){ b.addEventListener('click',function(){show(b);}); b.addEventListener('mouseenter',function(){show(b);}); b.addEventListener('focus',function(){show(b);}); });
+  if(matchMedia('(max-width:899px)').matches) bs.forEach(function(b){b.tabIndex=-1;b.removeAttribute('aria-pressed');});
   var calm=matchMedia('(prefers-reduced-motion: reduce)').matches, IO='IntersectionObserver' in window;
   // customer quotes take turns in the hero
   var sp=[].slice.call(document.querySelectorAll('[data-spin] p')), si=0, hold=false, box=document.querySelector('[data-spin]');
-  box.addEventListener('mouseenter',function(){hold=true;}); box.addEventListener('mouseleave',function(){hold=false;});
-  if(!calm) setInterval(function(){ if(hold||document.hidden) return; sp[si].classList.remove('on'); si=(si+1)%sp.length; sp[si].classList.add('on'); },4600);
+  box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true;}); box.addEventListener('pointerleave',function(){hold=false;});
+  function mark(){sp.forEach(function(q,i){q.setAttribute('aria-hidden',i!==si);});} mark();
+  if(!calm) setInterval(function(){ if(hold||document.hidden) return; sp[si].classList.remove('on'); si=(si+1)%sp.length; sp[si].classList.add('on'); mark(); },4600);
   var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
   if(IO){ var ro=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);} });},{threshold:.3}); rv.forEach(function(e){ro.observe(e);}); }
   else rv.forEach(function(e){e.classList.add('in');});
   var v=document.querySelector('[data-v]');
   if(IO&&!calm) new IntersectionObserver(function(es){ if(es[0].isIntersecting){var p=v.play(); if(p&&p.catch) p.catch(function(){});} else v.pause(); },{threshold:.15}).observe(v);
-  var hw=document.querySelector('.view .wipe'); function go(){setTimeout(function(){hw.classList.add('in');},350);} if(document.readyState==='complete') go(); else addEventListener('load',go);
+  var hw=document.querySelector('.view .wipe'), hi=hw.querySelector('img'), went=false; function go(){ if(went) return; went=true; setTimeout(function(){hw.classList.add('in');},300); }
+  if(hi.complete) go(); else { hi.addEventListener('load',go); hi.addEventListener('error',go); setTimeout(go,2500); }
   var hd=document.querySelector('header'); addEventListener('scroll',function(){hd.classList.toggle('on',scrollY>60);},{passive:true});
-  f.addEventListener('submit',function(e){ e.preventDefault(); document.querySelector('[data-fine]').textContent='This is a preview, so nothing was sent. Once the site is live, this goes straight to Sacramento Green Clean.'; });
+  f.querySelector('[type=submit]').disabled=false;
+  f.addEventListener('submit',function(e){ e.preventDefault(); if(!f.reportValidity()) return; var n=document.querySelector('[data-fine]'); n.textContent=''; n.textContent='This is a preview, so nothing was sent. Once the site is live, this goes straight to Sacramento Green Clean.'; n.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'}); });
 })();
 </script>
 </body>
