@@ -80,3 +80,14 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Garrison liked A and C best, "still not my favorite," and wants sleek, clean, modern. Four new entries at options/e to options/h (noindex, unlinked). Main page unchanged.
 - E: A made modern (Zalando Sans, marigold buttons, booking bar becomes the top bar). F: C made modern (Mona Sans light, pale blue, sun yellow; hero wall widened and cooled by plain photo editing, files in options/f/assets). G: architectural minimal (Zalando Sans light, ink and leaf green, draggable room strip). H: soft modern (Funnel Display, floating booking tray, leaf green).
 - All four pass the referee in Chrome plus the Safari engine at three sizes. Claude's pick: H.
+## H chosen and leveled up (Dec 22 2026, evening)
+- Garrison: "H is best. Now level it up." H is now index.html. Copy, photos and section order unchanged from the locked version.
+- Customer answers: all four questions and quotes now show at once in one white panel set over the kitchen photo (they were behind tap-to-open rows, three hidden). A soft highlight follows the pointer on desktop.
+- Sharper photos: larger files of the same licensed photos (bedroom, kitchen, bath, living at 2400px, white kitchen at 2200px, steps at 1800px) load only on big and retina screens. Phones keep the small files.
+- Hero arrives quietly: the room settles and the booking tray is set down. Off for reduced motion.
+- Spacing tightened between sections on desktop. Town names set large in three columns. Extras paragraph lines up with the rooms photo.
+- Booking form no longer runs 10px wide on 320px phones in Safari.
+- privacy, thank-you and 404 restyled to H (Funnel Display and Funnel Sans, pale blue, white panel, leaf green button). Their wording is unchanged.
+- Checks: referee ALL PASS (copy word for word, photos, 18 widths, form, booking bar, Safari engine). All four pages clean at 320, 390, 820 and 1440 in Chrome and the Safari engine. Wording grep clean. Referral line twice on the home page. Not checked on a real iPhone.
+- options/a to options/h stay up until Garrison signs off on the main page, then they come down.
+- Still his call: meta description wording, privacy page list, the "environmentally safe products" line.
