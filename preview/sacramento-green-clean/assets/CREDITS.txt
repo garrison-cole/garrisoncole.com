@@ -1,15 +1,17 @@
 Stand-in photos and one clip for the Sacramento Green Clean homepage preview.
 Real photos and footage of real homes. Replace with their own before launch.
 
-hero.jpg      Pexels photo 15555072 (white kitchen, window over the sink)
-kitchen.jpg   Pexels photo 6835136 (white kitchen, wood floors)
-bath.jpg      Pexels photo 7168082 (white bathroom, tall windows)
-bedroom.jpg   Pexels photo 545034 (white bed, sheer curtains)
-living.jpg    Pexels photo 36777534 (blue sofa, white shutters)
-steps.jpg     Pexels photo 11125378 (sunlit living room, rust pillows, two windows)
-close.jpg     Frame from Pexels video 7533207 (white living room)
+home-*.jpg          Frame from Pexels video 7533207 at 4K (white living room, white sofa, tall window), cropped
+whitekitchen-*.jpg  Pexels photo 15555072 (white kitchen, window over the sink)
+kitchen*.jpg        Pexels photo 6835136 (white kitchen, wood floors)
+bath*.jpg           Pexels photo 7168082 (white bathroom, tall windows)
+bedroom*.jpg        Pexels photo 545034 (white bed, sheer curtains)
+living*.jpg         Pexels photo 36777534 (blue sofa, white shutters)
+steps*.jpg          Pexels photo 11125378 (sunlit living room, rust pillows, two windows)
+sunroom-*.jpg       Frame from Pexels video 15887084 at 4K (bright sitting room across a kitchen counter)
 curtains.mp4 / curtains.jpg   Pexels video 38675645 (sheer curtains in a breeze)
+hero.jpg, close.jpg and the older sizes are kept only for the options/ pages.
 
 Photo pages: https://www.pexels.com/photo/<id>/   Video pages: https://www.pexels.com/video/<id>/
 Pexels License, free for commercial use: https://www.pexels.com/license/
-Edits: resizing only. No generated or AI-made imagery.
+Edits: cropping, resizing and a light sharpen after resizing, all from the full-size originals. No generated or AI-made imagery.
