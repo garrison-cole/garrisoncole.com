@@ -91,3 +91,13 @@ Build doc: "Gilbert + Jon (Sacramento Green Clean) - Website Build Doc + Opus Bu
 - Checks: referee ALL PASS (copy word for word, photos, 18 widths, form, booking bar, Safari engine). All four pages clean at 320, 390, 820 and 1440 in Chrome and the Safari engine. Wording grep clean. Referral line twice on the home page. Not checked on a real iPhone.
 - options/a to options/h stay up until Garrison signs off on the main page, then they come down.
 - Still his call: meta description wording, privacy page list, the "environmentally safe products" line.
+## Fit-to-screen pass (Dec 22 2026, about 11:45 PM)
+- Garrison: he likes the site, but "again, the font and sections are just too big. They don't fit on my screen when scrolling and I have to scroll to see the whole section. Shrink it to fit better."
+- Measured before: on a 1440x790 laptop window the customer answers section was 1082px tall in 718px of room, rooms 1021, hero 786. Page was 9.1 screens long.
+- Now every section is sized from the screen's height, so each one fits under the header on laptops from 1280x620 up, tablets and big monitors. Page is 6.1 screens at 1440x790.
+- Type scale down: headline on a 1440 laptop from 113px to 83px, section headings from up to 88px to about 48px, body 17px to 16px. Field text stays 17px.
+- Layout changes to make it fit: the four hero quotes now sit on the first screen; in the customer answers section the heading sits beside the answers with the kitchen under it; the rooms photo and the closing photo take whatever height is left; the form is three columns on wide screens with shorter fields.
+- Phone (390x664 visible): first screen shows the whole hero with the Book button. Answers, big quote, rooms, steps, who and where, and the close each fit above the bottom bar. To do that, phones under 780px tall hide the kitchen photo and the steps photo, the answers section drops its own Book button (the bottom bar has one), and each customer name sits on the same line as its quote.
+- Does not fit: the booking form on a phone (intro plus ten fields). The form alone is about one screen. Phones shorter than about 640px visible still need a short scroll on the answers.
+- privacy, thank-you and 404 headings and body text brought down to match.
+- Checks: referee same result as before (everything passes except the two swapped photos, by design). All four pages clean 320 to 1440 in Chrome and the Safari engine. Section heights measured in both engines. Not checked on a real iPhone or on his own screen.

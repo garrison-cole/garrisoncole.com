@@ -339,6 +339,182 @@ footer span{display:flex;align-items:center;gap:.35em}
 }
 @media (min-width:600px) and (max-width:819px){.pic img,.hero .pic img{object-position:60% 60%}.say p{max-width:26em}.hero>.stage{min-height:820px}.ask .stage{height:420px}.end .stage{height:720px}.end .stage>img{height:560px;object-position:78% 50%}.big img{height:340px}}
 @media (max-width:374px){.hero>.stage{min-height:720px}.say p{font-size:16px}.say .facts{font-size:13px;column-gap:6px}.st{font-size:13px}.brand{font-size:14.500px;gap:5px}.brand svg{width:16px;height:19px}header .tel{font-size:14px;padding:0}form .f select{font-size:16px}.bar select{font-size:16px}}
+/* ---------- fit: each section sits inside one screen, at a calmer type scale */
+:root{--room:calc(100svh - 72px);--gap:clamp(44px,7svh,84px)}
+html{scroll-padding-top:84px}
+body{font-size:16px}
+h2{font-size:clamp(1.8rem,min(.9rem + 2.1vw,6.2svh),3.1rem)}
+@media (min-width:820px){
+  .say{top:clamp(18px,4.2svh,52px)}
+  h1{font-size:clamp(2.5rem,min(6.1cqw,10.4svh),6.4rem)}
+  .say p{margin-top:clamp(10px,1.8svh,20px);font-size:clamp(16px,1.2vw,19px)}
+  .say .facts{font-size:15px;margin-top:clamp(8px,1.6svh,18px)}
+  .st{font-size:16px}
+  .ask{grid-template-rows:auto auto 1fr;align-items:start;padding-top:var(--gap)}
+  .ask h2{grid-column:1/7;grid-row:1;font-size:clamp(1.9rem,min(.9rem + 2.3vw,6.6svh),3.3rem);line-height:1;letter-spacing:-.04em}
+  .ask .sub{grid-column:1/7;grid-row:2;font-size:17px;padding-top:12px}
+  .ask .stage{grid-column:1/8;grid-row:3;align-self:stretch;height:auto;min-height:clamp(190px,34svh,400px);margin-top:clamp(16px,3svh,32px)}
+  .ask .talk{grid-column:7/13;grid-row:1/4;margin-top:0}
+  .qa li:not(.plate){padding:clamp(9px,1.8svh,18px) 22px}
+  .qa li:not(.plate):not(:nth-child(2))::before{left:22px;right:22px}
+  .qa h3{font-size:clamp(1.15rem,.95rem + .5vw,1.4rem)}
+  .qa figure{margin-top:4px}
+  .qa blockquote{font-size:16px;line-height:1.4}
+  .qa figcaption{margin-top:2px;font-size:13.5px}
+  .ask .act{padding:clamp(10px,2.1svh,22px) 0 0 22px}
+  .air{padding-top:var(--gap)}
+  .air .stage{min-height:0;height:clamp(340px,calc(var(--room) - 44px),620px)}
+  .air .w{gap:16px;padding:clamp(22px,4.4svh,56px) clamp(28px,4vw,64px)}
+  .air blockquote{font-size:clamp(2.6rem,min(5.6vw,11.6svh),6rem)}
+  .air figcaption{font-size:17px;margin-top:clamp(10px,2svh,22px)}
+  .rooms{padding-top:var(--gap)}
+  .rooms h2{padding:0 4px clamp(12px,2.4svh,24px)}
+  .rgrid .stage{height:clamp(290px,calc(var(--room) - 226px),700px)}
+  .rl{left:14px;right:14px;bottom:14px}
+  .rl button{padding:11px 16px 12px;font-size:15px;line-height:1.35}
+  .rl button b{font-size:20px;margin-bottom:3px}
+  .rooms .more{padding-top:clamp(12px,2.2svh,24px);font-size:15.5px}
+  .how{padding-top:var(--gap)}
+  .big .in{padding:clamp(18px,4svh,52px) clamp(24px,4vw,60px)}
+  .big h2{font-size:clamp(1.8rem,min(.9rem + 2.1vw,6.2svh),3.1rem)}
+  .steps{margin-top:clamp(14px,3svh,40px);gap:clamp(8px,2.1svh,24px)}
+  .steps h3{font-size:19px}
+  .steps p{font-size:15.5px;line-height:1.5}
+  .book{margin-top:var(--gap);padding-block:clamp(22px,4.6svh,64px)}
+  .book h2{font-size:clamp(2rem,min(.9rem + 2.6vw,7svh),3.6rem)}
+  .book .sub{font-size:17px;margin-top:clamp(10px,2svh,20px)}
+  .book .call{margin-top:clamp(10px,2.4svh,26px)}
+  .book .call a{font-size:26px;min-height:40px}
+  .bq{padding-top:18px}
+  .bq blockquote{font-size:clamp(1.2rem,.9rem + .8vw,1.7rem)}
+  form{padding:clamp(12px,2.4svh,26px) 22px}
+  form .f{gap:8px}
+  form .f label{line-height:24px;text-indent:14px;font-size:14px}
+  form .f input,form .f select{height:56px;margin-top:-24px;padding:23px 14px 5px;font-size:17px}
+  form label:has(select)::after{bottom:18px;right:15px}
+  fieldset{margin:clamp(6px,1.5svh,18px) 0}
+  legend{font-size:16px;margin-bottom:2px}
+  .x{gap:0 12px}
+  .x label{min-height:38px;font-size:16px;gap:10px}
+  .x input{width:22px;height:22px;border-radius:7px;background-size:14px}
+  form .btn{min-height:56px;margin-top:8px;font-size:18px}
+  .info{padding-block:clamp(36px,7svh,88px)}
+  .info h2{font-size:clamp(1.5rem,1.1rem + 1vw,2.1rem)}
+  .info p{margin-top:14px}
+  .towns{font-size:clamp(1.5rem,.8rem + 1.6vw,2.5rem);margin-top:14px}
+  .end .stage{height:clamp(340px,calc(var(--room) - 28px),820px)}
+  .end .tray{padding:22px 28px 24px;left:14px;right:14px;bottom:14px}
+  .end h2{font-size:clamp(1.9rem,min(3.1vw,7.4svh),3.4rem)}
+  .end .btn{min-height:60px;font-size:18px;padding:0 30px}
+}
+@media (min-width:1240px){
+  form .f.m{grid-template-columns:repeat(3,minmax(0,1fr))}
+  form .f.m label:first-child{grid-column:span 2}
+}
+@media (min-width:820px) and (max-width:1100px){
+  .hero>.stage{height:clamp(500px,calc(100svh - 34px - 72px - 136px),860px)}
+  .spin{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 22px;padding-top:18px}
+  .spin p{font-size:15.5px;line-height:1.36}
+  .spin cite{margin-top:3px;font-size:13.5px}
+}
+@media (min-width:820px) and (max-width:1100px) and (max-height:780px){
+  .say{top:14px}
+  h1{font-size:clamp(2.4rem,min(5.5cqw,9svh),5rem)}
+  .say p{margin-top:8px}
+  .say .facts{margin-top:6px}
+}
+@media (min-width:1101px){
+  .hero>.stage{height:clamp(390px,calc(100svh - 34px - 72px - 118px),860px)}
+  .bar{left:14px;right:14px;bottom:14px}
+  .bar .btn{min-height:64px;font-size:18px;padding:0 30px}
+  .bar select{height:64px;padding-top:24px;padding-bottom:5px;font-size:18px}
+  .bar label::after{bottom:18px}
+  .spin{padding-top:20px;gap:0 40px}
+  .spin p{font-size:16.5px;line-height:1.38}
+  .spin cite{margin-top:4px;font-size:14px}
+}
+@supports (appearance:base-select){@media (hover:hover) and (pointer:fine) and (min-width:820px){
+  form .f select{padding-top:27px}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:1101px){
+  .bar select{padding-top:31px}
+}}
+@media (max-width:819px){
+  :root{--room:calc(100svh - 56px - 84px);--gap:clamp(36px,6.4svh,56px)}
+  html{scroll-padding-top:66px}
+  h2{font-size:clamp(1.6rem,7.4vw,2.3rem)}
+  .hero>.stage{min-height:clamp(490px,calc(100svh - 104px),740px)}
+  .say{padding:18px 18px 0}
+  h1{font-size:clamp(2rem,11.6cqw,4.6rem)}
+  .say p{font-size:16px;margin-top:10px}
+  .say .facts{font-size:14px;margin-top:10px}
+  .bar select,.bar .btn{height:56px;min-height:56px}
+  .bar select{padding-top:24px;padding-bottom:5px}
+  .bar label::after{bottom:16px}
+  .spin{padding-top:18px}
+  .spin p{flex-basis:72%;font-size:17px;line-height:1.35}
+  .ask{padding-top:var(--gap)}
+  .ask .sub{padding-block:6px 12px;font-size:15.5px;line-height:1.35}
+  .ask .stage{display:none}
+  .ask .talk{margin:0}
+  .qa li:not(.plate){padding:9px 14px}
+  .qa li:not(.plate):not(:nth-child(2))::before{left:14px;right:14px}
+  .qa h3{font-size:1.14rem}
+  .qa figure{margin-top:2px;line-height:1.38}
+  .qa blockquote{display:inline;font-size:15px;line-height:1.38}
+  .qa figcaption{display:inline;font-size:13px;margin:0 0 0 4px;white-space:nowrap}
+  .ask .act{display:none}
+  .air{padding-top:var(--gap)}
+  .air .stage{min-height:0;height:clamp(330px,calc(var(--room) - 24px),520px)}
+  .air .w{padding:22px 18px 18px;gap:14px}
+  .air blockquote{font-size:clamp(2.3rem,12.2vw,4rem)}
+  .air figcaption{font-size:16px;margin-top:12px}
+  .rooms{padding-top:var(--gap)}
+  .rooms h2{padding:0 8px 14px}
+  .rl li:not(.plate){height:clamp(230px,calc(var(--room) - 200px),420px)}
+  .rl button,.rl button[aria-pressed]{padding:10px 14px 11px;font-size:14.5px;line-height:1.35}
+  .rl button b{font-size:19px;margin-bottom:2px}
+  .rooms .more{padding-top:14px;font-size:15px;line-height:1.5}
+  .how{padding-top:var(--gap)}
+  .big img{display:none}
+  .big .in{padding:18px 12px 16px}
+  .steps{gap:11px;margin-top:14px}
+  .steps h3{font-size:18px}
+  .steps p{font-size:15px;line-height:1.45}
+  .book{margin-top:var(--gap);padding-block:26px}
+  .book .sub{font-size:16px;margin-top:8px}
+  .book .call{margin:10px 0 14px}
+  .book .call a{font-size:24px;min-height:40px}
+  form{padding:10px 10px 12px}
+  form .f:first-child label:nth-child(-n+2){grid-column:auto}
+  form .f label{line-height:23px}
+  form .f input,form .f select{height:52px;margin-top:-23px;padding-top:23px;padding-bottom:4px}
+  form label:has(select)::after{bottom:15px}
+  fieldset{margin:10px 4px}
+  legend{font-size:16px;margin-bottom:2px}
+  .x{grid-template-columns:1fr 1fr;gap:0 8px}
+  .x label{min-height:44px;font-size:15px;line-height:1.2;gap:9px}
+  .x input{width:24px;height:24px}
+  form .btn{min-height:56px;margin-top:8px;font-size:18px}
+  .bq{padding:18px 8px 0}
+  .bq blockquote{font-size:1.2rem}
+  .info{padding-block:var(--gap)}
+  .info .g{gap:26px}
+  .info h2{font-size:1.5rem}
+  .info p{margin-top:10px;font-size:15.5px}
+  .info p:has(.tl){margin-top:10px}
+  .towns{font-size:1.4rem;gap:2px 24px;margin-top:10px}
+  .end .stage{height:clamp(400px,calc(var(--room) - 12px),560px)}
+  .end .stage>img{height:64%}
+  .end .tray{padding:16px 14px 6px;gap:12px}
+  .end h2{font-size:clamp(1.7rem,8.2vw,2.6rem)}
+  .end .btn{min-height:56px}
+}
+@media (max-width:819px) and (min-height:780px){
+  .ask .stage{display:block;height:clamp(110px,calc(var(--room) - 520px),240px)}
+  .ask .talk{margin:-36px 8px 0}
+  .big img{display:block;height:clamp(110px,calc(var(--room) - 470px),240px)}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after,::picker(select){animation:none!important;transition:none!important}}
 </style>
 </head>
