@@ -9,7 +9,7 @@ BARE='campuscommonstravel.com'
 PAGES_DEV='https://campus-commons-travel.pages.dev'
 BASE="${1:-$SITE}"
 BASE="${BASE%/}"
-PATHS='/ /journeys/ /about/ /contact/ /privacy/'
+PATHS='/ /about/ /destinations/ /faq/ /contact/ /privacy/'
 
 case "$BASE" in
   http://*|https://*) ;;
@@ -43,7 +43,7 @@ echo "Checking $BASE"
 get "$BASE/"
 if [ "$CODE" = "000" ]; then echo "FAIL  no answer from $BASE. Check the address and your connection."; exit 1; fi
 
-echo; echo "The five pages"
+echo; echo "The six pages"
 for p in $PATHS; do
   get "$BASE$p"
   if [ "$CODE" = "200" ]; then pass "$p returns 200"; else fail "$p returns $CODE, expected 200"; continue; fi

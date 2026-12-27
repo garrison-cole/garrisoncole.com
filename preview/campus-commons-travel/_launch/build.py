@@ -6,7 +6,7 @@ KIT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(KIT)
 SITE = 'https://www.campuscommonstravel.com/'
 PREVIEW = 'https://garrisoncole.com/preview/campus-commons-travel/'
-INDEXED = ['', 'journeys/', 'about/', 'contact/', 'privacy/']
+INDEXED = ['', 'about/', 'destinations/', 'faq/', 'contact/', 'privacy/']
 HIDDEN = ['journal/', 'accolades/']   # stay noindex until they hold content
 FINAL = MODE == 'final'
 problems = []

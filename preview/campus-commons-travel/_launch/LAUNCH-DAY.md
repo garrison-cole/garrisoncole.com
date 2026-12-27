@@ -60,7 +60,7 @@ Leave that running. In a second terminal window, from the `_launch` folder:
 ```
 
 - [ ] 0 failed. It skips the domain checks here, which is fine.
-- [ ] Open http://localhost:8080 and click through all five pages, once wide and once at phone width.
+- [ ] Open http://localhost:8080 and click through all six pages, once wide and once at phone width.
 - [ ] The footer number matches what Rob sent, digit for digit.
 
 Don't submit a form here. The key is real, so it could email Rob.
@@ -162,5 +162,5 @@ If you've pushed more than once tonight, HEAD is only the latest push. Run `git 
 
 ## 8. Day 90 look-back
 
-In Search Console, check that all five pages are indexed and write down which searches bring people in.
+In Search Console, check that all six pages are indexed and write down which searches bring people in.
 Ask Rob how many form notes turned into real conversations, then pick one page to improve.
