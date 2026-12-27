@@ -185,7 +185,7 @@ var cctForm = (function () {
     };
     /* what each step needs before moving on */
     var check = function (k) {
-      if (k === 0 && !picks('dest').length && !val('c-dest-other')) { say(0, 'Choose at least one destination, or tell us in the box.'); return false; }
+      if (k === 0 && !picks('dest').length) { say(0, 'Choose at least one destination.'); return false; }
       if (k === 1 && (!val('c-month') || !val('c-year'))) { say(1, 'Choose a month and a year. A best guess is fine.', el(!val('c-month') ? 'c-month' : 'c-year')); return false; }
       if (k === 4) {
         var need = [['c-first', 'your first name'], ['c-last', 'your last name'], ['c-email', 'your email'], ['c-phone', 'your phone number']];
@@ -202,6 +202,9 @@ var cctForm = (function () {
     form.addEventListener('input', function (e) { var p = steps[cur].querySelector('.cg-err'); if (p) p.textContent = ''; e.target.removeAttribute('aria-invalid'); });
     var hear = el('c-hear'), more = el('c-hear-more');
     if (hear && more) hear.addEventListener('change', function () { more.hidden = hear.value !== 'Other'; });
+
+    var otherD = form.querySelector('input[name=dest][value=Other]'), moreD = el('c-dest-more');
+    if (otherD && moreD) otherD.addEventListener('change', function () { moreD.hidden = !otherD.checked; if (otherD.checked) el('c-dest-other').focus(); else el('c-dest-other').value = ''; });
 
     /* arriving from a destination card: tick the matching choice when there is exactly one */
     var from = ''; try { from = new URLSearchParams(location.search).get('trip') || ''; } catch (e) {}
