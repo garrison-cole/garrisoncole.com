@@ -1,0 +1,24 @@
+Safe Roads DVBE mockup: photo credits (Dec 26 2026)
+
+Every photo is Safe Roads' own, taken from the public files on reddingsealcoating.com.
+Cropped, resized and color-profile corrected only. No AI tools, no stock photos.
+
+Original pixel size, then where it is used
+dusk-highway.png    5712 x 4284   Desktop hero (hero-*), phone closing photo (close-phone)
+orange-dusk.png     4284 x 5712   Phone hero (hero-phone-*), desktop closing photo (close-*)
+night-convoy.jpeg   3600 x 1043   Where we work (where-*), message board and arrow board tiles
+orange-flatbed.jpeg 4032 x 3024   Cone truck tile
+cone-body.png       3024 x 4032   Bid section
+trailer-load.jpeg   3024 x 4032   Beside the quote form
+rack-shield.jpeg    4284 x 5712   Veteran-owned section
+logo.png             825 x 855    Header, capability sheet, shape of the shield
+
+Looked at and left out
+flags-night.png     5712 x 4284   The building behind the truck looks like a public agency
+about-a.png         1024 x 1536   Excavator, which is not one of the listed rentals
+about-b.jpg         4096 x 3072   Parade float with people and children in it
+
+Light towers: he has no photo of one. The tile is a plain drawing made in code.
+Swap it for his photo when he sends one.
+
+Message board tile: cropped small out of the wide night photo, so it is soft. Ask for a daylight photo.
