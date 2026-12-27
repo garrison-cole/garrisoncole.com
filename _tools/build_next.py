@@ -170,13 +170,13 @@ def logo():
         return f'<img src="{LOGO_HEADER}" alt="Garrison Cole" width="566" height="96">'
     return 'GARRISON&nbsp;<span>COLE</span>'
 
-def header(nav=False, home_href=None, jump=None, cta=("Book a call", "#book")):
+def header(nav=False, home_href=None, jump=None, cta=("Book a call", "#book"), text="Text me"):
     mark = f'<a class="mark" href="{home_href}">{logo()}</a>' if home_href else f'<span class="mark">{logo()}</span>'
     navs = (f'<nav class="hdr-nav" aria-label="Pages"><a href="{P}websites">Websites</a><a href="{P}growth">Ads</a><a href="{P}business-coach">Coaching</a></nav>' if nav else "")
     jl = "".join(f'<a href="{h}">{e(t)}</a>' for t, h in (jump or []))
     if jl: navs = f'<nav class="hdr-nav" aria-label="On this page">{jl}</nav>'
     jrow = f'<nav class="hdr-jump" aria-label="On this page">{jl}</nav>' if jl else ""
-    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">Text me</a><a class="btn btn-sm" href="{cta[1]}">{e(cta[0])}</a></div></div>{jrow}</header>
+    return f'''<header class="hdr"><div class="wrap">{mark}<div class="hdr-r">{navs}<a class="hdr-text" data-sms href="sms:+17606444559">{text}</a><a class="btn btn-sm" href="{cta[1]}">{e(cta[0])}</a></div></div>{jrow}</header>
 <main id="start">
 '''
 
@@ -224,7 +224,7 @@ def start_slim(who_line, cal_body):
     form = full[full.index('<form id="start-form"'):full.index('<p class="start-done" id="more-done"')]
     done = full[full.index('<p class="start-done" id="more-done"'):full.index('</div>\n</div></section>')]
     form = form.replace(f'<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button><p class="start-note">I text you back the same day, 7am to 7pm.</p></div>',
-                        f'<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button></div>\n<p class="start-note">I text you back the same day, 7am to 7pm.</p>', 1)
+                        f'<div class="start-foot"><button class="btn" type="submit">{START_LABEL}</button></div>\n<p class="start-note">I text you back the same day, 7am to 7pm.</p>\n<p class="start-note">Rather text? <a href="sms:+17606444559" data-sms>760-644-4559</a></p>', 1)
     assert form.count('<p class="start-note">I text you back the same day, 7am to 7pm.</p>') == 1 and '</div>\n<p class="start-note">I text you' in form
     return f'''<section class="sec start-sec" id="start-site" aria-labelledby="start-h"><div class="wrap">
 <div class="start start-slim">
@@ -364,7 +364,7 @@ def websites(sac=False):
     desc = ("Website design for owner-run businesses in Sacramento, Folsom and Placer County. I build your site first. You pay only if you want it live." if sac
             else "Website design for owner-run businesses in Roseville, Rocklin, Folsom and the Sacramento area, north to Redding. I build your site first. You pay only if you want it live.")
     h = head(title, desc, "websites-sacramento" if sac else "websites", "websites", "websites-sacramento" if sac else "websites", "Sacramento" if sac else "")
-    h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")], cta=(START_LABEL, START_HREF))
+    h += header(jump=[("Work", "#sites"), ("About", "#who"), ("Questions", "#questions")], cta=(START_LABEL, START_HREF), text='<span>Text <span class="nb">760-644-4559</span></span>' if WEB_DEC22 else "Text me")
     h += f'''<section class="hero"><div class="wrap">
 <div>
 <h1><span class="eyebrow" data-topic>Website design in {town}</span>I build your website first.<br>You pay when <span class="nb">you like it.</span></h1>
