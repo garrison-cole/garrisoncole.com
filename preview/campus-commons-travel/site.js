@@ -190,8 +190,10 @@ var cctForm = (function () {
       if (k === 4) {
         var need = [['c-first', 'your first name'], ['c-last', 'your last name'], ['c-email', 'your email'], ['c-phone', 'your phone number']];
         for (var n = 0; n < need.length; n++) if (!val(need[n][0])) { say(4, 'Add ' + need[n][1] + ' so we can reach you.', el(need[n][0])); return false; }
+        var home = [['c-city', 'your city'], ['c-state', 'your state']];
         if (!cctForm.email(val('c-email'))) { say(4, 'Check the email address so we can reach you.', el('c-email')); return false; }
         if (val('c-phone').replace(/\D/g, '').length < 7) { say(4, 'Check the phone number so we can reach you.', el('c-phone')); return false; }
+        for (var h = 0; h < home.length; h++) if (!val(home[h][0])) { say(4, 'Add ' + home[h][1] + ' so we know where your trip begins.', el(home[h][0])); return false; }
       }
       say(-1, ''); return true;
     };
@@ -229,7 +231,7 @@ var cctForm = (function () {
       var done = document.createElement('div'); done.className = 'cg-done'; done.setAttribute('role', 'status'); done.tabIndex = -1;
       done.innerHTML = '<div class="cg-ticket"><div class="main"><div class="brand-row"><img src="' + base + 'assets/seal.svg" alt=""><div><b>Campus Commons Travel</b><small>Trip request</small></div></div>' +
         '<dl>' + row('Traveler', name) + row('Traveling', who) + row('Destination', where, true) + row('When', when) + row('Length of trip', len) + '</dl>' +
-        '<div class="foot"><span>Sacramento\'s Travel Advisors</span></div></div>' +
+        '<div class="foot"><span>Extraordinary Travel Planning</span></div></div>' +
         '<div class="stub"><span class="lbl">No.</span><span class="no">' + no + '</span><img src="' + base + 'assets/seal.svg" alt=""></div></div>' +
         '<p style="margin:0;font-family:\'Noto Serif Display\',Georgia,serif;font-size:36px;line-height:1.1">Thank you, ' + esc(val('c-first')) + '.</p><p style="margin:0;color:#e2e7de">We\'ll be in touch with you soon.</p>';
       if (send && cctForm.live) send.disabled = true;

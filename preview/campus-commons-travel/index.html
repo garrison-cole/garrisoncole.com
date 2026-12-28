@@ -60,7 +60,7 @@ p,h1,h2,h3,.tile span{text-wrap:balance}
 }
 .tile img,.tile video{transition:transform 1.2s ease}
 .tile:hover img,.tile:hover video{transform:scale(1.04)}
-@media (max-width: 1160px){
+@media (max-width:1250px){
 .nav-link{display:none !important}
 }
 @media (max-width: 700px){
@@ -85,6 +85,7 @@ html{scroll-behavior:auto}
 <a href="./" aria-current="page">Home</a>
 <a href="about/">About Us</a>
 <a href="destinations/">Destinations</a>
+<a href="accolades/">Accolades</a>
 <a href="faq/">FAQ</a>
 <a href="contact/">Contact Us</a>
 </nav>
@@ -93,7 +94,7 @@ html{scroll-behavior:auto}
 <div id="top" style="font-family: 'Jost', system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: #1c2a21; background: #FFFFFF">
 
 <main id="main">
-<section style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 80px; min-height: clamp(640px, 60vw, 860px); overflow: hidden; background: #022d14; color: #FFFFFF">
+<section class="hero" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; min-height: clamp(600px, 100svh, 900px); overflow: hidden; background: #022d14; color: #FFFFFF">
 <div class="hero-slides" aria-hidden="true">
 <div class="hs is-on"><picture><source media="(max-width: 700px)" srcset="assets/v2/hero-antarctica-ph-720.jpg"><img src="assets/v2/hero-antarctica-1600.jpg" alt="" fetchpriority="high" decoding="async" width="1600" height="900"></picture></div>
 <div class="hs"><picture><source media="(max-width: 700px)" data-srcset="assets/v2/hero-island-ph-720.jpg"><img data-src="assets/v2/hero-island-1600.jpg" alt="" decoding="async" width="1600" height="900"></picture></div>
@@ -110,21 +111,20 @@ html{scroll-behavior:auto}
 <a class="nav-link" href="#top" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Home</a>
 <a class="nav-link" href="about/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">About Us</a>
 <a class="nav-link" href="destinations/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Destinations</a>
+<a class="nav-link" href="accolades/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Accolades</a>
 <a class="nav-link" href="faq/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">FAQ</a>
 <a class="nav-link" href="contact/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">Contact Us</a>
 <a class="nav-link" href="tel:+19162221625" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; letter-spacing: 0.06em; text-decoration: none; color: #FFFFFF">(916) 222-1625</a>
-<a href="contact/" class="home-plan" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid #f89702; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Plan your trip</a>
+<a href="contact/" class="home-plan" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 24px; border: 1px solid #f89702; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Create my trip</a>
 <button type="button" class="cct-menu-btn" aria-expanded="false" aria-controls="cct-menu">Menu</button>
 </nav>
 </header>
 
 <div style="position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 28px 48px; padding: 0 5% 64px">
-<div style="flex: 1 1 420px; max-width: 760px; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: #f89702">Sacramento's Travel Advisors</p>
-<h1 style="margin: 0; font-family: 'Noto Serif Display', Georgia, serif; font-weight: 500; font-size: clamp(56px, 8.4vw, 128px); line-height: 0.96; letter-spacing: -0.01em; text-shadow: 0 2px 28px rgba(1, 26, 11, 0.5)">Where to <em style="font-style: italic; font-weight: 400">next?</em></h1>
-<p style="margin: 0; max-width: 540px; font-size: 20px; font-weight: 400; line-height: 1.55; color: #FFFFFF; text-shadow: 0 1px 18px rgba(1, 26, 11, 0.6)">Somewhere out there is a place you keep thinking about. Tell us where, and we'll plan the whole journey around it.</p>
+<div style="flex: 1 1 420px; max-width: 900px; display: flex; flex-direction: column; gap: 20px">
+<h1 class="hero-lead">Sacramento&rsquo;s Travel Advisors</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px">
-<a href="contact/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #022d14; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Plan your trip</a>
+<a href="contact/" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; background: #FFFFFF; color: #022d14; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Create my trip</a>
 <a href="#destinations" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border: 1px solid #FFFFFF; box-sizing: border-box; color: #FFFFFF; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Explore destinations</a>
 </div>
 </div>
@@ -168,7 +168,7 @@ html{scroll-behavior:auto}
 <a class="tile rg" href="destinations/#north-africa-middle-east"><img src="assets/v2/dest-north-africa-middle-east-640.jpg" srcset="assets/v2/dest-north-africa-middle-east-640.jpg 640w, assets/v2/dest-north-africa-middle-east-1000.jpg 1000w" sizes="(max-width: 700px) 46vw, (max-width: 1200px) 31vw, 430px" alt="Late sun on tall Sahara sand dunes" loading="lazy" decoding="async" width="640" height="480"><span class="rg-name">North Africa<span class="sl">/</span><wbr>Middle East</span></a>
 <a class="tile rg" href="destinations/#uk-ireland"><img src="assets/v2/dest-uk-ireland-640.jpg" srcset="assets/v2/dest-uk-ireland-640.jpg 640w, assets/v2/dest-uk-ireland-1000.jpg 1000w" sizes="(max-width: 700px) 46vw, (max-width: 1200px) 31vw, 430px" alt="Tower Bridge and the Thames in London in evening light" loading="lazy" decoding="async" width="640" height="480"><span class="rg-name">UK<span class="sl">/</span><wbr>Ireland</span></a>
 </div>
-<a class="cct-link" href="contact/" style="align-self: flex-start">Somewhere else in mind? Tell us</a>
+<a class="cct-link" href="contact/" style="align-self: flex-start">Somewhere else in mind? Start planning</a>
 </div>
 </section>
 
@@ -298,11 +298,11 @@ html{scroll-behavior:auto}
 <img src="assets/seal.svg" class="foot-seal" alt="" width="64" height="64" loading="lazy">
 <img src="assets/wordmark-ivory.svg" alt="Campus Commons Travel, Extraordinary Travel Planning" width="260" height="44" loading="lazy" decoding="async" style="width: 260px; max-width: 100%; height: auto; display: block">
 </div>
-<p style="margin: 0; max-width: 320px; font-weight: 300; color: #e2e7de">Sacramento's Travel Advisors</p>
 </div>
 <nav aria-label="Footer" style="flex: 0 1 180px; display: flex; flex-direction: column">
 <a href="about/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">About Us</a>
 <a href="destinations/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Destinations</a>
+<a href="accolades/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Accolades</a>
 <a href="faq/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">FAQ</a>
 <a href="contact/" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; color: #FFFFFF">Contact Us</a>
 </nav>
@@ -338,11 +338,12 @@ Array.prototype.forEach.call(sl.querySelectorAll('[data-srcset]'), function (el)
 Array.prototype.forEach.call(sl.querySelectorAll('img[data-src]'), function (el) { el.setAttribute('src', el.getAttribute('data-src')); el.removeAttribute('data-src'); });
 });
 }
-function hold(sl) { return sl.classList.contains('hs-seal') ? 4200 : 6200; }
+function hold(sl) { return sl.classList.contains('hs-seal') ? 5600 : 6200; }
 function next() {
 var cur = slides[i]; i = (i + 1) % slides.length; var nx = slides[i];
 nx.classList.remove('is-out'); void nx.offsetWidth;
 nx.classList.add('is-on'); cur.classList.add('is-out');
+box.parentNode.classList.toggle('on-seal', nx.classList.contains('hs-seal'));
 setTimeout(function () { cur.classList.remove('is-on', 'is-out'); }, 2000);
 schedule();
 }
