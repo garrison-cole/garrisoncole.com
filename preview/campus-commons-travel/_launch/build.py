@@ -128,7 +128,7 @@ for root, _, files in os.walk(OUT):
         p = os.path.join(root, f)
         if not f.endswith(('.html', '.css', '.js', '.txt', '.xml', '.svg')) and f != '_headers': continue
         t = read(p); rel = os.path.relpath(p, OUT)
-        for bad_word in ('garrisoncole.com', '/preview/', 'DRAFT COPY', '<!--'):
+        for bad_word in ('garrisoncole.com', '/preview/', 'DRAFT COPY', '<!--') + (('Section intro text?',) if FINAL else ()):
             if bad_word in t: problems.append('%s still contains "%s"' % (rel, bad_word))
 for page in INDEXED:
     s = pages[page]

@@ -187,6 +187,7 @@ var cctForm = (function () {
     var check = function (k) {
       if (k === 0 && !picks('dest').length) { say(0, 'Choose at least one destination.'); return false; }
       if (k === 1 && (!val('c-month') || !val('c-year'))) { say(1, 'Choose a month and a year. A best guess is fine.', el(!val('c-month') ? 'c-month' : 'c-year')); return false; }
+      if (k === 2 && !picks('trip').length) { say(2, 'Choose at least one kind of trip.'); return false; }
       if (k === 4) {
         var need = [['c-first', 'your first name'], ['c-last', 'your last name'], ['c-email', 'your email'], ['c-phone', 'your phone number']];
         for (var n = 0; n < need.length; n++) if (!val(need[n][0])) { say(4, 'Add ' + need[n][1] + ' so we can reach you.', el(need[n][0])); return false; }
@@ -219,7 +220,7 @@ var cctForm = (function () {
     var finish = function (e) {
       if (e) e.preventDefault();
       if (cur < steps.length - 1) { ahead(); return; }
-      var order = [0, 1, 4]; for (var q = 0; q < order.length; q++) if (!check(order[q])) { show(order[q]); return; }
+      var order = [0, 1, 2, 4]; for (var q = 0; q < order.length; q++) if (!check(order[q])) { show(order[q]); return; }
       var name = val('c-first') + ' ' + val('c-last'), other = val('c-dest-other');
       var where = picks('dest').filter(function (d) { return d !== 'Other' || !other; }).concat(other ? [other] : []).join(', ');
       var kids = val('c-children') === '0' ? '' : many(val('c-children'), 'child', 'children');

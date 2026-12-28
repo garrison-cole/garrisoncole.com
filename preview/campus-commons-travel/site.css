@@ -463,3 +463,6 @@ html.js .cg-send.show{display:inline-flex}
 
 /* Six menu items plus the phone number: a little tighter on small laptops */
 @media (min-width:1251px) and (max-width:1380px){.cct-head,.hero > header{column-gap:20px !important}.cct-nav,.hero > header nav{column-gap:21px !important}.cct-nav .cct-btn-line,.hero .home-plan{padding:0 18px !important}}
+
+/* Placeholder where a section intro will go (Rob, Dec 28). The launch script refuses to build while any are left. */
+.ph,.route h2.ph,.cct h2.ph{align-self:flex-start;display:inline-block;margin:0;padding:10px 18px;border:1px dashed currentColor;font-family:"Jost",system-ui,sans-serif;font-style:italic;font-weight:400;font-size:18px;line-height:1.4;letter-spacing:0;opacity:.72}
