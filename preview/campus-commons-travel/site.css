@@ -136,7 +136,7 @@
 
 /* =====================================================================
    Luxury layer (Dec 20 2026): page transitions, reveals, hero slideshow,
-   seal curtain, journey route, concierge request, keepsake ticket
+   opening film, journey route, concierge request, keepsake ticket
    ===================================================================== */
 
 /* Soft cross-fade between pages (Chrome, Edge, Safari 18.2+) */
@@ -166,9 +166,21 @@ html.js-rv .rule.in span,html.js-rv .cct-rule.in span{transform:scaleX(1)}
 .cct-link,.u,.route-cta{transition:text-underline-offset .5s ease,color .4s ease}
 .cct-link:hover,.u:hover{text-underline-offset:11px}
 
-/* Seal curtain: first visit to Home in a session, about 1.6 seconds */
-.cct-curtain{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 45%,#0b4423 0%,#022d14 55%,#011a0b 100%);pointer-events:none;animation:cct-curtain-out .9s cubic-bezier(.6,0,.2,1) 1.25s both}
-.cct-curtain img{width:120px;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45));animation:cct-seal-in 1.1s cubic-bezier(.2,.7,.2,1) .1s both}
+/* Opening film (Home, once per visit): the State Capitol dome lit at night, his name under it, then a slow dissolve into the first photo */
+.cct-curtain{position:fixed;inset:0;z-index:200;overflow:hidden;background:#000805;animation:cct-curtain-out 1.25s cubic-bezier(.45,0,.25,1) 2.75s both}
+.cct-curtain.is-skipped{animation:cct-curtain-out .4s ease both}
+.cct-film{position:absolute;inset:0;background:url(assets/v2/intro-capitol.jpg) 50% 50%/cover no-repeat;transform-origin:50% 38%;animation:cct-film-push 4.1s cubic-bezier(.3,.1,.5,1) both;-webkit-mask-image:linear-gradient(#000 70%,transparent 86%);mask-image:linear-gradient(#000 70%,transparent 86%)}
+.cct-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.cct-film video.is-playing{opacity:1}
+.cct-curtain>img{position:absolute;left:50%;top:77%;width:clamp(290px,31vw,460px);height:auto;transform:translate(-50%,-50%);animation:cct-word-in 1.5s cubic-bezier(.2,.6,.2,1) .4s both,cct-word-out .55s ease 2.5s forwards}
+.film-on .hero header,.film-on .hero header+div{animation:cct-page-in 1s cubic-bezier(.2,.6,.2,1) 3.35s both}
+.film-skip .hero header,.film-skip .hero header+div{animation:none}
+@media (orientation:portrait){.cct-film{background-image:url(assets/v2/intro-capitol-ph.jpg)}.cct-curtain>img{top:76%;width:min(74vw,420px)}}
+@media (orientation:portrait) and (min-width:600px){.cct-curtain>img{top:82%}}
+@keyframes cct-word-out{to{opacity:0}}
+@keyframes cct-page-in{from{opacity:0}to{opacity:1}}
+@keyframes cct-film-push{from{transform:none}to{transform:scale(1.07)}}
+@keyframes cct-word-in{from{opacity:0;transform:translate(-50%,-34%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @keyframes cct-seal-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
 @keyframes cct-curtain-out{to{opacity:0;visibility:hidden}}
 html.no-curtain .cct-curtain{display:none}

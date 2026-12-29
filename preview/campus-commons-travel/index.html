@@ -19,12 +19,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<script>try{if(sessionStorage.getItem("cctIntro"))document.documentElement.classList.add("no-curtain");sessionStorage.setItem("cctIntro","1")}catch(e){}</script>
+<script>try{if(sessionStorage.getItem("cctFilm"))document.documentElement.classList.add("no-curtain");sessionStorage.setItem("cctFilm","1")}catch(e){}</script>
 <link rel="stylesheet" href="site.css">
 <link rel="preload" href="fonts/noto-serif-display-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="assets/v2/hero-antarctica-1600.jpg" media="(min-width: 701px)">
-<link rel="preload" as="image" href="assets/v2/hero-antarctica-ph-720.jpg" media="(max-width: 700px)">
+<link rel="preload" as="image" href="assets/v2/open-london-1600.jpg" imagesrcset="assets/v2/open-london-1100.jpg 1100w, assets/v2/open-london-1600.jpg 1600w, assets/v2/open-london-2400.jpg 2400w" imagesizes="100vw" media="(min-width: 701px)">
+<link rel="preload" as="image" href="assets/v2/open-london-ph-900.jpg" media="(max-width: 700px)">
 <style>
 @font-face{font-family:"Jost";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-300.woff2) format("woff2")}
 @font-face{font-family:"Jost";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format("woff2")}
@@ -78,7 +78,30 @@ html{scroll-behavior:auto}
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
-<div class="cct-curtain" aria-hidden="true"><img src="assets/seal.svg" alt="" width="120" height="120"></div>
+<!-- Opening film: the State Capitol dome at night, then the page. Once per visit to the site; any tap, key or scroll skips it. -->
+<div class="cct-curtain" aria-hidden="true"><div class="cct-film"><video muted playsinline preload="none" tabindex="-1"></video></div><img src="assets/wordmark-ivory.svg" alt="" width="300" height="50"></div>
+<script>
+(function () {
+var c = document.querySelector('.cct-curtain'), h = document.documentElement;
+if (!c || getComputedStyle(c).display === 'none') return;
+h.classList.add('film-on');
+var v = c.querySelector('video');
+try {
+var slow = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+if (!slow) {
+v.muted = true; v.defaultMuted = true;
+v.src = window.matchMedia('(orientation: portrait)').matches ? 'assets/v2/intro-capitol-ph.mp4' : 'assets/v2/intro-capitol.mp4';
+v.addEventListener('playing', function () { v.classList.add('is-playing'); });
+var p = v.play(); if (p && p.catch) p.catch(function () {});
+}
+} catch (e) {}
+var ev = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+function skip() { c.classList.add('is-skipped'); h.classList.add('film-skip'); off(); }
+function off() { ev.forEach(function (n) { window.removeEventListener(n, skip); }); }
+ev.forEach(function (n) { window.addEventListener(n, skip, { passive: true }); });
+c.addEventListener('animationend', function (e) { if (e.target === c) { off(); if (c.parentNode) c.parentNode.removeChild(c); } });
+})();
+</script>
 <div class="cct-menu" id="cct-menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
 <div class="cct-menu-top"><img src="assets/seal.svg" alt="" width="46" height="46"><button type="button" class="cct-menu-btn" data-close style="display:inline-flex">Close</button></div>
 <nav aria-label="Menu">
@@ -332,6 +355,7 @@ if (!box) return;
 var slides = Array.prototype.slice.call(box.querySelectorAll('.hs'));
 var btn = document.getElementById('reel-toggle');
 var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+var lead = document.documentElement.classList.contains('film-on') ? 2400 : 0; /* the opening film covers part of the first photo */
 var i = 0, timer = null, paused = reduce, visible = true;
 function load(k) {
 var sl = slides[k % slides.length];
@@ -343,14 +367,14 @@ function ready(sl) { var im = sl.querySelector('picture img'); return !im || (im
 function next() {
 load(i + 1);
 if (!ready(slides[(i + 1) % slides.length])) { clearTimeout(timer); timer = setTimeout(next, 500); return; }
-var cur = slides[i]; i = (i + 1) % slides.length; var nx = slides[i]; load(i + 1);
+lead = 0; var cur = slides[i]; i = (i + 1) % slides.length; var nx = slides[i]; load(i + 1);
 nx.classList.remove('is-out'); void nx.offsetWidth;
 nx.classList.add('is-on'); cur.classList.add('is-out');
 box.parentNode.classList.toggle('on-seal', nx.classList.contains('hs-seal'));
 setTimeout(function () { cur.classList.remove('is-on', 'is-out'); }, 2000);
 schedule();
 }
-function schedule() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, hold(slides[i])); }
+function schedule() { clearTimeout(timer); if (!paused && visible) timer = setTimeout(next, hold(slides[i]) + lead); }
 function label() { if (btn) { btn.textContent = paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', paused ? 'true' : 'false'); } }
 function start() { if (!paused) load(1); box.classList.toggle('still', paused); schedule(); }
 if (document.readyState === 'complete') setTimeout(start, 400); else window.addEventListener('load', function () { setTimeout(start, 400); });
