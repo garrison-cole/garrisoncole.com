@@ -1,7 +1,7 @@
-/* Jeff the Merchant Guy, second design (Dec 29 2026). Clover's green taken deep, white hardware, one quiet serif. */
+/* Jeff the Merchant Guy, second design (Dec 29 2026). Charcoal and white like a studio portrait, white hardware, one quiet serif. Green only on the numbers that matter. */
 @font-face{font-family:"Libre Caslon Display";src:url(fonts/libre-caslon-display-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--pine:#14352a;--deep:#0c231b;--porcelain:#f5f7f4;--mist:#dfe8e1;--leaf:#2b7351;--ink:#13211b;--soft:#4c5c54;--pale:#c6d9cd;--line:#13211b26;--serif:"Libre Caslon Display",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(76px,11vw,150px)}
+:root{color-scheme:light;--pine:#1c1e20;--deep:#121314;--porcelain:#f6f6f5;--mist:#e6e6e4;--leaf:#1f7d3a;--ink:#17191b;--soft:#565a5d;--pale:#c8cbcd;--line:#17191b26;--serif:"Libre Caslon Display",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--pad:clamp(76px,11vw,150px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip}
@@ -14,7 +14,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 [hidden]{display:none!important}
 .in{width:min(1220px,100% - 48px);margin-inline:auto}
 section{padding:var(--pad) 0}
-.dark{background:var(--pine);color:#fff;--line:#ffffff30;--soft:#c6d9cd}
+.dark{background:var(--pine);color:#fff;--line:#ffffff30;--soft:#c8cbcd}
 .lead{color:var(--soft);font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:34em;text-wrap:pretty}
 .nb{white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid var(--pine);background:var(--pine);color:#fff;font-weight:500;text-decoration:none;transition:background .25s,color .25s}
@@ -32,20 +32,20 @@ section{padding:var(--pad) 0}
 .top nav a:hover,.top .call:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
 .top .btn{min-height:42px;padding:0 20px;font-size:15px;white-space:nowrap}
 /* hero */
-.hero{padding:0;background:radial-gradient(58% 78% at 72% 46%,#33664f 0,#1d4636 46%,var(--pine) 78%);overflow:hidden}
+.hero{padding:0;background:linear-gradient(var(--pine),#1c1e2000 26%),radial-gradient(56% 80% at 72% 44%,#8b9095 0,#565a5e 38%,#2c2f32 70%,var(--pine) 92%);overflow:hidden}
 .hero .in{position:relative;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;min-height:min(780px,calc(100svh - 76px))}
 .hero .txt{padding:56px 0 72px;position:relative;z-index:2}
 h1{font-size:clamp(46px,6.5vw,94px);line-height:1}
-.hero .lead{margin-top:28px;color:#e3ede6;max-width:27em}
+.hero .lead{margin-top:28px;color:#e8e9ea;max-width:27em}
 .acts{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;margin-top:38px}
 .port{position:relative;align-self:end}
 .port .jeff{width:min(108%,calc((min(780px,100svh - 76px) - 84px)*.67));max-width:none;margin-inline:auto;-webkit-mask:linear-gradient(#000 78%,#0000 100%);mask:linear-gradient(#000 78%,#0000 100%)}
-.port .dev{position:absolute;left:-4%;bottom:6%;width:31%;filter:drop-shadow(0 30px 26px #06140ea6)}
+
 /* the lineup */
 .line .head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 72px;align-items:end}
 .stage{display:grid;grid-template-columns:1.45fr 1fr;margin-top:clamp(36px,5vw,64px);background:#fff}
-.show{position:relative;min-height:clamp(320px,42vw,560px);background:radial-gradient(70% 70% at 50% 42%,#38705700 0,#0000 100%),linear-gradient(165deg,#2a5b46,#14352a 70%);overflow:hidden}
-.show img{position:absolute;inset:0;margin:auto;width:76%;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 38px 32px #06140e8c)}
+.show{position:relative;min-height:clamp(320px,42vw,560px);background:radial-gradient(75% 80% at 50% 38%,#6a6f73 0,#3a3d40 58%,#232527 100%);overflow:hidden}
+.show img{position:absolute;inset:0;margin:auto;width:76%;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 38px 32px #0000008c)}
 .show img.on{opacity:1;transform:none}.show .tall{width:43%}
 .tabs{display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,3vw,44px)}
 .tabs button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:22px 0}
@@ -64,7 +64,7 @@ h1{font-size:clamp(46px,6.5vw,94px);line-height:1}
 /* statement */
 .fees .in{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(36px,7vw,110px);align-items:start}
 .fees .lead{margin:24px 0 34px}
-.bill{background:var(--porcelain);color:var(--ink);--line:#13211b26;--soft:#4c5c54;padding:clamp(22px,3vw,42px)}
+.bill{background:var(--porcelain);color:var(--ink);--line:#17191b26;--soft:#565a5d;padding:clamp(22px,3vw,42px)}
 .bill .cap{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;color:var(--soft);padding-bottom:16px}
 .bill details{border-top:1px solid var(--line)}
 .bill summary{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:17px 0;cursor:pointer;list-style:none;font-size:18px}
@@ -110,7 +110,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;align-content:star
 label{font-size:15px;color:var(--pale)}
 label input,label select{display:block;width:100%;height:50px;margin-top:2px;border:0;border-bottom:1px solid #ffffff73;border-radius:0;background:none;color:#fff;font-size:18px;padding:0;appearance:none}
 label select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 4px center}
-label option{color:#13211b}
+label option{color:#17191b}
 label :focus{outline:0;border-bottom:2px solid #fff}
 .wide{grid-column:1/-1}.err{color:#ffd9cf;min-height:1.6em;font-size:15.5px}.fine{font-size:14.5px;color:var(--pale)}
 .sent h3{font-size:38px;margin-bottom:14px}
@@ -126,10 +126,10 @@ label :focus{outline:0;border-bottom:2px solid #fff}
  .in{width:calc(100% - 40px)}
  .top .in{height:62px;gap:16px}.brand{font-size:22px}.top .btn{display:none}.top .call{font-size:15px}
  .hero .in,.line .head,.stage,.kiosk .in,.fees .in,.about .in,.two .in,.faq .in,.go .in{grid-template-columns:minmax(0,1fr)}
- .hero{background:radial-gradient(90% 44% at 54% 74%,#376c54 0,#1d4636 56%,var(--pine) 100%)}
+ .hero{background:linear-gradient(var(--pine),#1c1e2000 26%),radial-gradient(95% 46% at 52% 74%,#868b90 0,#4c5054 48%,var(--pine) 100%)}
  .hero .in{min-height:0}.hero .txt{padding:36px 0 0}h1{font-size:clamp(44px,12.8vw,62px)}
  .hero .lead{margin-top:18px}.acts{margin-top:26px;gap:16px}.acts .btn{width:100%}.acts .link{margin-inline:auto}
- .port{margin:26px -20px 0;height:min(114vw,540px);overflow:hidden}.port .jeff{width:min(100vw,460px)}.port .jeff{-webkit-mask:none;mask:none}.port .dev{left:5%;bottom:4%;width:33%}
+ .port{margin:26px -20px 0;height:min(114vw,540px);overflow:hidden}.port .jeff{width:min(100vw,460px)}.port .jeff{-webkit-mask:none;mask:none}
  .show{min-height:74vw}.show img{width:84%}.show .tall{width:48%}
  .tabs button{padding:18px 0}
  .kiosk .in{gap:28px}

@@ -1,6 +1,6 @@
 # Jeff the Merchant Guy preview: status
 
-Dec 29 2026. Second design, on the preview link with Garrison's yes. Private preview, noindex on every page.
+Dec 29 2026. Second design, charcoal version after Garrison's notes (no handheld or pin on the portrait, dark green gone). Private preview, noindex on every page.
 
 - Home: /preview/jeff-the-merchant-guy/
 - Also here: thank-you/, privacy/, 404.html
