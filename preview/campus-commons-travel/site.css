@@ -380,7 +380,7 @@ html.js .cg-send.show{display:inline-flex}
 @media (min-width:701px){
 .tile.rg{aspect-ratio:auto;height:clamp(168px,calc((100svh - 250px)/3),260px) !important}
 .tile.rg img{object-position:50% 38%}
-.tile.rg[href$=africa] img{object-position:50% 12%}.tile.rg[href$=uk-ireland] img{object-position:50% 72%}
+.tile.rg[href$=africa] img{object-position:50% 60%}.tile.rg[href$=europe] img{object-position:50% 20%}.tile.rg[href$=islands] img{object-position:50% 62%}.tile.rg[href$=middle-east] img{object-position:50% 90%}.tile.rg[href$=south-america] img{object-position:50% 52%}.tile.rg[href$=cruises] img{object-position:50% 56%}.tile.rg[href$=uk-ireland] img{object-position:50% 72%}
 .rg-grid{gap:14px}
 .cct-contact .side{padding-top:32px;padding-bottom:48px;gap:20px}
 .cct-contact h1{font-size:clamp(34px,3.4vw,50px) !important}
