@@ -354,6 +354,7 @@ html.js .cg-send.show{display:inline-flex}
 .bio-reach a{display:inline-flex;align-items:center;min-height:44px;text-decoration-color:#f89702;text-decoration-thickness:1px;text-underline-offset:7px}
 
 /* FAQ page: the list on its own */
+.faq-item p+p{margin-top:-10px}
 .cct .faq-list{flex:1 1 100%;max-width:980px;margin:0 auto}
 
 /* Trip form */
