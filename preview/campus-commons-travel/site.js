@@ -96,7 +96,7 @@ var cctForm = (function () {
   /* Reveal on scroll */
   if (!reduce && hasIO) {
     root.classList.add('js-rv');
-    var skip = function (el) { return el.closest('header, footer, .cct-menu, .hero-slides, .cct-curtain, .cg-step, .cct-head'); };
+    var skip = function (el) { return el.closest('header, footer, .cct-menu, .hero-slides, .cg-step, .cct-head'); };
     var textSel = 'h1, h2, h3, .eyebrow, .cct-label, .route-label, .cct-lead, .cct-step, .cct-facts > div, .route-stops li, .route-foot, .cct-close p, section p, section form, .tile, .cct-fig figcaption';
     var texts = $$(textSel).filter(function (el) { return !skip(el) && !el.closest('.tile') && !el.closest('.rv'); });
     var imgs = $$('.tile img, .dst-pic img, .cct-split img, .cct-fig img, section img[style*="height: 560px"], section img[style*="height: 480px"], .cct-contact .photo img, #contact img').filter(function (el) { return !skip(el); });
