@@ -411,3 +411,19 @@ html.at-book .stick{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:520px){.start-top{align-items:flex-start}.start-me{margin-top:3px}}
 .sites-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:22px}
 .sites-foot .pull{flex:1 1 280px;max-width:34em;margin:0}
+
+/* Dec 30 2026, the two websites pages: on a computer the sample site opens at full size. Phones keep the phone view. */
+.viewer-ask{display:none}
+@media (min-width:860px){
+.viewer-wide{width:min(1440px,96vw);height:94dvh}
+.viewer-wide .viewer-top b{margin-right:auto}
+.viewer-wide .viewer-ask{display:inline-flex}
+.viewer-wide .viewer-top [type="button"]{background:transparent;color:var(--white);border:1.5px solid rgba(255,255,255,.55)}
+.viewer-wide .viewer-top [type="button"]:hover{background:rgba(255,255,255,.08)}
+.viewer-wide .viewer-body{display:block;padding:0;overflow:hidden}
+.viewer-wide .phone{max-width:none;height:100%;border:0;border-radius:0}
+.viewer-wide .viewer-side{display:none}
+}
+/* The Zoom line under the questions */
+.zoom-sec{padding-top:0}
+.zoom-sec .zoom{margin-top:0}

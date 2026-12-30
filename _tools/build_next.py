@@ -22,7 +22,7 @@ P = "/" if LIVE else "/next/storm/" if STORM_PREVIEW else "/next/"   # where the
 # Live since Dec 22 2026, 2:45 PM PT, on Garrison's yes. Build the two websites pages with --live --only=websites,websites-sacramento.
 WEB_DEC22_LIVE = True
 WEB_DEC22 = (not LIVE) or WEB_DEC22_LIVE
-V = "20261222a" if WEB_DEC22 else "20261219d"   # cache tag for b/site.css and b/lp2.js
+V = "20261230a" if WEB_DEC22 else "20261219d"   # cache tag for b/site.css and b/lp2.js
 ONLY = [a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--only=")]   # --only=websites,websites-sacramento
 ONLY = set(ONLY[0]) if ONLY else None
 # Storm Front (Dec 7 2026): pages listed here get the storm sky, the spark and the strikes.
@@ -217,9 +217,9 @@ def start_block():
 </div>
 </div></section>
 '''
-def start_slim(who_line, cal_body):
+def start_slim(who_line):
     '''Dec 22 2026: the same form as start_block(), one row on a desktop, with Garrison's photo beside the ask.
-    The calendar sits behind one line under it and loads only when that line is opened.'''
+    Dec 30 2026: the calendar line moved out of here, down under the questions. See zoom_line().'''
     full = start_block()
     form = full[full.index('<form id="start-form"'):full.index('<p class="start-done" id="more-done"')]
     done = full[full.index('<p class="start-done" id="more-done"'):full.index('</div>\n</div></section>')]
@@ -231,6 +231,11 @@ def start_slim(who_line, cal_body):
 <div class="start-top"><img class="start-me" src="/garrison-112.webp" alt="Garrison Cole" width="56" height="56" decoding="async">
 <div><h2 id="start-h">Send me your business. I’ll start your site.</h2><p class="start-who">{e(who_line)}</p></div></div>
 {form}{done}</div>
+</div></section>
+'''
+def zoom_line(cal_body):
+    '''Dec 30 2026: the calendar behind one line, after the questions. It loads only when that line is opened.'''
+    return f'''<section class="sec zoom-sec" aria-label="Pick a time on Zoom"><div class="wrap">
 <details class="zoom" id="book" data-cal><summary><span><b>Complicated build?</b> Pick a time on Zoom.</span></summary>
 <div class="book-grid zoom-in">
 <div><p class="sub">{cal_body}</p><p class="bring">If someone else helps you decide, bring them.</p></div>
@@ -284,9 +289,13 @@ def footer(area, links, stick_note="", stick=("Book a free call", "#book")):
 <noscript><p style="padding:24px">Garrison Cole, Roseville, CA. Text <a href="sms:+17606444559">760-644-4559</a> or <a href="https://cal.com/garrison-cole/call">pick a time for a free call</a>.</p></noscript>
 '''
 
-def viewer():
-    return '''<dialog class="viewer" id="viewer" aria-labelledby="viewer-title"><div class="viewer-in">
-<div class="viewer-top"><b id="viewer-title">A site I built</b><button class="btn btn-sm" type="button" data-close>Close</button></div>
+def viewer(wide=""):
+    # Dec 30 2026: wide= the button's address. From 860px up the sample fills the window at full size,
+    # with the button in the top bar. Phones keep the phone view. Used on the two websites pages only.
+    cls = "viewer viewer-wide" if wide else "viewer"
+    ask = f'<a class="btn btn-sm viewer-ask" href="{wide}" data-close>{START_LABEL}</a>' if wide else ""
+    return f'''<dialog class="{cls}" id="viewer" aria-labelledby="viewer-title"><div class="viewer-in">
+<div class="viewer-top"><b id="viewer-title">A site I built</b>{ask}<button class="btn btn-sm" type="button" data-close>Close</button></div>
 <div class="viewer-body"><div class="phone"><iframe id="viewer-frame" title="A site I built" loading="lazy" src="about:blank"></iframe></div><div class="viewer-side" id="viewer-side"></div></div>
 </div></dialog>
 '''
@@ -402,7 +411,7 @@ def websites(sac=False):
 '''
     if WEB_DEC22:
         who_line = "I’m Garrison. I live in Roseville and build every site myself. When you send this, I’m the one who texts you back."
-        h += start_slim(who_line, e(cal_body))
+        h += start_slim(who_line)
         h += sites_open + cards_new + sites_close
     else:
         h += start_block()
@@ -422,9 +431,10 @@ def websites(sac=False):
         ("How long does website design take?", "About 10 days from your go to live."),
         ("Will my website show up on Google?", "It’s built so Google can read it, with your services and your towns on the page. Ranking takes time, and I’ll tell you what to expect before I start."),
     ], "Website design questions.")
+    if WEB_DEC22: h += zoom_line(e(cal_body))
     h += close("I build it. You pay when you like it.", START_LABEL, href=START_HREF, label=START_LABEL)
     h += footer(area, [("Google and Meta ads", P + ("growth-sacramento" if sac else "growth"))], stick_note="$0 until you like your site", stick=(START_LABEL, START_HREF))
-    h += viewer() + rev_templates(START_LABEL, START_HREF, engine=True) + end()
+    h += viewer(START_HREF) + rev_templates(START_LABEL, START_HREF, engine=True) + end()
     write("websites-sacramento" if sac else "websites", h)
 
 # ---------- 2. Ads + growth ----------
