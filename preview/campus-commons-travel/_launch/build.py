@@ -83,8 +83,7 @@ for page in INDEXED + HIDDEN:
     s = swap(s, '</head>', head + '</head>', page, 'closing head tag')
     copyright_ = '&copy; 2027 Campus Commons Travel</span>'
     if cst: s = swap(s, copyright_, copyright_ + '<span>%s</span>' % cst, page, 'copyright line')
-    city = '<span>Travel agency in Sacramento, California</span>'
-    if g('ZIP'): s = swap(s, city, city.replace('California', 'California ' + g('ZIP')), page, 'footer city line')
+    # Dec 30 2026: the footer and the business code carry Rob's full office address (his OK, Dec 29), so the ZIP slot has nothing left to add there.
     if page == '' and (cst or g('ZIP')):
         def fill(m):
             d = json.loads(m.group(1)); a = d['@graph'][0]
