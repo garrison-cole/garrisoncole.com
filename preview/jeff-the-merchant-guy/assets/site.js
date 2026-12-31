@@ -1,9 +1,10 @@
 // Jeff the Merchant Guy. No libraries.
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-/* the lineup: press a name, see the machine */
+/* press a name, see its panel: the Clover lineup and the three ways to price */
 $$(".tabs button").forEach(b=>b.addEventListener("click",()=>{
-  $$(".tabs button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-  $$(".show img").forEach(i=>i.classList.toggle("on",i.dataset.k===b.dataset.k));
+  const g=b.closest(".tabs"),box=g.parentElement;
+  $$("button",g).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  $$(".show>[data-k]",box).forEach(i=>i.classList.toggle("on",i.dataset.k===b.dataset.k));
 }));
 /* the form. The preview sends nothing. */
 const form=$("#form");

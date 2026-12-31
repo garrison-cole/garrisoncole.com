@@ -8,7 +8,7 @@
 <meta name="description" content="Clover point of sale, set up by Jeff Hauck in Redlands. He reads your processing statement line by line, trains your staff and answers his own phone.">
 <meta name="theme-color" content="#1c1e20">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=13">
+<link rel="stylesheet" href="assets/site.css?v=14">
 <!-- Clarity ID goes here. GA4 ID goes here. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jeff the Merchant Guy","url":"https://www.jeffthemerchantguy.com/","telephone":"+1-888-557-9473","email":"Jeff@jeffthemerchantguy.com","description":"Clover setup and card processing for owner-run businesses in the Inland Empire.","areaServed":"Inland Empire, California","address":{"@type":"PostalAddress","addressLocality":"Redlands","addressRegion":"CA","addressCountry":"US"},"openingHours":"Mo-Fr 08:30-18:00","founder":{"@type":"Person","name":"Jeff Hauck","alternateName":"Jeff the Merchant Guy"}}</script>
 </head>
@@ -22,6 +22,22 @@
 <p class="lead">I’m Jeff Hauck. I’ll set you up with the right Clover and go after the fees you shouldn’t be paying. When you call, I pick up.</p>
 <div class="acts"><a class="btn" href="#start" data-track="start">Get my statement read</a><a class="link" href="tel:+18885579473" data-track="call">Call 888-557-9473</a></div></div>
 <div class="port"><img class="jeff" src="assets/jeff-960.webp?v=2" srcset="assets/jeff-560.webp?v=2 560w, assets/jeff-960.webp?v=2 960w" sizes="(max-width:860px) 92vw, 46vw" width="960" height="1452" fetchpriority="high" alt="Jeff Hauck, the Merchant Guy"></div>
+</div></section>
+
+<!-- Jeff's three options, Dec 31 2026. Dual pricing opens first because it is his main offer. The third option is not named until its program approves the wording, and it carries no figures. -->
+<section class="ways" id="ways"><div class="in">
+<div class="head"><h2>Three ways to handle the cost of cards.</h2><p class="lead">Send me last month’s statement and I’ll tell you which one I’d pick for your business. <a class="link" href="#start" data-track="start">Get my statement read</a></p></div>
+<div class="pick">
+<div class="tabs" role="group" aria-label="Choose a way to price">
+<button type="button" data-k="one" aria-pressed="false"><span class="n">One price for everybody</span><span class="d"><span>Your prices stay as they are and you cover the processing. I go through your statement so you know what every charge is.</span></span></button>
+<button type="button" data-k="two" aria-pressed="true"><span class="n">A card price and a cash price</span><span class="d"><span>It’s called dual pricing. Both prices are posted, your customer picks, and the difference covers what the card costs you.</span></span></button>
+<button type="button" data-k="pay" aria-pressed="false"><span class="n">Two prices and a monthly payout</span><span class="d"><span>The card price runs higher than with regular dual pricing, and part of that comes back to you every month. Not every business qualifies, so we’d check that first.</span></span></button>
+</div>
+<div class="board show">
+<div data-k="one"><table><thead><tr><th scope="col">Sample menu</th><th scope="col">Everybody</th></tr></thead><tbody><tr><td>Breakfast burrito</td><td>10.00</td></tr><tr><td>Iced coffee</td><td>5.00</td></tr><tr><td>Cinnamon roll</td><td>4.50</td></tr></tbody></table><p class="say">Card or cash, the customer pays the same.</p><p>A made-up shop.</p></div>
+<div class="on" data-k="two"><table><thead><tr><th scope="col">Sample menu</th><th scope="col">Card</th><th scope="col">Cash</th></tr></thead><tbody><tr><td>Breakfast burrito</td><td>10.40</td><td>10.00</td></tr><tr><td>Iced coffee</td><td>5.20</td><td>5.00</td></tr><tr><td>Cinnamon roll</td><td>4.68</td><td>4.50</td></tr></tbody></table><p class="say">“The card price includes our processing cost. Cash gets a lower price. It’s your choice.”</p><p>That’s all your staff has to say. A made-up shop, with both prices posted before anybody orders.</p></div>
+<div data-k="pay"><table><thead><tr><th scope="col">Who pays what</th><th scope="col"><span class="vh">Amount</span></th></tr></thead><tbody><tr><td>Card customers</td><td>A higher price</td></tr><tr><td>Cash customers</td><td>The lower price</td></tr><tr class="keep"><td>You, each month</td><td>A payout</td></tr></tbody></table><p class="say">Your card customers fund the payout. I’ll show you both numbers before you decide.</p><p><span class="note">Draft for Jeff. Stays private until the program approves the wording.</span></p></div>
+</div></div>
 </div></section>
 
 <section class="line" id="clover"><div class="in">
@@ -42,7 +58,7 @@
 
 <section class="fees dark" id="fees"><div class="in"><div>
 <h2>See what you’re paying. Then see what you could keep.</h2>
-<p class="lead">Send me last month’s processing statement. I’ll go through it line by line in plain English and show you where there’s money to save. If your deal is already a good one, I’ll tell you to keep it.</p>
+<p class="lead">Send me last month’s processing statement. I’ll go through it line by line in plain English and show you what every charge is. If your deal is already a good one, I’ll tell you to keep it.</p>
 <a class="btn" href="#start" data-track="start">Get my statement read</a></div>
 <div class="bill"><p class="cap"><span>Sample statement</span><span>Made-up numbers</span></p><details><summary><span>Interchange</span><b>$612.40</b></summary><p>This goes to the bank that issued your customer’s card. Every processor pays it, and it changes with the type of card.</p></details><details><summary><span>Assessments</span><b>$53.76</b></summary><p>This goes to the card network. It’s small, and it’s the same whoever you use.</p></details><details class=key open><summary><span>Processor markup</span><b>$230.40</b></summary><p>This is what your processor keeps. I look here first, because it’s the line that can move.</p></details><details><summary><span>PCI non-compliance</span><b>$29.95</b></summary><p>This usually means a yearly security form never got filled out. Owners can pay it for years without knowing.</p></details><details><summary><span>Equipment lease</span><b>$79.00</b></summary><p>Check the end date. Some leases cost far more than the machine.</p></details><p class="tot"><span>Total for the month</span><b>$1,005.51</b></p></div>
 </div></section>
@@ -62,14 +78,7 @@
 <ol><li><div><h3>We read your statement</h3><p>Send me last month’s. You’ll know what every charge is and who’s getting it.</p></div></li><li><div><h3>I match you with a setup</h3><p>The right Clover for your counter, with the pricing laid out in plain English.</p></div></li><li><div><h3>I install it and stay close</h3><p>I train your staff and keep an eye on your whole first month.</p></div></li></ol>
 </div></section>
 
-<section class="two" id="two-prices"><div class="in"><div>
-<h2>A card price and a cash price.</h2>
-<p class="lead">It’s called dual pricing. Clover shows both, your customer picks, and the difference covers what the card costs you. Your staff only needs to say this:</p>
-<p class="say">“The card price includes our processing cost. Cash gets a lower price. It’s your choice.”</p></div>
-<div class="board"><table><thead><tr><th scope="col">Sample menu</th><th scope="col">Card</th><th scope="col">Cash</th></tr></thead><tbody><tr><td>Breakfast burrito</td><td>10.40</td><td>10.00</td></tr><tr><td>Iced coffee</td><td>5.20</td><td>5.00</td></tr><tr><td>Cinnamon roll</td><td>4.68</td><td>4.50</td></tr></tbody></table><p>A made-up shop. Both prices are posted before anybody orders.</p></div>
-</div></section>
-
-<section class="faq" id="questions"><div class="in"><h2>Good questions.</h2><div><details open><summary>Do I have to sign a long contract?</summary><p>No. I don’t lock businesses into long contracts. You stay because you’re happy.</p></details><details><summary>What if I already use Clover?</summary><p>Clover doesn’t let a business reuse its equipment after switching providers. That’s their rule, and I have to follow it. I sometimes have equipment on hand, and one way or another I’ll find you a smooth path.</p></details><details><summary>How fast can I be up and running?</summary><p>Most businesses are running in 24 to 48 hours, and many take their first payment the same day.</p></details><details><summary>What if Clover isn’t right for my business?</summary><p>Then I’ll say so. I also set up PayAnywhere, Micros and Aloha, and I’ll recommend the one that suits how you work.</p></details><details><summary>Who do I call when something goes wrong?</summary><p>Me, at 888-55-SWIPE. If something isn’t right, I fix it fast.</p></details></div></div></section>
+<section class="faq" id="questions"><div class="in"><h2>Good questions.</h2><div><details open><summary>Do I have to sign a long contract?</summary><p>No. My processing agreements run month to month. You stay because you’re happy.</p></details><details><summary>What if I already use Clover?</summary><p>Clover doesn’t let a business reuse its equipment after switching providers. That’s their rule, and I have to follow it. I sometimes have equipment on hand, and one way or another I’ll find you a smooth path.</p></details><details><summary>How fast can I be up and running?</summary><p>Plan on about a week. Applications usually get an answer in 24 to 48 hours, depending on underwriting, and the rest is ordering and shipping. Once your equipment arrives, I can usually have you taking cards that same day.</p></details><details><summary>How far do you travel?</summary><p>I come to you within about 50 miles of Redlands. If you sell online, I can set you up anywhere in the country.</p></details><details><summary>What if Clover isn’t right for my business?</summary><p>Then I’ll say so. I also set up PayAnywhere, Micros and Aloha, and I’ll recommend the one that suits how you work.</p></details><details><summary>Who do I call when something goes wrong?</summary><p>Me, at 888-55-SWIPE. If something isn’t right, I fix it fast.</p></details></div></div></section>
 
 <section class="go dark" id="start"><div class="in"><div>
 <h2>Let’s look at your numbers.</h2>
@@ -85,13 +94,13 @@
 </div></section>
 </main>
 <footer class="foot"><div class="in">
-<div><b>Jeff the Merchant Guy</b>Redlands, California<br>Serving the Inland Empire and nearby</div>
+<div><b>Jeff the Merchant Guy</b>Redlands, California<br>In person within about 50 miles<br>Online payments nationwide</div>
 <div><a href="tel:+18885579473" data-track="call">888-55-SWIPE</a> (888-557-9473)<br><a href="mailto:Jeff@jeffthemerchantguy.com" data-track="email">Jeff@jeffthemerchantguy.com</a></div>
 <div>Monday to Friday, 8:30 to 6:00<br><a href="privacy/index.html">Privacy</a></div>
 <p class="full"><span class="note">Processor disclosure goes here, from Jeff’s processor.</span></p>
 <p class="full fine">Clover, PayAnywhere, Micros and Aloha are trademarks of their owners. © 2026 Jeff the Merchant Guy.</p>
 </div></footer>
 <div class="bar off" id="bar"><a href="tel:+18885579473" data-track="call">Call Jeff</a><a href="#start" data-track="start">Get my statement read</a></div>
-<script src="assets/site.js?v=13" defer></script>
+<script src="assets/site.js?v=14" defer></script>
 </body>
 </html>
