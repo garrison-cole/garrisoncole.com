@@ -552,3 +552,7 @@ html.js .cg-send.show{display:inline-flex}
 .reel-btn{width:36px;height:36px}
 }
 .cct-intro .cct-lead a{color:#fff;text-decoration-color:#f89702;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* Rob's New Zealand photo behind Toni's note on Accolades (Dec 31) */
+.nt.photo p,.nt.photo figcaption{text-shadow:0 1px 14px rgba(1,26,11,.6),0 0 2px rgba(1,26,11,.45)}
+@media (max-width:700px){.nts-photo img{object-position:20% 50%}}
