@@ -41,6 +41,15 @@ h1{font-size:clamp(46px,6.5vw,94px);line-height:1}
 .port{position:relative;align-self:end}
 .port .jeff{width:min(108%,calc((min(780px,100svh - 76px) - 84px)*.67));max-width:none;margin-inline:auto;-webkit-mask:linear-gradient(#000 78%,#0000 100%);mask:linear-gradient(#000 78%,#0000 100%)}
 
+/* the calculator */
+.calc{padding:clamp(48px,8vh,84px) 0}
+.calc .in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.calc h2{font-size:clamp(32px,4vw,56px)}.calc .lead{margin:20px 0 28px}
+.put{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;align-items:end}.put input{font:400 32px/1 var(--serif);font-variant-numeric:lining-nums}
+.calc .row{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;font-size:18px;line-height:1.35}.calc .row:first-child{padding-top:0}
+.calc .row small{display:block;font-size:14.5px;color:var(--soft)}
+.calc .row b{flex:none;font:400 clamp(25px,2.4vw,34px)/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}.calc .key span,.calc .key b{color:var(--leaf)}
+.calc .how{font-size:14.5px;line-height:1.5;color:var(--soft);margin:16px 0 14px}.calc .how .link{text-underline-offset:4px}
 /* the lineup */
 .line .head{display:grid;grid-template-columns:1.1fr .9fr;gap:24px 72px;align-items:end}
 .stage{display:grid;grid-template-columns:1.45fr 1fr;margin-top:clamp(36px,5vw,64px);background:#fff}
@@ -131,7 +140,7 @@ label :focus{outline:0;border-bottom:2px solid #fff}
 @media(max-width:860px){
  .in{width:calc(100% - 40px)}
  .top .in{height:62px;gap:16px}.brand{font-size:22px}.top .btn{display:none}.top .call{font-size:15px}
- .hero .in,.line .head,.stage,.kiosk .in,.fees .in,.about .in,.ways .head,.pick,.faq .in,.go .in{grid-template-columns:minmax(0,1fr)}
+ .hero .in,.line .head,.stage,.calc .in,.kiosk .in,.fees .in,.about .in,.ways .head,.pick,.faq .in,.go .in{grid-template-columns:minmax(0,1fr)}
  .hero{background:linear-gradient(var(--pine),#1c1e2000 26%),radial-gradient(95% 46% at 52% 74%,#868b90 0,#4c5054 48%,var(--pine) 100%)}
  .hero .in{min-height:0}.hero .txt{padding:36px 0 0}h1{font-size:clamp(44px,12.8vw,62px)}
  .hero .lead{margin-top:18px}.acts{margin-top:26px;gap:16px}.acts .btn{width:100%}.acts .link{margin-inline:auto}
@@ -144,6 +153,9 @@ label :focus{outline:0;border-bottom:2px solid #fff}
  .board [data-k=two] td:nth-child(n+2){width:64px}
  .ways{padding:26px 0}.ways h2{font-size:30px}.ways .lead{font-size:16px;line-height:1.45}.ways .lead .link,.ways tbody tr:nth-child(3):not(.keep){display:none}.ways .head{gap:10px}
  .ways .tabs{padding:4px 20px 0}.ways .tabs button{padding:10px 0}.ways .tabs .n{font-size:21px}.ways .tabs .d{font-size:15.5px;line-height:1.45}
+ .calc{padding:30px 0}.calc h2{font-size:30px}.calc .lead{font-size:16px;line-height:1.45;margin:10px 0 14px}.calc .in{gap:20px}
+ .put{gap:16px}.put label{font-size:13.5px;line-height:1.3}.put input{font-size:26px;height:42px}
+ .calc .bill{padding:16px 20px}.calc .row{padding:10px 0;font-size:16px}.calc .row small{font-size:13.5px}.calc .row b{font-size:23px}.calc .how{font-size:13.5px;margin:10px 0}.calc .note{padding:6px 10px;font-size:13px}
  .pick{margin-top:14px}.ways .board{padding:14px 20px 18px;align-items:start}.board td{padding:8px 0;font-size:19px}.board th{padding-bottom:6px}.board .say{font-size:19px;margin-top:10px}.board p{margin-top:8px}
  .foot{padding-bottom:120px}.foot .in{grid-template-columns:minmax(0,1fr)}
  .bar{position:fixed;z-index:30;inset:auto 0 0;display:grid;grid-template-columns:1fr 1.7fr;background:var(--deep);padding-bottom:env(safe-area-inset-bottom);transition:transform .3s}

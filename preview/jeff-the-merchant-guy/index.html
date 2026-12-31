@@ -8,7 +8,7 @@
 <meta name="description" content="Clover point of sale, set up by Jeff Hauck in Redlands. He reads your processing statement line by line, trains your staff and answers his own phone.">
 <meta name="theme-color" content="#1c1e20">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=14">
+<link rel="stylesheet" href="assets/site.css?v=15">
 <!-- Clarity ID goes here. GA4 ID goes here. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jeff the Merchant Guy","url":"https://www.jeffthemerchantguy.com/","telephone":"+1-888-557-9473","email":"Jeff@jeffthemerchantguy.com","description":"Clover setup and card processing for owner-run businesses in the Inland Empire.","areaServed":"Inland Empire, California","address":{"@type":"PostalAddress","addressLocality":"Redlands","addressRegion":"CA","addressCountry":"US"},"openingHours":"Mo-Fr 08:30-18:00","founder":{"@type":"Person","name":"Jeff Hauck","alternateName":"Jeff the Merchant Guy"}}</script>
 </head>
@@ -31,13 +31,26 @@
 <div class="tabs" role="group" aria-label="Choose a way to price">
 <button type="button" data-k="one" aria-pressed="false"><span class="n">One price for everybody</span><span class="d"><span>Your prices stay as they are and you cover the processing. I go through your statement so you know what every charge is.</span></span></button>
 <button type="button" data-k="two" aria-pressed="true"><span class="n">A card price and a cash price</span><span class="d"><span>It’s called dual pricing. Both prices are posted, your customer picks, and the difference covers what the card costs you.</span></span></button>
-<button type="button" data-k="pay" aria-pressed="false"><span class="n">Two prices and a monthly payout</span><span class="d"><span>The card price runs higher than with regular dual pricing, and part of that comes back to you every month. Not every business qualifies, so we’d check that first.</span></span></button>
+<button type="button" data-k="pay" aria-pressed="false"><span class="n">Two prices and a monthly payout</span><span class="d"><span>The card price runs higher than with regular dual pricing, and part of that comes back to you every month. It runs on different equipment than Clover, and not every business qualifies, so we’d check that first.</span></span></button>
 </div>
 <div class="board show">
 <div data-k="one"><table><thead><tr><th scope="col">Sample menu</th><th scope="col">Everybody</th></tr></thead><tbody><tr><td>Breakfast burrito</td><td>10.00</td></tr><tr><td>Iced coffee</td><td>5.00</td></tr><tr><td>Cinnamon roll</td><td>4.50</td></tr></tbody></table><p class="say">Card or cash, the customer pays the same.</p><p>A made-up shop.</p></div>
 <div class="on" data-k="two"><table><thead><tr><th scope="col">Sample menu</th><th scope="col">Card</th><th scope="col">Cash</th></tr></thead><tbody><tr><td>Breakfast burrito</td><td>10.40</td><td>10.00</td></tr><tr><td>Iced coffee</td><td>5.20</td><td>5.00</td></tr><tr><td>Cinnamon roll</td><td>4.68</td><td>4.50</td></tr></tbody></table><p class="say">“The card price includes our processing cost. Cash gets a lower price. It’s your choice.”</p><p>That’s all your staff has to say. A made-up shop, with both prices posted before anybody orders.</p></div>
 <div data-k="pay"><table><thead><tr><th scope="col">Who pays what</th><th scope="col"><span class="vh">Amount</span></th></tr></thead><tbody><tr><td>Card customers</td><td>A higher price</td></tr><tr><td>Cash customers</td><td>The lower price</td></tr><tr class="keep"><td>You, each month</td><td>A payout</td></tr></tbody></table><p class="say">Your card customers fund the payout. I’ll show you both numbers before you decide.</p><p><span class="note">Draft for Jeff. Stays private until the program approves the wording.</span></p></div>
 </div></div>
+</div></section>
+
+<!-- Rough calculator, Dec 31 2026. Uses the owner's own two numbers and the 4% gap from the sample menu. It caps at the fees they typed, so it never shows a profit. Private until EPI approves it. The starting figures match the sample statement. -->
+<section class="calc dark" id="numbers"><div class="in"><div>
+<h2>What did cards cost you last month?</h2>
+<p class="lead">Swap these sample numbers for two from your statement, and see how much of it a card price could cover.</p>
+<div class="put"><label>Monthly card sales<input id="c-sales" inputmode="numeric" autocomplete="off" value="$38,400"></label><label>Fees on your statement<input id="c-fees" inputmode="numeric" autocomplete="off" value="$1,005"></label></div></div>
+<div class="bill" aria-live="polite">
+<p class="row"><span>You pay to take cards<small id="c-year">About $12,060 a year</small></span><b id="c-pay">$1,005</b></p>
+<p class="row key"><span>A card price could cover<small id="c-left">That’s all of it, before any program fees</small></span><b id="c-cover">up to $1,005</b></p>
+<p class="row"><span>Your card customer pays<small>On a $20 ticket</small></span><b>80¢ more</b></p>
+<p class="how">Rough math with a card price 4% above cash and everybody still paying by card. Programs and fees vary, so <a class="link" href="#start" data-track="start">send me the statement</a> and I’ll work out your real number.</p>
+<p><span class="note">Draft for Jeff. Stays private until his processor approves it.</span></p></div>
 </div></section>
 
 <section class="line" id="clover"><div class="in">
@@ -101,6 +114,6 @@
 <p class="full fine">Clover, PayAnywhere, Micros and Aloha are trademarks of their owners. © 2026 Jeff the Merchant Guy.</p>
 </div></footer>
 <div class="bar off" id="bar"><a href="tel:+18885579473" data-track="call">Call Jeff</a><a href="#start" data-track="start">Get my statement read</a></div>
-<script src="assets/site.js?v=14" defer></script>
+<script src="assets/site.js?v=15" defer></script>
 </body>
 </html>
